@@ -291,6 +291,102 @@ const PAL_FELIX=Object.assign({},PAL_NOA,{   // 0.37.0 フェリクス
   j:{r:['#a8c890','#6a8a5a','#4a6a3e','#2e4426']}, a:{r:['#a8c890','#6a8a5a','#4a6a3e','#2e4426']},
   p:{r:['#6a6058','#6a6058','#4a423c','#2e2824']},
   y:{r:['#d8a868','#b07a44','#86582e','#5a3a1e']}, f:'#d8a868'});
+/* 0.103.0 マップの小さな絵を顔グラに寄せる（11/29 ヒロさん「顔グラフィックとかけ離れたマップのユニットグラフィックがある。もう少し顔グラフィックに寄せて欲しい」）。
+   色は顔の表（FSPEC）の髪・肌・服から取る。戦いの場面の立ち絵は変えない（_T の色は元の PAL_ のまま）ので、マップだけの色は _M に分けた。形と色は仮。
+   ボグダン＝はげ頭に灰色の横の髪・真ちゅうの眼鏡・灰色のひげ・灰色のシャツに革の前かけ・手にスパナ（今まではノアと同じ絵だった）。
+   パブロ＝黒っぽい巻き毛・日焼けの肌・無精ひげ・首に白い手ぬぐい・オリーブ色のシャツ・こぶし（今まではノアと同じ絵だった）。
+   ケンタ＝青と白のしま・頬のばんそうこう・こげ茶のつんつん頭（黄色い雨合羽をやめた）。アマラ＝ふくらんだ巻き毛と白い花・珊瑚色の服（桃色の鉢巻きをやめた）。
+   ダグニ＝金の髪のまま・三つ編みの先に赤い結び（赤い鉢巻きをやめた）。ペマ＝黒い髪の二本の三つ編みと赤い結び・頭の上に白い小鳥・赤い服（赤い鉢巻きをやめた）。
+   フェリクス＝顔と同じ明るい灰金の髪・茶の上着に緑のえり巻き（上着とえり巻きの色が入れ替わっていた）。ルチア＝ポニーテールをなくしておかっぱ・黄色い髪留め。シオネ＝頭の上のまげと金の結び・あごひげ */
+const BOGDAN=[
+"................",
+".....ssssss.....",
+"...ssssssssss...",
+"..hssssssssssh..",
+"..hhsssssssshh..",
+"..hhuussssuuhh..",
+"..hssssssssssh..",
+"..hsgegssgegsh..",
+"..hsgegssgegsh..",
+"..hscsssssscsh..",
+"...ssuuuuuuss...",
+".....ssssss.....",
+".....jjjjjj.....",
+"..jjjjoooojjjj..",
+".aajjjoooojjjaa.",
+".aajjjoooojjjaa.",
+".aajjjoooojjjaa.",
+".ssjjoooooojjss.",
+"...jjoooooojjy..",
+"....ppppppppyfy.",
+"....ppp..pppyfy.",
+"....ppp..ppp.y..",
+"...ttt....ttt...",
+"................"];
+const PAL_BOGDAN=Object.assign({},PAL_NOA,{
+  s:{r:['#fff4ec','#fbdcc8','#efbca2','#d4947e'],ol:SKIN_OL},
+  h:{r:['#ffffff','#d6d8e0','#a6aab8','#707686'],cast:true}, u:{r:['#ffffff','#d6d8e0','#a6aab8','#707686']},
+  g:'#9a6a24', e:'#2a2a3a',
+  j:{r:['#eeeee6','#a4a49a','#76766c','#4a4a42']}, a:{r:['#eeeee6','#a4a49a','#76766c','#4a4a42']},
+  o:{r:['#e0a870','#9a6438','#6c4224','#42260e']},
+  p:{r:['#7a6a5a','#7a6a5a','#54483e','#342c26']},
+  y:{r:['#eef4fa','#b4c0cc','#7a8898','#46505e']}, f:'#d4dce8'});
+const PABLO=[
+"................",
+"....hh.hh.hh....",
+"...hhhhhhhhhh...",
+"..hhhhhhhhhhhh..",
+"..hhhhhhhhhhhh..",
+"..hhsshsshsshh..",
+"..hssssssssssh..",
+"..hssessssessh..",
+"..hssessssessh..",
+"..hscsssssscsh..",
+"...szssmmsszs...",
+".....szzzzs.....",
+".....rrrrrr.....",
+"..jjjrrrrrrjjj..",
+".aajjjjrrjjjjaa.",
+".aajjjjjjjjjjaa.",
+".aajjjjjjjjjjaa.",
+"sssjbbbbbbbbjsss",
+"ss.jjjjjjjjjj.ss",
+"....pppppppp....",
+"....ppp..ppp....",
+"....ppp..ppp....",
+"...ttt....ttt...",
+"................"];
+const PAL_PABLO=Object.assign({},PAL_NOA,{
+  h:{r:['#a07860','#6a4632','#4a2e22','#321c16'],cast:true},
+  s:{r:['#f8dcb4','#e6b47c','#c88c56','#a06a3e'],ol:SKIN_OL},
+  z:{r:['#c8a07a','#b08660','#946c48','#704828'],ol:SKIN_OL},
+  r:{r:['#ffffff','#e4e8ee','#b4bcc8','#7a8494'],cast:true},
+  j:{r:['#d0e098','#98ac58','#6a7c38','#404c20']}, a:{r:['#d0e098','#98ac58','#6a7c38','#404c20']},
+  p:{r:['#6a6050','#6a6050','#4a4238','#2e2a24']}});
+const KENTA=NOA.map((r,i)=>i===1?"....h.hhhh.h....":i===9?"..hsxsssssscsh..":i===13?"..jjjjjjjjjjjj..":i===14?".vvvvvvvvvvvvvv.":i===15?".aajjjjjjjjjjaa.":i===16?".vvvvvvvvvvvvvv.":i===17?".ssjjjjjjjjjjss.":i===18?"...vvvvvvvvvvy..":r);
+const PAL_KENTA_M=Object.assign({},PAL_KENTA,{
+  h:{r:['#a07860','#6a4632','#4a2e22','#321c16'],cast:true}, g:{r:['#a07860','#6a4632','#4a2e22','#321c16']}, l:{r:['#a07860','#6a4632','#4a2e22','#321c16']},
+  s:{r:['#f8dcb4','#e6b47c','#c88c56','#a06a3e'],ol:SKIN_OL}, x:'#fff0d0',
+  j:{r:['#ffffff','#f2f2f6','#ccd0dc','#8a90a4']}, a:{r:['#ffffff','#f2f2f6','#ccd0dc','#8a90a4']},
+  v:{r:['#6a8ce0','#3a5cb0','#24387a','#141e48']}, r:{r:['#6a8ce0','#3a5cb0','#24387a','#141e48'],cast:true}});
+const AMARA=INES.map((r,i)=>i===1?".....hhhhhh.....":i===2?"...hhhhhhhhhh...":i===3?"..hxhhhhhhhhhh..":i===4?".hhhhhhhhhhhhhh.":i===5?".hhhsshhhsshhhh.":i===6?".hhsssssssssshh.":i===7?".hhseesssseeshh.":i===8?".hhssessssesshh.":i===9?".hhscsssssscshh.":i===10?".hhssssmmsssshh.":i===11?"..h..ssssss..h..":i===12?".......ss.......":r);
+const PAL_AMARA_M=Object.assign({},PAL_AMARA,{
+  x:'#fff8e0',
+  o:{r:['#ffc4a4','#f47c5c','#c44c3c','#7c2c28'],cast:true}, w:{r:['#ffd8c0','#ffc4a4','#f47c5c','#c44c3c']}});
+const DAGNY=INES.map((r,i)=>i===12?".......ss.....n.":r);
+const PAL_DAGNY_M=Object.assign({},PAL_DAGNY,{
+  h:{r:['#fff6c8','#f6dc88','#d6b25a','#a8843a'],cast:true}, d:{r:['#fff6c8','#f6dc88','#d6b25a','#a8843a'],cast:true}, n:'#d84a3a'});
+const PEMA=INES.map((r,i)=>i===1?".......kk.......":i===10?"..hssssmmssss.h.":i===11?"..h..ssssss...h.":i===12?"..n....ss.....n.":i>=16&&i<=18?r.replace('k','.'):r);
+const PAL_PEMA_M=Object.assign({},PAL_PEMA,{
+  d:{r:['#8a90a8','#4a4e64','#2e3044','#1e1e2e'],cast:true}, h:{r:['#8a90a8','#4a4e64','#2e3044','#1e1e2e'],cast:true}, n:'#e84a4a',
+  o:{r:['#f4a4a4','#c4545c','#8c3442','#581e2c'],cast:true}, w:{r:['#fffcf0','#f0e6d0','#d4c4a4','#a8987a']}});
+const PAL_FELIX_M=Object.assign({},PAL_FELIX,{
+  h:{r:['#f4e4bc','#d4bc8c','#ac9064','#7c6446'],cast:true}, g:{r:['#f4e4bc','#d4bc8c','#ac9064','#7c6446']}, l:{r:['#f4e4bc','#d4bc8c','#ac9064','#7c6446']},
+  j:{r:['#e0b890','#946c48','#6a4a30','#40281a']}, a:{r:['#e0b890','#946c48','#6a4a30','#40281a']},
+  r:{r:['#bce4a4','#5e9c4e','#3c6c34','#223e20'],cast:true}});
+const LUCIA=INES.map((r,i)=>i===3?"...ddddddddkd...":i>=10&&i<=12?r.replace('h','.'):r);
+const SIONE=NOA.map((r,i)=>i===0?"......hhhh......":i===1?".....hhnnhh.....":i===11?".....sshhss.....":r);
+const PAL_SIONE_M=Object.assign({},PAL_SIONE,{n:'#e8c070'});
 const PAL_TSUBAME=Object.assign({},PAL_KOMORI,{   // 0.36.0 ツバメ
   b:{r:['#8aa4d8','#3e5a9c','#24366a','#121c40']},
   r:{r:['#ffffff','#f0f4fa','#c4d0e0','#7a8aa4']},
@@ -815,11 +911,11 @@ function sprite(key){ if(SPR[key]) return SPR[key]; let f0,f1;
     case 'kiran':  f0=bake(slimP(NOA),PAL_KIRAN); f1=bob(f0,16); break;
     case 'kamome': f0=bake(machRows('kamome'),PAL_KAMOME); f1=f0; break;   // 0.32.0 機械ごとの形（machRows）
     case 'kamomeOff': f0=bake(machRows('kamome'),Object.assign({},PAL_KAMOME,{a:'#5a5e6a',e:'#6a6e78'})); f1=f0; break;
-    case 'dagny':  f0=bake(slimP(INES),PAL_DAGNY); f1=bob(f0,17); break;   // 0.8.0
-    case 'kenta':  f0=bake(slimP(NOA),PAL_KENTA); f1=bob(f0,16); break;
+    case 'dagny':  f0=bake(slimP(DAGNY),PAL_DAGNY_M); f1=bob(f0,17); break;   // 0.8.0
+    case 'kenta':  f0=bake(slimP(KENTA),PAL_KENTA_M); f1=bob(f0,16); break;
     case 'mizuha': f0=bake(machRows('komori'),PAL_MIZUHA); f1=f0; break;
     case 'mizuhaOff': f0=bake(machRows('komori'),Object.assign({},PAL_MIZUHA,{a:'#5a5e6a'})); f1=f0; break;
-    case 'amara':  f0=bake(slimP(INES),PAL_AMARA); f1=bob(f0,17); break;   // 0.9.0
+    case 'amara':  f0=bake(slimP(AMARA),PAL_AMARA_M); f1=bob(f0,17); break;   // 0.9.0
     case 'utakata': f0=bake(machRows('utakata'),PAL_UTAKATA); f1=f0; break;
     case 'utakataOff': f0=bake(machRows('utakata'),Object.assign({},PAL_UTAKATA,{a:'#5a5e6a'})); f1=f0; break;
     case 'elif':   f0=bake(slimP(INES),PAL_ELIF); f1=bob(f0,17); break;   // 0.17.0
@@ -827,7 +923,7 @@ function sprite(key){ if(SPR[key]) return SPR[key]; let f0,f1;
     case 'akariOff': f0=bake(machRows('akari'),Object.assign({},PAL_AKARI,{a:'#5a5e6a'})); f1=f0; break;
     case 'spana':  f0=bake(machRows('spana'),PAL_SPANA); f1=f0; break;   // 0.32.0
     case 'spanaOff': f0=bake(machRows('spana'),Object.assign({},PAL_SPANA,{a:'#5a5e6a'})); f1=f0; break;
-    case 'sione':  f0=bake(slimP(NOA),PAL_SIONE); f1=bob(f0,16); break;   // 0.33.0
+    case 'sione':  f0=bake(slimP(SIONE),PAL_SIONE_M); f1=bob(f0,16); break;   // 0.33.0
     case 'naminori': f0=bake(machRows('naminori'),PAL_NAMINORI); f1=f0; break;
     case 'naminoriOff': f0=bake(machRows('naminori'),Object.assign({},PAL_NAMINORI,{a:'#5a5e6a'})); f1=f0; break;
     case 'ikari':  f0=bake(machRows('ikari'),PAL_IKARI); f1=f0; break;
@@ -835,9 +931,11 @@ function sprite(key){ if(SPR[key]) return SPR[key]; let f0,f1;
     case 'morihito': f0=bake(machRows('morihito'),PAL_MORIHITO); f1=f0; break;   // 0.34.0
     case 'morihitoOff': f0=bake(machRows('morihito'),Object.assign({},PAL_MORIHITO,{a:'#5a5e6a'})); f1=f0; break;
     case 'luca':   f0=bake(slimP(NOA),PAL_LUCA); f1=bob(f0,16); break;   // 0.36.0 ルカ
-    case 'lucia':  f0=bake(slimP(INES),PAL_LUCIA); f1=bob(f0,17); break;   // 0.36.0 ルチア
-    case 'pema':   f0=bake(slimP(INES),PAL_PEMA); f1=bob(f0,17); break;   // 0.37.0 ペマ
-    case 'felix':  f0=bake(slimP(NOA),PAL_FELIX); f1=bob(f0,16); break;   // 0.37.0 フェリクス
+    case 'lucia':  f0=bake(slimP(LUCIA),PAL_LUCIA); f1=bob(f0,17); break;   // 0.36.0 ルチア
+    case 'pema':   f0=bake(slimP(PEMA),PAL_PEMA_M); f1=bob(f0,17); break;   // 0.37.0 ペマ
+    case 'felix':  f0=bake(slimP(NOA),PAL_FELIX_M); f1=bob(f0,16); break;   // 0.37.0 フェリクス
+    case 'bogdan': f0=bake(slimP(BOGDAN),PAL_BOGDAN); f1=bob(f0,16); break;   /* 0.103.0 ボグダン（今まではノアの絵） */
+    case 'pablo':  f0=bake(slimP(PABLO),PAL_PABLO); f1=bob(f0,16); break;   /* 0.103.0 パブロ（今まではノアの絵） */
     case 'oyuna':  f0=bake(slimP(OYUNA),PAL_OYUNA); f1=bob(f0,17); break;   /* 0.39.0 オユナ */
     case 'hana':   f0=bake(slimP(HANA),PAL_HANA); f1=bob(f0,17); break;   /* 0.39.0 ハナ */
     case 'jun':    f0=bake(slimP(NOA),PAL_JUN); f1=bob(f0,16); break;   /* 0.40.0 ジュン */
@@ -889,14 +987,14 @@ ART.drawUnit=function(ctx,u,px,py,o){
     else if(u.sub==='shadow'&&u.look==='kiri'){ key='kiri|'+(u.eye||'#c8d0ff'); }   /* 0.61.0 24章 霧の壁（名前のある影の姿にしない） */
     else if(u.sub==='shadow'){ const L=SHADOW_LOOK[u.look];   // 0.18.0 種類（look）と、名前のある影の姿
       key=u.named?'shadow|'+(u.eye||'#ffd060')+'|#9a78b8|#62487e|#3e2a58|#24163a||n':L?'shadow|'+L.eye+'|'+L.base.join('|')+'|'+u.look:'shadow|'+(u.eye||'#ff6080'); }
-    else key=u.name==='イネス'?'ines':u.name==='キラン'?'kiran':u.name==='ダグニ'?'dagny':u.name==='ケンタ'?'kenta':u.name==='アマラ'?'amara':u.name==='エリフ'?'elif':u.name==='シオネ'?'sione':u.name==='ルカ'?'luca':u.name==='ルチア'?'lucia':u.name==='ペマ'?'pema':u.name==='フェリクス'?'felix':u.name==='オユナ'?'oyuna':u.name==='ハナ'?'hana':u.name==='ジュン'?'jun':u.name==='クワメ'?'kwame':u.name==='デウィ'?'dewi':u.name==='ミレイユ'?'mireille':u.name==='ライラ'?'layla':u.name==='ゾエ'?'zoe':u.name==='リン'?'linh':u.name==='ベルタ'?'berta':u.name==='ソルヴェイ'?'solveig':u.name==='トゥヤ'?'tuya':u.name==='ヤスミン'?'yasmin':'noa';   /* 0.62.0 28章 ヤスミン */   /* 0.61.0 27章 トゥヤ */   /* 0.61.0 ソルヴェイ */   /* 0.61.0 25章 ベルタ */   /* 0.57.0 20章 リン */   /* 0.56.0 19章 ゾエ */   /* 0.54.0 ライラ */   /* 0.53.0 ミレイユ */   /* 0.49.0 デウィ */   /* 0.40.0 ジュン・0.41.0 クワメ */   // 0.17.0 エリフ・0.33.0 シオネ・0.36.0 ルカ・ルチア・0.37.0 ペマ・フェリクス・0.39.0 オユナ・ハナ
+    else key=u.name==='イネス'?'ines':u.name==='キラン'?'kiran':u.name==='ダグニ'?'dagny':u.name==='ケンタ'?'kenta':u.name==='アマラ'?'amara':u.name==='エリフ'?'elif':u.name==='シオネ'?'sione':u.name==='ルカ'?'luca':u.name==='ルチア'?'lucia':u.name==='ペマ'?'pema':u.name==='フェリクス'?'felix':u.name==='オユナ'?'oyuna':u.name==='ハナ'?'hana':u.name==='ジュン'?'jun':u.name==='クワメ'?'kwame':u.name==='デウィ'?'dewi':u.name==='ミレイユ'?'mireille':u.name==='ライラ'?'layla':u.name==='ゾエ'?'zoe':u.name==='リン'?'linh':u.name==='ベルタ'?'berta':u.name==='ソルヴェイ'?'solveig':u.name==='トゥヤ'?'tuya':u.name==='ヤスミン'?'yasmin':u.name==='ボグダン'?'bogdan':u.name==='パブロ'?'pablo':'noa';   /* 0.103.0 ボグダン・パブロ */   /* 0.62.0 28章 ヤスミン */   /* 0.61.0 27章 トゥヤ */   /* 0.61.0 ソルヴェイ */   /* 0.61.0 25章 ベルタ */   /* 0.57.0 20章 リン */   /* 0.56.0 19章 ゾエ */   /* 0.54.0 ライラ */   /* 0.53.0 ミレイユ */   /* 0.49.0 デウィ */   /* 0.40.0 ジュン・0.41.0 クワメ */   // 0.17.0 エリフ・0.33.0 シオネ・0.36.0 ルカ・ルチア・0.37.0 ペマ・フェリクス・0.39.0 オユナ・ハナ
   } else { const base=u.side!=='enemy'&&MACH_LOOK[u.name]||'komori'; key=u.side==='enemy'?(BEAST_LOOK[u.look]?'beast|'+u.look:'beast'):(o.active===false?base+'Off':base); }   // 0.32.0 スパナも
   const fr=sprite(key); ctx.drawImage(fr[f]||fr[0],px,py);
   { const bs=bandsOf(u); if(bs.length){ const w=12/bs.length;   // 0.34.1 改造5段の色の帯（地図の小さな絵：胴の下のほうに2ドットの帯）
       bs.forEach((k,i)=>{ const a=Math.round(2+w*i), b=Math.round(2+w*(i+1)), C=BAND_COL[k]; ctx.fillStyle=C[1]; ctx.fillRect(px+a,py+15,b-a,1); ctx.fillStyle=C[2]; ctx.fillRect(px+Math.max(3,a),py+16,Math.min(13,b)-Math.max(3,a),1); }); } }
   if(ornOf(u)){ const t=(ART.tick>>3)%2; ctx.fillStyle='#6a5030'; ctx.fillRect(px+2,py+4,1,5); ctx.fillStyle=t?'#fff0b0':'#ffd25a'; ctx.fillRect(px+1,py+2,3,2); ctx.fillStyle='#b07820'; ctx.fillRect(px+2,py+4,1,1); }   /* 0.80.0 灯の飾り（地図の小さな絵） */
   if(u.kind==='machine'&&u.side!=='enemy'&&u.seats){   // 窓の中に乗っている人
-    const HC={'イネス':'#6a4038','キラン':'#18181c','ダグニ':'#e8d070','ケンタ':'#241c1a','アマラ':'#181212','エリフ':'#9a6038','シオネ':'#18181c','ルカ':'#c8703c','ルチア':'#c8703c','ペマ':'#181412','フェリクス':'#c4beb0','オユナ':'#d6d8e0','ハナ':'#44507e','ジュン':'#1a1a20','クワメ':'#18181c','デウィ':'#34241e','ミレイユ':'#dc6440','ライラ':'#3a3264','ゾエ':'#4a2c1c','リン':'#1a1424','ベルタ':'#8a3a22','ソルヴェイ':'#e0cc8a','トゥヤ':'#1a1a22','ヤスミン':'#6a3a22'}, SC={'ヤスミン':'#fadcc0','トゥヤ':'#e8b888','ソルヴェイ':'#fcdcc4','ベルタ':'#f4c8a4','リン':'#fff0e8','ゾエ':'#e0b088','ライラ':'#cc8e5c','ミレイユ':'#fcdcc8','イネス':'#f4c89c','キラン':'#d49a6c','ダグニ':'#f4c89c','ケンタ':'#e0aa78','アマラ':'#a8704a','エリフ':'#e8c09c','シオネ':'#b07a4c','ルカ':'#d4a870','ルチア':'#d4a870','ペマ':'#d8a470','フェリクス':'#f8dcc4','オユナ':'#e6b47c','ハナ':'#fcd6b0','ジュン':'#fcdcc4','クワメ':'#8a5636','デウィ':'#d49c62'};   /* 0.37.0 ペマ・フェリクス・0.39.0 オユナ・ハナ */   // 0.36.0 ルカ・ルチア（座席の髪と肌）   // 0.33.0 シオネ  // 0.8.0 ダグニ・ケンタ・0.9.0 アマラ・0.17.0 エリフ
+    const HC={'イネス':'#6a4038','キラン':'#18181c','ダグニ':'#e8d070','ケンタ':'#4a2e22','アマラ':'#181212','エリフ':'#9a6038','シオネ':'#18181c','ルカ':'#c8703c','ルチア':'#c8703c','ペマ':'#181412','フェリクス':'#d4bc8c','ボグダン':'#d6d8e0','パブロ':'#4a2e22','オユナ':'#d6d8e0','ハナ':'#44507e','ジュン':'#1a1a20','クワメ':'#18181c','デウィ':'#34241e','ミレイユ':'#dc6440','ライラ':'#3a3264','ゾエ':'#4a2c1c','リン':'#1a1424','ベルタ':'#8a3a22','ソルヴェイ':'#e0cc8a','トゥヤ':'#1a1a22','ヤスミン':'#6a3a22'}, SC={'ヤスミン':'#fadcc0','ボグダン':'#fbdcc8','パブロ':'#e6b47c','トゥヤ':'#e8b888','ソルヴェイ':'#fcdcc4','ベルタ':'#f4c8a4','リン':'#fff0e8','ゾエ':'#e0b088','ライラ':'#cc8e5c','ミレイユ':'#fcdcc8','イネス':'#f4c89c','キラン':'#d49a6c','ダグニ':'#f4c89c','ケンタ':'#e0aa78','アマラ':'#a8704a','エリフ':'#e8c09c','シオネ':'#b07a4c','ルカ':'#d4a870','ルチア':'#d4a870','ペマ':'#d8a470','フェリクス':'#f8dcc4','オユナ':'#e6b47c','ハナ':'#fcd6b0','ジュン':'#fcdcc4','クワメ':'#8a5636','デウィ':'#d49c62'};   /* 0.37.0 ペマ・フェリクス・0.39.0 オユナ・ハナ */   // 0.36.0 ルカ・ルチア（座席の髪と肌）   // 0.33.0 シオネ  // 0.8.0 ダグニ・ケンタ・0.9.0 アマラ・0.17.0 エリフ
     u.seats.forEach((s,i)=>{ const x=px+(i?9:4),y=py+9;
       if(s){ const hc=HC[s.name]||'#a06a3a', sk=SC[s.name]||'#fcd2a8';
         ctx.fillStyle=hc; ctx.fillRect(x,y,3,1); ctx.fillStyle=sk; ctx.fillRect(x,y+1,3,2); ctx.fillStyle=hc; ctx.fillRect(x,y+1,1,1); ctx.fillRect(x+2,y+1,1,1); ctx.fillStyle='#3a1c1c'; ctx.fillRect(x+1,y+1,1,1); }
