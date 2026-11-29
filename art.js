@@ -378,6 +378,7 @@ const PAL_DAGNY_M=Object.assign({},PAL_DAGNY,{
   h:{r:['#fff6c8','#f6dc88','#d6b25a','#a8843a'],cast:true}, d:{r:['#fff6c8','#f6dc88','#d6b25a','#a8843a'],cast:true}, n:'#d84a3a'});
 const PEMA=INES.map((r,i)=>i===1?".......kk.......":i===10?"..hssssmmssss.h.":i===11?"..h..ssssss...h.":i===12?"..n....ss.....n.":i>=16&&i<=18?r.replace('k','.'):r);
 const PAL_PEMA_M=Object.assign({},PAL_PEMA,{
+  k:{r:['#e8f6ff','#8ccaf0','#5a9ccc','#2e6494']},   /* 0.104.0 小鳥を顔と同じ水色に */
   d:{r:['#8a90a8','#4a4e64','#2e3044','#1e1e2e'],cast:true}, h:{r:['#8a90a8','#4a4e64','#2e3044','#1e1e2e'],cast:true}, n:'#e84a4a',
   o:{r:['#f4a4a4','#c4545c','#8c3442','#581e2c'],cast:true}, w:{r:['#fffcf0','#f0e6d0','#d4c4a4','#a8987a']}});
 const PAL_FELIX_M=Object.assign({},PAL_FELIX,{
@@ -1071,7 +1072,7 @@ const poseOf=(T,pose)=>T[pose==='run'?'run'+(TFR&1):pose]||T.idle;
 function figNoa(pose,o){
   const Q=poseOf(NOA_POSE,pose), g=tgrid(), u=Q.u, B=body(g,u), fist=!!(o&&o.fist);
   // 後ろへ流れるえり巻きの端
-  B.G('R',[[15,17],[9,18.5],[5,22],[3.5,26],[6,25],[9,22.5],[15,21]]);
+  if(!(o&&o.noscarf)) B.G('R',[[15,17],[9,18.5],[5,22],[3.5,26],[6,25],[9,22.5],[15,21]]);   /* 0.104.0 noscarf＝えり巻きの端なし（ボグダン・パブロ） */
   // 奥の腕
   const fa=Q.fa;
   B.L('A',fa[0],fa[1],2.5,2.2); B.L('A',fa[1],fa[2],2.2,1.8); B.E('S',fa[2][0],fa[2][1]+1,fist?2.1:1.6,fist?2.2:1.8);
@@ -1086,24 +1087,36 @@ function figNoa(pose,o){
   B.G('j',[[12,19.5],[15,17.5],[21,17.5],[24,19.5],[24,27],[23,34],[23,41],[24.5,46.5],[18,45],[12,46.5],[13,41],[13,34],[12,27]]);
   B.G('b',[[13,38],[23.2,38],[23.2,39.8],[13,39.8]]); B.G('y',[[20.5,37.8],[22.5,37.8],[22.5,40],[20.5,40]]);
   B.G('j',[[17.5,18],[18.5,18],[18.5,37.8],[17.5,37.8]]);   // 前の合わせ（1段明るく見える）
+  if(o&&o.stripe) for(const y of [21,24.5,28,31.5,35]) tlim(g,'v',[11+B.sh(y),y],[25+B.sh(y),y],0.7,0.7,['j']);   /* 0.104.0 ケンタ 青と白のしま */
+  if(o&&o.apron) B.G('o',[[15,21],[21.6,21],[22.4,44],[14.2,44]]);   /* 0.104.0 ボグダン 革の前かけ */
   // 首・頭
   B.G('s',[[16.5,13],[19.5,13],[19.5,18],[16.5,18]]);
   B.E('s',18.3,10.6,4.3,5.1);
   B.G('s',[[14.5,11],[22.3,11],[22.6,13.6],[20,16.2],[16.5,16],[14.5,14]]);
+  if(o&&o.bald) B.G('h',[[13,8.4],[16.6,8.8],[16.6,12.4],[15.2,14.2],[13.6,13.8],[12.8,10.4]]);   /* 0.104.0 ボグダン はげ頭（横と後ろだけ灰色の髪） */
+  else {
   B.G('h',[[13,12],[12.8,7],[14.2,4.4],[16.8,3],[19.8,3],[22.3,4.8],[23.2,8],[21.6,7.4],[20.6,8.6],[19,7.6],[17.4,9.2],[16.6,12.4],[15.2,14.2],[13.6,13.8]]);
-  B.G('h',[[13.4,5.6],[10.2,6.8],[13,9.2]]); B.G('h',[[13,9.5],[10.6,11.6],[13.4,12.4]]); B.G('h',[[15.6,3.8],[16.6,1.4],[18.2,3.4]]);
+  B.G('h',[[13.4,5.6],[10.2,6.8],[13,9.2]]); B.G('h',[[13,9.5],[10.6,11.6],[13.4,12.4]]); B.G('h',[[15.6,3.8],[16.6,1.4],[18.2,3.4]]); }
+  if(o&&o.curly) for(const [x,y,r] of [[14,4,1.8],[16.6,2.6,1.9],[19.6,2.6,1.9],[22.2,4,1.7],[12.6,7,1.7],[12.4,10.4,1.6]]) B.E('h',x,y,r,r);   /* 0.104.0 パブロ 巻き毛 */
+  if(o&&o.topknot){ B.E('h',17.6,2.4,2.2,1.9); B.G('n',[[16,3.8],[19.4,3.8],[19.4,4.8],[16,4.8]]); }   /* 0.104.0 シオネ 頭の上のまげと金の結び */
   B.E('s',16.4,11.4,0.9,1.3);                       // 耳
-  B.L('g',[13.2,6.4],[22.2,6.2],0.9,0.9); B.E('l',20.6,6.2,1.4,1.2);   // ゴーグル
+  if(!(o&&o.nogog)){ B.L('g',[13.2,6.4],[22.2,6.2],0.9,0.9); B.E('l',20.6,6.2,1.4,1.2); }   // ゴーグル（0.104.0 nogog＝なし）
   B.S('e',21,10); B.S('s',23,10.6);                 // 目のしるしと鼻（顔は描かない）
   if(TSC>1){ B.S('e',21,10.7); B.S('h',20.4,9); B.S('h',21.1,9); B.S('m',22.1,13.4); }   /* 0.83.0 細かく描くときは目を2ドット・眉・口 */
+  if(o&&o.spec){ B.E('g',21.2,10.2,1.7,1.5); B.E('s',21.2,10.2,0.9,0.7); B.S('e',21,10); B.L('g',[19.4,10],[16.8,9.6],0.35,0.35); }   /* 0.104.0 ボグダン 真ちゅうの眼鏡 */
+  if(o&&o.plaster){ B.S('x',21.2,12.6); B.S('x',22.2,12.6); }   /* 0.104.0 ケンタ 頬のばんそうこう */
+  if(o&&o.stubble) B.G('z',[[19,13.8],[22.6,13.6],[22.2,14.8],[20,16.4],[17.6,16]]);   /* 0.104.0 パブロ 無精ひげ */
+  if(o&&o.beard) B.G('h',[[18.4,13.2],[22.6,13.4],[22.2,15.6],[19.8,16.8],[17.6,15.8]]);   /* 0.104.0 ボグダン 灰色の口ひげとあごひげ */
   if(o&&o.cook){   /* 0.41.0 クワメ：コック帽（帯とふくらみ）と、あごのひげ。ゴーグルは帽子の帯で隠れる */
     B.G('W',[[13,8],[23.4,8],[23.2,4.8],[13.2,4.8]]); B.E('W',18.2,3.2,5.4,3.2);
     B.G('h',[[15.6,13.2],[21.6,13.8],[21.2,16.2],[18.6,17.6],[16.6,16.2]]); }
   B.G('r',[[15.3,15.6],[21,15.6],[21.6,18.8],[14.8,18.8]]);   // えり巻き
+  if(o&&o.goatee) B.G('h',[[20.2,14.6],[22,14.8],[21.6,17],[20.6,17]]);   /* 0.104.0 シオネ あごひげ */
   // 杖とランタン（手の前に）
   const hand=Q.hand, dir=Q.dir;
   const H=[hand[0]+B.sh(hand[1]),hand[1]];
   if(fist){}   /* 0.51.0 パブロ：何も持たない（こぶし） */
+  else if(o&&o.wrench){ const tp=rod(g,'k',H,Q.dir,8,1,0.8), jx=Math.round(tp[0]), jy=Math.round(tp[1]); tpoly(g,'k',[[jx-2,jy-2],[jx+2,jy-2],[jx+2,jy+2],[jx-2,jy+2]]); tset(g,jx,jy-1,'.'); tset(g,jx,jy-2,'.'); }   /* 0.104.0 ボグダン 手にスパナ */
   else if(o&&o.staff){   // キラン：ランタンのない長い棒（両はしに金具）。打つときは前へ突き出す
     const sd=Q.sd, n=Math.hypot(sd[0],sd[1]), ux=sd[0]/n, uy=sd[1]/n, up=Q.sup, dn=Q.sdn;
     rod(g,'w',H,sd,up,dn,0.9);
@@ -1137,7 +1150,10 @@ const INES_POSE={
 function figInes(pose,f,pal,o){   // 0.8.0 pal を渡すと色違い（ダグニ）。省くとイネスのまま。0.49.0 o＝{bun,spatula}（デウィ：おだんごと鉄べら。省くと今までと同じ）
   const Q=poseOf(INES_POSE,pose), g=tgrid(), u=Q.u, B=body(g,u), sw=f?1:0, bun=!!(o&&o.bun), sp=!!(o&&o.spatula), sg=!!(o&&o.sign), fn=!!(o&&o.fan), ld=!!(o&&o.ladle), ap=!!(o&&o.apron), bd=!!(o&&(o.braid||o.crop)), sash=!!(o&&o.sash), stf=!!(o&&o.staff), shw=!!(o&&o.shawl), bk=!!(o&&o.book), spc=!!(o&&o.spec), rl=!!(o&&o.ruler);   /* 0.62.0 o.book・o.spec・o.ruler＝ヤスミン（首からさげた帳面・丸い眼鏡・物差し） */   /* 0.61.0 o.braid・o.shawl＝ソルヴェイ（前に垂らす三つ編みとショール） */   /* 0.61.0 25章 o.ladle・o.apron＝ベルタ（お玉と生成りのエプロン） */   /* 0.57.0 20章 o.fan＝リン（杖の先に開いた扇） */   /* 0.56.0 19章 o.sign＝ゾエ（先が矢印の板の杖） */
   // ポニーテール（後ろ・ゆれる）
-  if(!bun&&!bd) B.G('H',[[15,8],[12,8.5],[8.5,12],[6.5+sw,18],[6+sw,24],[8.5+sw,27],[8.6+sw,21],[10.6,15.5],[14.6,12]]);
+  const nob=!!(o&&(o.afro||o.bob));   /* 0.104.0 nob＝バンダナを髪にする */
+  if(o&&o.afro) B.E('H',15.6,9,7.8,7.8);   /* 0.104.0 アマラ ふくらんだ巻き毛（後ろ） */
+  if(o&&o.braids2){ const bp=[[15,13],[14.2,19],[13.8,25]]; for(let i=0;i<bp.length-1;i++) B.L('H',bp[i],bp[i+1],1.6,1.5); B.E('n',13.8,26.4,1.3,1.4); }   /* 0.104.0 ペマ 後ろの三つ編みと赤い結び */
+  if(!bun&&!bd&&!nob) B.G('H',[[15,8],[12,8.5],[8.5,12],[6.5+sw,18],[6+sw,24],[8.5+sw,27],[8.6+sw,21],[10.6,15.5],[14.6,12]]);
   // 奥の腕
   const fa=Q.fa;
   B.L('W',fa[0],fa[1],2.1,1.9); B.L('S',fa[1],fa[2],1.5,1.3); B.E('S',fa[2][0],fa[2][1]+1,1.3,1.5);
@@ -1162,8 +1178,11 @@ function figInes(pose,f,pal,o){   // 0.8.0 pal を渡すと色違い（ダグニ
   B.G('s',[[15.4,11.5],[22.3,11.5],[22.2,13.8],[19.8,16],[17.4,15.6],[15.4,13.6]]);
   B.G('h',[[14.4,13.4],[14,8.6],[15.4,6],[18.4,5.2],[21,6],[22.6,8.6],[21.4,8.6],[19.6,8.1],[17.6,9.6],[16.8,13],[16.2,17.5],[14.8,17.5]]);
   if(bun){ B.E('h',18.2,3.8,3.9,3.4); B.E('H',19.2,4.6,1.5,1.2); }   /* 0.49.0 デウィ 頭の上のおだんご */
-  B.G('d',[[14.1,7.4],[15.6,5],[18.6,4.2],[21.4,5],[22.9,7.6],[22,8.4],[18.6,7.4],[14.8,8.6]]);   // バンダナ（デウィではヘアバンド）
-  if(!bun&&!bd) B.G('d',[[14.4,7],[11.4,5.2],[10.6,7.4],[12.6,8.6],[11.2,10.2],[14.2,9]]);                         // 結び目の端
+  B.G(nob?'h':'d',[[14.1,7.4],[15.6,5],[18.6,4.2],[21.4,5],[22.9,7.6],[22,8.4],[18.6,7.4],[14.8,8.6]]);   // バンダナ（デウィではヘアバンド）
+  if(!bun&&!bd&&!nob) B.G('d',[[14.4,7],[11.4,5.2],[10.6,7.4],[12.6,8.6],[11.2,10.2],[14.2,9]]);                         // 結び目の端
+  if(o&&o.afro){ B.E('h',17.2,6.2,5.8,3.4); B.E('h',13.6,10.2,2.6,4.4); for(const [x,y] of [[13,4.4],[16,2.4],[19.4,2.2],[22.4,3.8],[11,7.4],[10.6,11],[11.6,14.4]]) B.E('h',x,y,2,2); B.E('x',14.6,5,1.1,1.1); }   /* 0.104.0 アマラ 巻き毛と白い花 */
+  if(o&&o.bob){ B.G('h',[[16,5.6],[13.2,7],[12.6,16.4],[17.6,16.6],[18,9]]); B.E('k',16.6,6.8,0.9,0.7); }   /* 0.104.0 ルチア おかっぱと髪留め */
+  if(o&&o.bird){ B.E('k',18.4,3.2,2,1.4); B.E('k',20.2,2.2,1,0.9); B.S('e',20.4,2); }   /* 0.104.0 ペマ 頭の上の小鳥 */
   if(spc){ B.E('g',21.6,10.9,2.7,2.7); B.E('s',21.6,10.9,1.8,1.8); B.L('g',[19,10.6],[15.6,10.4],0.35,0.35); }   /* 0.62.0 ヤスミン 丸い眼鏡（真鍮色の輪とつる） */
   B.S('e',21,11); B.S('e',21,10); B.S('s',23,11.6);   // 目としるしのまつげ・鼻
   if(TSC>1) B.S('m',22,13.9);   /* 0.83.0 細かく描くときは口 */
@@ -1171,9 +1190,10 @@ function figInes(pose,f,pal,o){   // 0.8.0 pal を渡すと色違い（ダグニ
   // 前の腕とスパナ
   const hand=Q.hand;
   const H=[hand[0]+B.sh(hand[1]),hand[1]];
-  const dir=Q.dir, top=rod(g,(sp||ld||stf||rl)?'v':shw?'a':'k',H,dir,Q.len,1,0.8), atk=pose==='atk', upw=dir[1]<0;
+  const emp=!!(o&&o.empty), dir=Q.dir, top=emp?H:rod(g,(sp||ld||stf||rl)?'v':shw?'a':'k',H,dir,Q.len,1,0.8), atk=pose==='atk', upw=dir[1]<0;
   const jx=Math.round(top[0]),jy=Math.round(top[1]);
-  if(sp){ tpoly(g,'k',[[jx-2.6,jy-1.4],[jx+2.6,jy-1.4],[jx+2.6,jy+4],[jx-2.6,jy+4]]); tpoly(g,'v',[[jx-1,jy-2],[jx+1,jy-2],[jx+1,jy-0.4],[jx-1,jy-0.4]]); }   /* 0.49.0 デウィ 手に小さな鉄べら（平たい刃） */
+  if(emp){}   /* 0.104.0 ペマ 手に何も持たない（小鳥は頭の上） */
+  else if(sp){ tpoly(g,'k',[[jx-2.6,jy-1.4],[jx+2.6,jy-1.4],[jx+2.6,jy+4],[jx-2.6,jy+4]]); tpoly(g,'v',[[jx-1,jy-2],[jx+1,jy-2],[jx+1,jy-0.4],[jx-1,jy-0.4]]); }   /* 0.49.0 デウィ 手に小さな鉄べら（平たい刃） */
   else if(ld){ tpoly(g,'k',[[jx-2.8,jy-0.6],[jx+2.8,jy-0.6],[jx+3,jy+1.4],[jx+1.8,jy+3.6],[jx-1.8,jy+3.6],[jx-3,jy+1.4]]); tpoly(g,'v',[[jx-1,jy-2],[jx+1,jy-2],[jx+1,jy-0.4],[jx-1,jy-0.4]]); }   /* 0.61.0 25章 ベルタ 手にお玉（丸い鉄のおわん） */
   else if(stf){ tpoly(g,'v',[[jx-1.6,jy-1.8],[jx+1.6,jy-1.8],[jx+1.6,jy+1.6],[jx-1.6,jy+1.6]]); tpoly(g,'g',[[jx-0.8,jy+1.6],[jx+0.8,jy+1.6],[jx+0.8,jy+3],[jx-0.8,jy+3]]); }   /* 0.61.0 トゥヤ 木の番の杖（先にちいさな金の鈴） */
   else if(shw){ tpoly(g,'a',[[jx-2.6,jy-1.4],[jx+2.6,jy-1.4],[jx+3,jy+3],[jx-3,jy+3]]); tpoly(g,'y',[[jx-2.8,jy+0.4],[jx+2.8,jy+0.4],[jx+2.9,jy+1.4],[jx-2.9,jy+1.4]]); tpoly(g,'y',[[jx-2,jy+3],[jx-1,jy+3],[jx-1,jy+5],[jx-2,jy+5]]); tpoly(g,'y',[[jx+1,jy+3],[jx+2,jy+3],[jx+2,jy+5],[jx+1,jy+5]]); }   /* 0.61.0 ソルヴェイ 手にショール（たたんだ毛糸の布と赤いふさ） */
@@ -1332,6 +1352,12 @@ const PAL_HANA_T=Object.assign({},PAL_HANA,{   /* 0.39.0 ハナ（イネスの�
 const noaPal=(h,j,p,r)=>{ const b=Object.assign({},PAL_NOA,{h:{r:h,cast:true},j:{r:j},a:{r:j},p:{r:p},r:{r:r,cast:true}});
   return Object.assign(b,{A:{r:dk(j)}, P:{r:dk(p)}, T:{r:dk(b.t.r)}, S:{r:dk(b.s.r),ol:SKIN_OL}, w:{r:WOOD}, R:{r:dk(r)}}); };
 const PAL_BOGDAN_T=noaPal(['#f0f0f0','#c8c8c8','#9a9a9e','#66666c'],['#c8a880','#8a6a48','#64482e','#3e2a1a'],['#6a6458','#6a6458','#48443c','#2e2a26'],['#e8d8b0','#c8b48a','#9a845c','#64543a']);
+/* 0.104.0 立ち絵も顔グラに寄せる（11/29 ヒロさん「立ち絵も寄せて」）。色はマップの _M から作り、形のしるし（しま・眼鏡・まげなど）は figNoa・figInes の o で足す。形と色は仮 */
+const tNoa=b=>Object.assign({},b,{A:{r:dk(b.j.r)}, P:{r:dk(b.p.r)}, T:{r:dk(b.t.r)}, S:{r:dk(b.s.r),ol:SKIN_OL}, w:{r:WOOD}, R:{r:dk(b.r.r)}});
+const tInes=b=>Object.assign({},b,{W:{r:dk(b.w.r)}, Q:{r:dk(b.q.r)}, T:{r:dk(b.t.r)}, S:{r:dk(b.s.r),ol:SKIN_OL}, O:{r:dk(b.o.r)}, H:{r:dk(b.h.r)}});
+const PAL_KENTA_F=tNoa(PAL_KENTA_M), PAL_FELIX_F=tNoa(PAL_FELIX_M), PAL_SIONE_F=tNoa(PAL_SIONE_M), PAL_PABLO_F=tNoa(PAL_PABLO);
+const PAL_BOGDAN_F=tNoa(Object.assign({},PAL_BOGDAN,{r:{r:PAL_BOGDAN.j.r,cast:true}, k:{r:PAL_BOGDAN.y.r}}));
+const PAL_AMARA_F=tInes(PAL_AMARA_M), PAL_LUCIA_F=tInes(PAL_LUCIA), PAL_DAGNY_F=tInes(Object.assign({},PAL_DAGNY_M,{y:'#d84a3a'})), PAL_PEMA_F=tInes(Object.assign({},PAL_PEMA_M,{y:'#e84a4a'}));
 const PAL_PABLO_T=noaPal(['#5a4634','#2a1e14','#1a120c','#0c0806'],['#a0d080','#5a8a40','#3e6a2c','#24441a'],['#5a5468','#5a5468','#3e3a4a','#26242e'],['#e8e0c8','#c8bca0','#9a8e74','#6a604c']);
 /* 0.34.1 改造5段の色の帯（設計書 §10「5段で機体に色の帯が入り」）。5段目に届いた系統ごとに、その系統の色を1本の帯に並べる。
    色は私の仮：耐久＝緑・装甲＝紺・機動＝水色・照準＝赤・出力＝金・後ろの席＝紫。10段の灯の飾りはまだ作っていない */
@@ -1513,15 +1539,15 @@ ART.tall=function(u,pose,frame,full){   /* 0.51.0 full＝人を縮めずに描�
   else if(u.name==='ノア'){ key='noa|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose); return f?bob(c,44):c; }; }
   else if(u.name==='イネス'){ key='ines|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f); return f?bob(c,46):c; }; }
   else if(u.name==='キラン'){ key='kiran|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,pal:PAL_KIRAN_T}); return f?bob(c,44):c; }; }   // 0.7.0
-  else if(u.name==='ダグニ'){ key='dagny|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_DAGNY_T); return f?bob(c,46):c; }; }   // 0.8.0
-  else if(u.name==='ケンタ'){ key='kenta|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,pal:PAL_KENTA_T}); return f?bob(c,44):c; }; }
-  else if(u.name==='アマラ'){ key='amara|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_AMARA_T); return f?bob(c,46):c; }; }   // 0.9.0
+  else if(u.name==='ダグニ'){ key='dagny|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_DAGNY_F,{braid:true}); return f?bob(c,46):c; }; }   // 0.8.0
+  else if(u.name==='ケンタ'){ key='kenta|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,nogog:true,noscarf:true,stripe:true,plaster:true,pal:PAL_KENTA_F}); return f?bob(c,44):c; }; }
+  else if(u.name==='アマラ'){ key='amara|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_AMARA_F,{afro:true}); return f?bob(c,46):c; }; }   // 0.9.0
   else if(u.name==='エリフ'){ key='elif|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_ELIF_T); return f?bob(c,46):c; }; }   // 0.17.0
-  else if(u.name==='シオネ'){ key='sione|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,pal:PAL_SIONE_T}); return f?bob(c,44):c; }; }   // 0.33.0
+  else if(u.name==='シオネ'){ key='sione|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,nogog:true,topknot:true,goatee:true,pal:PAL_SIONE_F}); return f?bob(c,44):c; }; }   // 0.33.0
   else if(u.name==='ルカ'){ key='luca|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{pal:PAL_LUCA_T}); return f?bob(c,44):c; }; }   // 0.36.0 ルカ（staff なし＝ノアと同じランタン）
-  else if(u.name==='ルチア'){ key='lucia|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_LUCIA_T); return f?bob(c,46):c; }; }   // 0.36.0 ルチア
-  else if(u.name==='ペマ'){ key='pema|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_PEMA_T); return f?bob(c,46):c; }; }   // 0.37.0 ペマ
-  else if(u.name==='フェリクス'){ key='felix|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,pal:PAL_FELIX_T}); return f?bob(c,44):c; }; }   // 0.37.0 フェリクス（牧人の杖）
+  else if(u.name==='ルチア'){ key='lucia|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_LUCIA_F,{bob:true}); return f?bob(c,46):c; }; }   // 0.36.0 ルチア
+  else if(u.name==='ペマ'){ key='pema|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_PEMA_F,{braid:true,braids2:true,bird:true,empty:true}); return f?bob(c,46):c; }; }   // 0.37.0 ペマ
+  else if(u.name==='フェリクス'){ key='felix|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,nogog:true,pal:PAL_FELIX_F}); return f?bob(c,44):c; }; }   // 0.37.0 フェリクス（牧人の杖）
   else if(u.name==='オユナ'){ key='oyuna|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_OYUNA_T); return f?bob(c,46):c; }; }   /* 0.39.0 オユナ */
   else if(u.name==='ジュン'){ key='jun|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,pal:PAL_JUN_T}); return f?bob(c,44):c; }; }   /* 0.40.0 ジュン（旅の杖） */
   else if(u.name==='クワメ'){ key='kwame|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{staff:true,cook:true,pal:PAL_KWAME_T}); return f?bob(c,44):c; }; }   /* 0.41.0 クワメ（お玉のつもりの杖・コック帽とひげ） */
@@ -1535,8 +1561,8 @@ ART.tall=function(u,pose,frame,full){   /* 0.51.0 full＝人を縮めずに描�
   else if(u.name==='トゥヤ'){ key='tuya|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_TUYA_T,{crop:true,sash:true,staff:true}); return f?bob(c,46):c; }; }   /* 0.61.0 27章 トゥヤ（短い髪・帯・番の杖） */
   else if(u.name==='リン'){ key='linh|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_LINH_T,{fan:true}); return f?bob(c,46):c; }; }   /* 0.57.0 20章 リン（手に扇） */
   else if(u.name==='ハナ'){ key='hana|'+pose+'|'+f; mk=()=>{ const c=figInes(pose,f,PAL_HANA_T); return f?bob(c,46):c; }; }   /* 0.39.0 ハナ */
-  else if(u.name==='ボグダン'){ key='bogdan|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{pal:PAL_BOGDAN_T}); return f?bob(c,44):c; }; }   /* 0.51.0 ボグダン（ノアの形・色は仮） */
-  else if(u.name==='パブロ'){ key='pablo|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{fist:true,pal:PAL_PABLO_T}); return f?bob(c,44):c; }; }   /* 0.51.0 パブロ（ノアの形・こぶし・色は仮） */
+  else if(u.name==='ボグダン'){ key='bogdan|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{nogog:true,noscarf:true,bald:true,spec:true,beard:true,apron:true,wrench:true,pal:PAL_BOGDAN_F}); return f?bob(c,44):c; }; }   /* 0.51.0 ボグダン（ノアの形・色は仮） */
+  else if(u.name==='パブロ'){ key='pablo|'+pose+'|'+f; mk=()=>{ const c=figNoa(pose,{fist:true,nogog:true,noscarf:true,curly:true,stubble:true,pal:PAL_PABLO_F}); return f?bob(c,44):c; }; }   /* 0.51.0 パブロ（ノアの形・こぶし・色は仮） */
   else return null;
   /* 0.51.0 人は PSC だけ縮めて描く（足もとと体のまん中も同じだけ） */
   const s=typeof full==='number'?full:full?1:PSC; key+='|'+s;   /* 0.83.0 full に数を渡すとその倍率（戦いの場面は細かく描く） */
