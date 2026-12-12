@@ -38,6 +38,7 @@
 <!-- 版 0.99.6（2026-11-25）：11/25 ヒロさん「人は小さいので攻撃をよけやすく」「人同士、機械同士だとあまり変わらないように」「機械側の命中率を変える。見込み命中率に0.6～0.8倍」「0.7倍でしばらくテストプレイ」。機械が生身の人（霧の側の影も）を狙うときだけ、上限で切る前の見込みの命中に0.7を掛ける（RULES.hit.machVsPerson）。敵味方どちらの機械も同じ。人同士・機械同士・人→機械は今のまま。見込みの表示も同じ値 -->
 <!-- 版 0.99.7（2026-11-25）：11/25 ヒロさん「３番目の大技でも命中率はほぼ下げなくていい。EP消費が多いので、そもそも頻繁に使えない。その上で当たらなかったらゲームがつまらなくなる」。機械の大技13個の命中を−15〜−25から−5にした。使う EP は前のまま（hc に前の命中を残し、EP の式にだけ使う）。名前の付いた暴走機械も同じ表 -->
 <!-- 版 0.99.8（2026-11-25）：11/25 ヒロさん「大技でも-5～+5くらいの差は合っていい。EP消費はむしろ５～12くらいの感じで良い。１つの章の中ででせいぜい１～５回くらいしか使えないくらいの大技だからね。多く使いたい場合はEPの改造必須になる感じで良い」。機械の大技13個の命中を−5〜+5に散らし、EP を ec で5〜12に決めた（前の式の数を5〜12に収めた） -->
+<!-- 版 0.107.0（2026-12-13）：マップのカードをもっと小さく（12/13 ヒロさん「マップでの行動時のキャラカードが大きすぎるため、行動がどうしても操作しにくい。必ずと言っていいほどスワイプが必要。ユニットのカードの情報を最低限に減らす必要があると思う。押せば詳しく見えるくらいでちょうどいいのでは？」）。unitMini を顔（60→40ドット）・名前とLv・耐久と EP（敵は闇の心）の2行に。行動ずみ・止まっている・網で止まっている・まだ仲間ではないは名前の横に短く。力・守り・説得力・移動・品・クラス・席・こころの壁・よく狙うものは「くわしく」へ。攻撃と説得の予測は atkMini・perMini の3行（命中・ダメージ・クリティカル・のこり・反撃）。予測のカードを押すと、今までの大きい予測（a.card）と相手のくわしくが出る。ほかの行動（手当て・直すなど）の予測は今までの文のまま、顔と大きい字だけ小さく。375×667 で人のカード 81→52、攻撃の予測 134→71 ドット -->
 <!-- 版 0.106.0（2026-11-30）：途中で仲間になる人と機械（11/30 ヒロさん「1部で仲間になった時、無防備型は１段階。２部は無人行動可能型は１段階、無防備型は２段階。３部は２段階と３段階。４部は３段階と４段階。５部は４段階と５段階。仲間のレベルはその時の味方全員の平均レベル端数切捨て。これから途中で仲間になる味方はこの仕様でよろしく」）。allyAt（章の途中・章の頭・クリアのあと・止めた機械・外伝、仲間入りは全部ここを通る）で、人のレベルを味方の人全員の平均の切り捨てに（章の表の lv は使わない）、機械は全部の系統を 部−1 段（無防備型は 部 段）に。部は遊んでいる章で決める。私が決めたこと（確認待ち）：平均に入れるのは人だけ（機械にはレベルがない）・休みや物語で離れている人も入れる・戦いの途中はマップの上のレベルも見る・仲間になる前に客として隣で戦う人（歌い手など）もこの決まり・もう仲間になっている人は変えない -->
 <!-- 版 0.105.0（2026-11-29）：11/29 ヒロさん「敵の機械にも差をつけたい。かんたんは機械の能力に0.9倍をかける。難しいは機械に1.1倍をかける」。RULES.difficulty に mach（簡単0.9・普通1・難しい1.1）。enemyStats で、敵の機械（kind machine：作業機の5種・塔の番機・モリヒト・ハリネズミ・トモシビ・鐘番・イワオ・ツララ・ヨアケ）の耐久・力・装甲・熱・こころの壁に、レベルの差を足したあとで掛けて四捨五入。移動・回避・会心は変えない（私の仮）。途中で難しさを変えても relevelEnemies で直る。影（人）は変えない -->
 <!-- 版 0.104.1（2026-11-29）：11/29 ヒロさん「マップ前の会話で、次へ・飛ばすがいまは1：1の幅、できれば次へを大きくしたいので2：1にして」。会話の枠の下のボタン（#mkFoot）を 次へ：飛ばす＝2：1 に。返事を選ぶ行（ノアの返事）は2つを同じ幅のまま（.ch で 1：1）。幕間・見つけた枠も同じ枠を使う -->
@@ -273,6 +274,17 @@ body.land #moreHint{display:none}
 #info .mb .bar span{display:block;height:100%}
 #info .mb .mbn{font-variant-numeric:tabular-nums}
 #info .ms{font-size:.78rem;color:#cde}
+/* 0.107.0 カードは顔（小）と2行だけ。予測も3行ほど */
+#info.mini .pf{width:40px;height:40px;margin:0 8px 0 0}
+#info .mf{font-size:.72rem;color:#ffd27a;margin-left:2px}
+#info .mbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+#info .mbs .mb{grid-template-columns:auto 1fr auto;gap:4px}
+#info .pv{font-size:.8rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#info .pv b{font-size:.95rem;color:#fff}
+#info.pred{min-height:0;padding:5px 8px;line-height:1.35}
+#info.pred .pf{width:40px;height:40px;margin:0 8px 0 0}
+#info.pred .big{font-size:1rem}
+#mtext .pdet{line-height:1.6;margin-bottom:6px}
 /* 0.99.5 上のお知らせを2行まで（押すと全部。これまでの出来事にも残る） */
 #msg:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0;margin-bottom:4px}
 .bar{height:7px;background:#333;border-radius:3px;overflow:hidden;margin:1px 0 3px}
@@ -572,7 +584,7 @@ body.calm #tPress{animation:none}
   <button id="bEnd">ターン終了</button>
 </div>
 <div id="prep" role="dialog" aria-modal="true" aria-label="章の前の準備"><div id="pbox"></div></div>
-<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.106.0</div></div></div></div>
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.107.0</div></div></div></div>
 <div id="chCard" aria-live="assertive"><div class="band"><div id="chNo" class="pin"></div><div id="chName" class="pin"></div><div id="chSub" class="pin"></div></div></div>
 <div id="part" role="dialog" aria-modal="true" aria-labelledby="partName"><div id="partNo" class="pin"></div><div id="partName" class="pin"></div><div id="partSub" class="pin" aria-live="polite"></div><div id="partFoot"></div></div>
 <div id="mk" role="dialog" aria-modal="true" aria-label="幕間"><div id="mkbox">
@@ -4662,7 +4674,7 @@ function wepPow(u,w){ return wepBase(u,w)+elemPow(u,w); }
 function wepCmds(u){ return wepsOf(u).map(w=>{ const at=attackTargets(u,w), c=wepCost(u,w), ok=canPay(u,w), net=w.e==='網', pw=net?0:wepPow(u,w);
   const why=w.co?'反撃のときだけ使える':!canAct(u)?'乗る人がいない':u.hold?`${u.hold.name}を持っている間は攻撃できない`:!ok?`${resName(u)}が足りない（使う量 ${c}・のこり ${resOf(u)}）`:at.length?'':'届く相手がいない';
   const dm=!net&&at.length?Math.max(...at.map(t=>dmgOf(u,coverOf(u,t)||t,w))):null;
-  return {w,at,c,pw,net,why,dm,off:!at.length||!ok||!!u.hold,act:()=>startAct({name:w.n,list:at,label:t=>{ const c=coverOf(u,t); return c?`${t.name}　→ ${c.name}がかばう　命中${hitRate(u,c,w)}%　${w.e==='網'?'止める':dmgOf(u,c,w)}`:`${t.name}　命中${hitRate(u,t,w)}%　${w.e==='網'?'止める':dmgOf(u,t,w)}`; },card:t=>(coverOf(u,t)?`<small><b>${coverOf(u,t).name}</b>が${t.name}をかばう（${coverOf(u,t).name}が受ける）</small><br>`:'')+atkCard(u,coverOf(u,t)||t,w)+(w.twice?'<br><small>2回つつく（2回目も同じ命中とダメージ・EP は1回分）</small>':''),run:t=>{doAttack(u,t,true,w);
+  return {w,at,c,pw,net,why,dm,off:!at.length||!ok||!!u.hold,act:()=>startAct({name:w.n,list:at,label:t=>{ const c=coverOf(u,t); return c?`${t.name}　→ ${c.name}がかばう　命中${hitRate(u,c,w)}%　${w.e==='網'?'止める':dmgOf(u,c,w)}`:`${t.name}　命中${hitRate(u,t,w)}%　${w.e==='網'?'止める':dmgOf(u,t,w)}`; },mini:t=>{ const c=coverOf(u,t); return atkMini(u,c||t,w,c?`${c.name}がかばう`:''); },card:t=>(coverOf(u,t)?`<small><b>${coverOf(u,t).name}</b>が${t.name}をかばう（${coverOf(u,t).name}が受ける）</small><br>`:'')+atkCard(u,coverOf(u,t)||t,w)+(w.twice?'<br><small>2回つつく（2回目も同じ命中とダメージ・EP は1回分）</small>':''),run:t=>{doAttack(u,t,true,w);
         if(w.twice&&!G.over&&!t.out&&!u.out&&canAct(u)){ if(u.maxEp!=null) u.ep+=wepCost(u,w); addLog(`${u.name}は続けてもう一度つついた。`); doAttack(u,t,true,w); }   // 0.36.0 ツバメのつつき（2回攻撃・EP は1回分）
         if(!postAttack(u)) finish(u);}})}; }); }   /* 0.80.0 ツバメの仕上げ */
 function menuCommands(u){
@@ -4716,7 +4728,7 @@ function menuCommands(u){
           run:q=>{u.birdT=G.turn;G.clear.push({x:q.x,y:q.y,r:SK.birdR,t:G.turn});computeVis();addLog(`${u.name}が口笛を吹くと、鳥たちが飛んでいき、${DIR8(u,q)}の霧を晴らした。`);G.mode='menu';G.sel=u;}})}); }
     const pt=talkTargets(u), tr=talkReach(u), tw=eightOn(u)?(tr>1?`まわり${tr}マス`:'まわり8マス'):tr>1?`${tr}マス以内`:'隣';   /* 0.55.1 見渡し */
     cmds.push({label:'説得・呼びかけ',sub:pt.length?`${tw}に ${pt.length}`:`${tw}に相手がいない`,off:!pt.length,key:pt.length>0,
-      act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(u,t)}%`}　-${persuadeAmount(u,t)}`,card:t=>perCard(u,t),run:t=>{persuade(u,t);finish(u);}})});
+      act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(u,t)}%`}　-${persuadeAmount(u,t)}`,mini:t=>perMini(u,t),card:t=>perCard(u,t),run:t=>{persuade(u,t);finish(u);}})});
     /* 0.12.0 アマラのうた（そのターン・行動を使う・乱数は使わない） */
     /* 0.31.1 5マス以内の敵全員のこころの壁を半分・2ターン（11/7 ヒロさん）。重ねても半分のまま。霧で見えない敵にも届くが、名前は出さない */
     if(u.footSkill==='song') songCmd(u,u,cmds);
@@ -4784,15 +4796,15 @@ function menuCommands(u){
       const pt=canAct(u)?adjEnemies(u).filter(e=>!e.obj):[];
       cmds.push({label:`${sh.name}の大声`,sub:!canAct(u)?'乗る人がいない':pt.length?`乗ったまま、隣に ${pt.length}`:'隣に相手がいない',off:!pt.length,key:pt.length>0,
         act:()=>startAct({name:'大声',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(sh,t)}%`}　-${persuadeAmount(sh,t)}`,
-          card:t=>`<small>${sh.name}が${u.name}に乗ったまま</small><br>`+perCard(sh,t),run:t=>{sh.x=u.x;sh.y=u.y;const n0=REC?REC.length:0;persuade(sh,t);if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u;finish(u);}})}); }   // 0.27.0 via＝乗っている機械（戦いの場面は機械に乗ったまま・11/7 ヒロさん）
+          mini:t=>perMini(sh,t,`${u.name}に乗ったまま`),card:t=>`<small>${sh.name}が${u.name}に乗ったまま</small><br>`+perCard(sh,t),run:t=>{sh.x=u.x;sh.y=u.y;const n0=REC?REC.length:0;persuade(sh,t);if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u;finish(u);}})}); }   // 0.27.0 via＝乗っている機械（戦いの場面は機械に乗ったまま・11/7 ヒロさん）
     /* 0.32.0 コモリの説得（11/7 ヒロさん「コモリだけ唯一機械なのに説得ができる。人をコモリがわから載せたり下ろしたりをするのは無しで良い」）。
        コモリの「乗せる」はなくした（人が自分で「乗る」、乗っている人が「降りる」はほかの機械と同じ）。説得は隣の相手だけ・コモリの行動を使う（仮） */
     if(u.speak){ const pt=talkTargets(u);
       cmds.push({label:'説得・呼びかけ',sub:pt.length?`隣に ${pt.length}・説得力 ${perOf(u)}`:'隣に相手がいない',off:!pt.length,key:pt.length>0,
-        act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(u,t)}%`}　-${persuadeAmount(u,t)}`,card:t=>perCard(u,t),run:t=>{persuade(u,t);finish(u);}})}); }
+        act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(u,t)}%`}　-${persuadeAmount(u,t)}`,mini:t=>perMini(u,t),card:t=>perCard(u,t),run:t=>{persuade(u,t);finish(u);}})}); }
     if(finOn(u,'コモリ')&&u.seats[1]){ const b=u.seats[1]; b.x=u.x; b.y=u.y; const pt=G.komoT===G.turn?[]:adjEnemies(u).filter(e=>!e.obj);   /* 0.80.0 コモリの仕上げ（コモリの行動とは別・1ターンに1回） */
       cmds.push({label:`${b.name}の説得（後ろの席）`,sub:G.komoT===G.turn?'このターンはもう使った':pt.length?`乗ったまま、隣に ${pt.length}・コモリの行動は残る`:'隣に相手がいない',off:!pt.length,
-        act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(b,t)}%`}　-${persuadeAmount(b,t)}`,card:t=>`<small>${b.name}がコモリの後ろの席から（コモリの行動は残ります）</small><br>`+perCard(b,t),
+        act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(b,t)}%`}　-${persuadeAmount(b,t)}`,mini:t=>perMini(b,t,`${b.name}・後ろの席から`),card:t=>`<small>${b.name}がコモリの後ろの席から（コモリの行動は残ります）</small><br>`+perCard(b,t),
           run:t=>{ b.x=u.x; b.y=u.y; G.komoT=G.turn; const n0=REC?REC.length:0; persuade(b,t); if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u; if(!G.over){ G.mode='menu'; G.sel=u; } }})}); }
     /* 0.10.1 カモメ：つかむ（動く前・行動を使わない）／降ろす（となりのマスへ・カモメの行動はここで終わる） */
     if(u.carry&&!u.hold){ const gt=grabTargets(u);
@@ -5333,31 +5345,35 @@ function itemsInPlay(list){ const r=[]; for(const [u,why] of list){ const it=ite
 function atkItems(a,t){ const l=[[a]]; if(a.kind==='machine'&&a.seats) a.seats.forEach(s=>{ if(s) l.push([s,'']); }); l.push([t]); return itemsInPlay(l); }
 /* 0.99.5 マップのカードは、顔と必要なことだけ（11/25 ヒロさん「マップの時のカードは大きすぎるので、顔グラと必要な情報だけに」）。説明の文・式・攻撃方法・育ちは unitHTML の full（カードを押すと出る「くわしく」）に */
 function mbar(lb,v,mx,col){ return `<span class="mb"><span>${lb}</span><span class="bar"><span style="width:${mx?Math.max(0,100*v/mx):0}%;background:${col}"></span></span><span class="mbn">${v}/${mx}</span></span>`; }
+/* 0.107.0 カードをもっと小さく（12/13 ヒロさん「行動時のキャラカードが大きすぎる…押せば詳しく見えるくらいでちょうどいい」）。
+   マップのカードは顔（小）・名前とLv・耐久と EP（敵は闇の心）の2行だけ。行動ずみ・止まっているなどの印は名前の横に短く。
+   力・守り・席・品・クラスなどは、カードを押すと出る「くわしく」へ */
 function unitMini(u){
   if(u.npc) return unitHTML(u,false);
-  const isM=u.kind==='machine',en=u.side==='enemy',cls=en?'e':(isM?'m':'p'), sm=[];
-  let s=`<div class="mn ${cls}">${u.obj?'❄':isM?'⚙':'☺'} ${u.name}${u.lv!=null?` Lv${u.lv}`:''}${!en&&u.cls?` <small>${clsName(u)}</small>`:''}${en?' <small>霧の側</small>':''}</div>`;
+  const isM=u.kind==='machine',en=u.side==='enemy',cls=en?'e':(isM?'m':'p'), fl=[];
+  if(u.side==='ally'&&u.done&&G.phase==='player'&&!G.over) fl.push('行動ずみ');
+  if(isM&&u.broken) fl.push('止まっている');
+  if(en&&u.stun) fl.push('網で止まっている');
+  if(u.guest) fl.push('まだ仲間ではない');
+  let s=`<div class="mn ${cls}">${u.obj?'❄':isM?'⚙':'☺'} ${u.name}${u.lv!=null?` Lv${u.lv}`:''}${en?' <small>霧の側</small>':''}${fl.length?` <b class="mf">${fl.join('・')}</b>`:''}</div><div class="mbs">`;
   s+=mbar('耐久',u.hp,u.maxHp,en?'#e66':'#5c5');
-  if(en&&u.obj){}
-  else if(en){ s+=mbar(resName(u),u.mp,u.maxMp,'#e8c');
-    sm.push(`こころの壁 ${wallOf(u)}${wallOf(u)!==u.wall?'（うたで半分）':''}`);
-    if(u.noAtk) sm.push('攻撃してこない'); else if(u.counterOnly) sm.push('動かず、反撃だけ'); else sm.push(`よく狙う：${u.prefers==='person'?'降りている人':'機械'}`);
-    if(u.stun) sm.push('網で止まっている'); }
-  else if(isM){
-    if(u.maxEp!=null) s+=mbar('EP',u.ep,u.maxEp,'#6cf');
-    if(u.broken) sm.push(`<b>止まっている</b>（隣で「直す」あと${u.fixLeft}）`);
-    sm.push(u.seats.map((r,i)=>`${i?'後ろ':'前'} ${r?`<span class="p">${r.name}</span>${r.lv!=null?` Lv${r.lv}`:''}`:'空き'}`).join('　'));
-    if(!u.broken&&!u.solo&&!u.seats[0]) sm.push('無人では動けない');
-    if(u.speak) sm.push(`説得力 ${perOf(u)}`);
-    if(u.hold) sm.push(`つかんでいる：<span class="p">${u.hold.name}</span>`); }
-  else sm.push(`力 ${statOf(u,'str')}　守り ${statOf(u,'def')}　説得力 ${perOf(u)}　移動 ${movOf(u)}`);
-  if(!en&&u.item) sm.push(`品 ${u.item}${!itemLive(u)?'（乗っているあいだは効かない）':''}`);
-  if(u.guest) sm.push('<b>まだ仲間ではない</b>（味方が隣へ行くと仲間に）');
-  if(u.stay) sm.push('舞台から動かない・倒れると負け');
-  if(!en&&heartOf(u)) sm.push(`このターン 説得力+${heartAmt()}`);
-  if(u.side==='ally'&&u.done&&G.phase==='player'&&!G.over) sm.push('<b>行動ずみ</b>');
-  return s+`<div class="ms">${sm.join('　')}</div>`;
+  if(en&&!u.obj) s+=mbar(resName(u),u.mp,u.maxMp,'#e8c');
+  else if(isM&&u.maxEp!=null) s+=mbar('EP',u.ep,u.maxEp,'#6cf');
+  return s+'</div>';
 }
+/* 0.107.0 予測の小さいカード（攻撃・説得）。くわしい予測（品・闇の心の下がり方・反撃の会心など）はカードを押すと出る */
+function atkMini(u,t,w,cv){ w=w||wepsOf(u)[0];
+  const c=wepCost(u,w), ep=c?` <small>${resName(u)} ${resOf(u)}→${resOf(u)-c}</small>`:'';
+  const hd=`<div class="mn"><span class="${t.side==='enemy'?'e':'m'}">${t.name}</span> へ ${w.n}${cv?` <small>（${cv}）</small>`:''}${ep}</div>`;
+  if(w.e==='網') return hd+`<div class="pv">命中 <b>${hitRate(u,t,w)}%</b>　当たれば <b>${netTurns(u)}ターン止める</b></div>`;
+  const d=man(u.x,u.y,t.x,t.y), dm=dmgOf(u,t,w), left=Math.max(0,t.hp-dm);
+  const cw=left>0&&canCounter(t)?bestWep(t,u,d):null;
+  return hd+`<div class="pv">命中 <b>${hitRate(u,t,w)}%</b>　ダメージ <b>${dm}</b>　クリティカル <b>${critRate(u,t,w)}%</b></div>`+
+    `<div class="pv">当たれば のこり ${left}/${t.maxHp}${left===0?'（晴れる）':''}　${cw?`反撃あり ${hitRate(t,u,cw)}%・${dmgOf(t,u,cw,undefined,true)}`:'反撃なし'}</div>`; }
+function perMini(u,t,pre){ const v=persuadeAmount(u,t), left=Math.max(0,t.mp-v), m=t.kind==='machine';
+  return `<div class="mn"><span class="e">${t.name}</span> へ ${m?'呼びかけ':'説得'}${pre?` <small>（${pre}）</small>`:''}</div>`+
+    `<div class="pv">${RULES.persuade.sure?'<b>必ず届く</b>':`見込み <b>${persuadeRate(u,t)}%</b>`}　${resName(t)} <b>-${v}</b>　クリティカル <b>${pcritRate(u,t)}%</b></div>`+
+    `<div class="pv">届けば のこり ${left}/${t.maxMp}${left===0?'（霧から戻る）':''}</div>`; }
 function unitHTML(u,full){
   if(u.npc) return `<div class="m" style="font-weight:bold">⚙ ${u.name}</div><small>${u.note}</small>`;   // 0.36.0 9章のカササギ（戦わない）
   const isM=u.kind==='machine',en=u.side==='enemy',cls=en?'e':(isM?'m':'p');
@@ -5532,7 +5548,7 @@ function infoTarget(){
   return G.sel||null;
 }
 function infoHTML(){
-  if(G.mode==='predict'&&G.act){ const a=G.act; return (G.sel?`<img class="pf" alt="" data-u="${G.units.indexOf(G.sel)}" src="${pfURL(G.sel)}">`:'')+a.card(a.list[a.idx]); }
+  if(G.mode==='predict'&&G.act){ const a=G.act, t=a.list[a.idx]; return (G.sel?`<img class="pf" alt="" data-u="${G.units.indexOf(G.sel)}" src="${pfURL(G.sel)}">`:'')+'<span class="more">くわしく ›</span>'+(a.mini?a.mini(t):a.card(t)); }   /* 0.107.0 攻撃・説得は小さい予測。押すと a.card の全部 */
   const t=infoTarget();
   if(!t) return `<small>マップの人やマスを押すと、ここに出ます。</small><br>部品 ${G.parts}　宝石 ${G.gems}　灯のかけら ${G.shards}`;
   if(t.tile) return terrainHTML(t.tile[0],t.tile[1]);
@@ -5558,7 +5574,7 @@ function hint(parent,html){ const d=document.createElement('div'); d.className='
 function updatePanel(){
   $('stat').innerHTML=statusHTML();
   $('msg').textContent=G.msg||''; $('msg').classList.remove('open');   /* 0.99.5 縦では2行まで。押すと全部 */
-  $('info').innerHTML=infoHTML(); $('info').classList.toggle('mini',!!$('info').querySelector('.mn'));   /* 0.99.5 */
+  $('info').innerHTML=infoHTML(); $('info').classList.toggle('mini',!!$('info').querySelector('.mn')); $('info').classList.toggle('pred',G.mode==='predict');   /* 0.99.5 */   /* 0.107.0 pred＝予測のカードも小さく */
   const hadFocus=$('cmd').contains(document.activeElement);
   const c=$('cmd'); c.innerHTML='';
   if(G.over){
@@ -5645,7 +5661,8 @@ function showParty(){
 }
 function showDetail(){
   let u=null;
-  if(G.mode==='predict'&&G.act){ const t=G.act.list[G.act.idx]; if(t&&t.name) u=t; }
+  if(G.mode==='predict'&&G.act){ const a=G.act, t=a.list[a.idx];   /* 0.107.0 予測のくわしく＝今までの大きい予測と、相手のくわしく */
+    openModal(`<div class="pdet">${a.card(t)}</div>`+(t&&t.name?`<hr>${unitHTML(t,true)}`:''),[['閉じる',closeModal,'wide']]); return; }
   if(!u){ const t=infoTarget(); if(t&&!t.tile) u=t; }
   if(!u){ showParty(); return; }
   openModal(unitHTML(u,true),[['閉じる',closeModal,'wide']]);
