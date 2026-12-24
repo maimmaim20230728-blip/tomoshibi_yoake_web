@@ -104,6 +104,8 @@ body.land #panel{flex:1;min-width:0;overflow-y:auto;scroll-padding-top:calc(var(
 .xmsg{min-height:1.3em;font-size:.85rem;color:#ffe296;margin:2px 0 6px}
 .xlist{margin-top:8px;max-height:48vh;overflow:auto}
 .xrow{border-top:1px solid #2a3050;padding:6px 0}
+#mbox.stk .xlist{max-height:none;overflow:visible}
+#mbox.stk #mbtns{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:8px 12px 12px;background:var(--panel);border-top:1px solid var(--line)}
 #xqr{display:block;margin:8px auto 4px;background:#fff;image-rendering:pixelated;max-width:100%;height:auto}
 .xqpg{text-align:center;font-size:1.05rem;color:#ffe296;margin:2px 0}
 .xnew{display:inline-block;margin-left:8px;padding:0 6px;border-radius:4px;background:#2c5a3a;color:#d8ffd8;font-size:.8rem}
@@ -180,7 +182,11 @@ button .mbar i{width:11px;height:12px}
 .prow.open .prb{border-color:var(--key)}
 .prow .pcard.inrow{grid-column:1 / 3;border-color:var(--key)}
 .psort{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}.psort label{display:block;min-width:0;font-size:.75rem;color:#c8cde8}.psort span{display:block}
-.psort select{width:100%;min-height:44px;font:inherit;font-size:.9rem;color:#fff;background:var(--btn);border:1px solid var(--btnline);border-radius:8px;padding:4px 6px}
+.psort select,.chset select{width:100%;min-height:44px;font:inherit;font-size:.9rem;color:#fff;background:var(--btn);border:1px solid var(--btnline);border-radius:8px;padding:4px 6px}
+.psort .w2{grid-column:1 / -1}.psort .pchk{grid-column:1 / -1;display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;color:#fff}.pchk input{width:22px;height:22px;flex:none;accent-color:#f0c850}
+.prows .prsep{grid-column:1 / -1;font-size:.82rem;color:#c8cde8;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}.prow .psv{color:#f0dc98}
+.chl{display:grid;gap:6px;margin-top:8px}.chl .chb{text-align:left;padding:8px 10px}.chl .chb small{text-align:left}.chl .chb i{font-style:normal;color:#c8cde8}
+.chset{margin-top:8px}.chset label{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px;align-items:center}.chset p{margin:4px 0 10px;font-size:.88rem;line-height:1.6}
 .pmore summary{cursor:pointer;color:#9fd0ff;min-height:32px;display:list-item;padding:4px 0;list-style-position:inside}
 .pcard .ptot{display:inline-block;font-size:.75rem;border:1px solid #c8a850;color:#f0dc98;border-radius:4px;padding:0 4px;margin-left:4px}
 .pcard details.pwep summary{cursor:pointer;list-style-position:inside}
@@ -390,7 +396,7 @@ body.calm #tPress{animation:none}
   <button id="bEnd">ターン終了</button>
 </div>
 <div id="prep" role="dialog" aria-modal="true" aria-label="章の前の準備"><div id="pbox"></div></div>
-<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.109.0</div></div></div></div>
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.110.0</div></div></div></div>
 <div id="chCard" aria-live="assertive"><div class="band"><div id="chNo" class="pin"></div><div id="chName" class="pin"></div><div id="chSub" class="pin"></div></div></div>
 <div id="part" role="dialog" aria-modal="true" aria-labelledby="partName"><div id="partNo" class="pin"></div><div id="partName" class="pin"></div><div id="partSub" class="pin" aria-live="polite"></div><div id="partFoot"></div></div>
 <div id="mk" role="dialog" aria-modal="true" aria-label="幕間"><div id="mkbox">
@@ -407,12 +413,12 @@ body.calm #tPress{animation:none}
   <div id="btSkip">押すと早送り・もう一度で閉じる</div>
   <div id="btRw"></div>
 </div></div>
-<script src="qrcode.js?v=0.109.0"></script>
-<script src="tap.js?v=0.109.0"></script>
-<script src="sound.js?v=0.109.0"></script>
-<script src="art.js?v=0.109.0"></script>
-<script src="battle.js?v=0.109.0"></script>
-<script src="fx.js?v=0.109.0"></script>
+<script src="qrcode.js?v=0.110.0"></script>
+<script src="tap.js?v=0.110.0"></script>
+<script src="sound.js?v=0.110.0"></script>
+<script src="art.js?v=0.110.0"></script>
+<script src="battle.js?v=0.110.0"></script>
+<script src="fx.js?v=0.110.0"></script>
 <script>
 const RULES={
   chapter:{ maxTurn:10, oil:3, shelter:24, startCursor:[9,9] },
@@ -470,7 +476,7 @@ const RULES={
     '忍び足の靴底':  { who:'人', to:'ア',   eff:'生身のとき、狙われにくくなる', price:5, rare:2, fx:{hide:true} },
     'お茶の水筒':    { who:'人', to:'イ',   eff:'説得しても相手が戻らなかったとき、相手のこころの壁が1下がる', price:10, rare:2, fx:{tea:1} },
     'ふかふか座布団':{ who:'人', to:'イ',   eff:'後ろの席のとき、支援+2', price:10, rare:2, fx:{cushion:2} },
-    '大鍋':          { who:'人', to:'イ',   eff:'留守番にいると、炊き出しの回復が1.5倍', price:10, rare:2, fx:{pot:1.5} },
+    '大鍋':          { who:'人', to:'イ',   eff:'留守番にいると、応援の炊き出しと夜祭りの回復が1.5倍', price:10, rare:2, fx:{pot:1.5} },
     '湯たんぽ':      { who:'人', to:'イ',   eff:'夜の章で、毎ターン耐久が戻る（15%）', price:10, rare:2, fx:{nightRegen:0.15} },
     '輪っか投げ':    { who:'人', to:'ア',   eff:'生身で射程1〜2の攻撃（打）', price:10, rare:2, fx:{ring:true} },
     '軽い骨組み':    { who:'機械', to:'エ', eff:'移動+2・装甲0.8倍', price:10, rare:2, fx:{mov:2,defK:0.8} },
@@ -533,7 +539,7 @@ const RULES={
     '歌い手の譜面':  { who:'人',   to:'イ', eff:'説得力+5', price:25, rare:4, fx:{per:5} },
     '見習いの灯守り帽':{ who:'人', to:'ア', eff:'力+2・守り+2・回避+5', price:25, rare:4, fx:{str:2,def:2,evade:5} },
     '記録係の長い帳面':{ who:'人', to:'イ', eff:'説得力+3・名前のある相手（ボスも）に説得力+5', price:25, rare:4, fx:{per:3,namedPer:5} },
-    '炊き出しの大釜':{ who:'人',   to:'イ', eff:'留守番にいると、炊き出しの回復が2倍・もらう経験値+10%', price:25, rare:4, fx:{pot:2,exp:0.1} },
+    '炊き出しの大釜':{ who:'人',   to:'イ', eff:'留守番にいると、応援の炊き出しと夜祭りの回復が2倍・もらう経験値+10%', price:25, rare:4, fx:{pot:2,exp:0.1} },
     '中継灯のかけら':{ who:'共通', to:'共', eff:'命中+8・クリティカル+5', price:25, rare:4, fx:{hit:8,crit:5} },
     '吹雪よけの覆い':{ who:'機械', to:'エ', eff:'装甲+3・水の攻撃のダメージ半分', price:25, rare:4, fx:{def:3,waterHalf:true} },
     '雪かきの刃':    { who:'機械', to:'エ', eff:'打の攻撃の威力+5', price:25, rare:4, fx:{pow:{'打':5}} },
@@ -567,7 +573,7 @@ const RULES={
         step:{ hp:[4,5,7,9,11,13,15,17,19,20], def:[2,2,3,4,5,6,7,8,9,10], mob:[1,1,2,2,2,3,3,3,4,4], aim:[1,2,2,3,3,4,4,5,5,6], pow:[1,2,2,3,3,3,4,4,4,4] },
         cost:[10,15,20,30,40,50,70,90,120,150], shard:[0,0,0,0,0,0,1,2,3,4], cap:[[16,5],[32,8],[99,10]], disc:0.9, discTo:6,
         band:{hp:'緑',def:'紺',mob:'水色',aim:'赤',pow:'金',ep:'だいだい',back:'紫'} }, 
-  cheer:{ heart:3, exp:10, expMax:100, prayN:5, songRange:5, songWall:0.5, songTurns:2, meal:0.1, chef:2 }, 
+  cheer:{ exp:10, songRange:5, songWall:0.5, songTurns:2, meal:0.1, chef:2, one:0.3, three:3, stun:1 },  
   cls:{ changeLv:20,
     mod:{ '灯守り':{ mul:{per:1.1} },
           '護り手':{ mul:{maxHp:1.5, def:1.5} },      '番人':{ mul:{maxHp:1.2, str:1.2, def:1.2} },
@@ -593,9 +599,9 @@ const RULES={
   logMax:80,
   dismount:{ moveRate:0.5 },
   difficulty:{
-    easy:  { name:'簡単',   levelDiff:-1, byPart:{2:-2,3:-2,4:-2,5:-3}, mach:0.9 },
-    normal:{ name:'普通',   levelDiff:0,  byPart:{2:0,3:0,4:0,5:0}, mach:1  },
-    hard:  { name:'難しい', levelDiff:1,  byPart:{2:3,3:3,4:4,5:5}, mach:1.1  } },  
+    easy:  { name:'簡単',   d:'おすすめのまま進めても、倒れる味方はほとんど出ません。', levelDiff:-1, byPart:{2:-2,3:-2,4:-2,5:-3}, mach:0.9, foe:{hp:[.85,.85,.85,.85,.85],mp:[.75,.75,.75,.75,.75],str:[.8,.7,.65,.65,.6],arm:[0,0,0,0,0],boss:[1,1,1,1,1]} },
+    normal:{ name:'普通',   d:'おすすめで進められますが、ときどき味方が倒れます。', levelDiff:0,  byPart:{2:0,3:0,4:0,5:0}, mach:1, foe:{hp:[1.15,1.7,2.2,2.8,3.4],mp:[1,1.1,1.15,1.2,1.3],str:[1.1,1.3,1.4,1.5,1.6],arm:[.15,.55,.75,.85,.9],boss:[1,1.2,1.5,1.8,2]} },
+    hard:  { name:'難しい', d:'おすすめだけでは苦しくなります。光と応援、乗り組みと改造を考えて進めます。', levelDiff:1,  byPart:{2:3,3:3,4:4,5:5}, mach:1.1, foe:{hp:[1.2,1.9,2.6,3.2,4.2],mp:[1.1,1.15,1.2,1.3,1.4],str:[1.2,1.5,1.6,1.7,1.85],arm:[.25,.45,.65,.8,.9],boss:[1,1.2,1.5,1.8,2]} } },   
   enemyLevel:{ base:3, perCh:9, hpAcc:0.015, mpAcc:0.005,
     growth:{ shadow:{ hp:2, str:1, def:0.5, mp:2, wall:0.5 },
              elif2:{ hp:2, str:0, def:0.5, mp:1, wall:0.25 },
@@ -914,7 +920,7 @@ const CHAPTERS={
     spawn:{ 1:[['shadow',7,0,{v:3}],['shadow',15,0,{v:1}],['beast',19,5]], 3:[['shadow',19,1,{v:4}],['beast',12,0,{v:4}],['shadow',19,11,{v:2}]], 5:[['shadow',5,0],['shadow',19,7,{v:3}],['beast',17,0,{v:2}]] },
     winLog:'8ターン、うたは一度も途切れなかった。市場に、昼のにぎわいが戻った。', winWhy:'うたを守りきった', resultHead:'うたを守りきりました', retry:'もう一度、市場へ。',
     startMsg:'4章「市場のうた」。市場の舞台で、アマラが歌っています。味方が隣へ行くと、アマラとそばのウタカタが仲間になります。8ターン目が終わるまで、アマラを守ってください。アマラが倒れると負けです。'},
- 5:{title:'影の行列', night:true, maxTurn:10, enemyLv:3, mob:{hp:0.7,str:0.7,def:0.7}, cursor:[9,9], shed:'家', elifLv:3,
+ 5:{title:'影の行列', night:true, cheer:true, maxTurn:10, enemyLv:3, mob:{hp:0.7,str:0.7,def:0.7}, cursor:[9,9], shed:'家', elifLv:3,
     map:[
 "~~~~~.....TT.....T..",
 "~~~~..BBB.........T.",
@@ -2387,7 +2393,7 @@ function startChapter(gd){
   for(const j of ex) if(j.msg) addLog(j.msg);
   if(G.stageU&&!G.stageU.guest) addLog(`${G.stageU.name}は舞台に立って歌っている。`);
   { const tk=gd?K.startTalk:'c'+ch; if(BTALK[tk]) talkQ(tk); }
-  if(K.cheer) addLog(G.home.length?`留守番の${G.home.join('、')}が、灯台のユラに応援を託した。1ターンに1回、「応援」で出せます。`:'留守番の人がいないので、応援は出せません（準備画面で「留守番にする」と出せます）。');
+  if(K.cheer) addLog(G.home.length?`留守番の${G.home.join('、')}が、灯台のユラに応援を託した。1ターンに1回、「応援」で4つの中から選べます。`:'留守番の人がいないので、応援は出せません（準備画面で「留守番にする」と出せます）。');
   startTurn();
 }
 
@@ -2460,6 +2466,7 @@ function computeVis(){ const s=new Set();
   for(const k in (G.glow2||{})){ if(G.turn>G.glow2[k]) continue; const [gx,gy]=unkey(k); for(const [dx,dy] of [[0,0],...DIRS]) s.add(key(gx+dx,gy+dy)); }
   for(const k in (G.glow||{})){ if(G.glow[k]!==G.turn) continue; const [gx,gy]=unkey(k); for(const [dx,dy] of [[0,0],...DIRS]) s.add(key(gx+dx,gy+dy)); }
   for(const c of (G.clear||[])){ if(c.t!==G.turn) continue; for(let dy=-c.r;dy<=c.r;dy++)for(let dx=-c.r;dx<=c.r;dx++) if(Math.abs(dx)+Math.abs(dy)<=c.r) s.add(key(c.x+dx,c.y+dy)); }
+  if(cheerFx('see')) for(const e of enemies()) s.add(key(e.x,e.y));
   for(const e of enemies()) if(e.obj) s.add(key(e.x,e.y));
   for(const k of allies()) if(k.kekkai){ const r=kekR(k); for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++) if(Math.abs(dx)+Math.abs(dy)<=r) s.add(key(k.x+dx,k.y+dy)); }
   G.vis=s; }
@@ -2485,14 +2492,17 @@ function seeU(u){ return !!u&&isVis(u.x,u.y)&&!(u.side==='enemy'&&u.unseen&&!uns
 function seeAt(x,y){ const u=unitAt(x,y); return u?seeU(u):isVis(x,y); }
 function junU(){ return G&&G.units?G.units.find(u=>u.named==='jun'&&u.side==='enemy'&&!u.out)||null:null; }
 const SK=RULES.skill, LB=RULES.litBonus;
-function power(u){ if(u.side==='ally'&&u.kind==='machine'){ const f=(u.atkBack&&u.seats[1])||u.seats[0];
+function power(u){ const v=power0(u), k=u.side==='ally'?cheerFx('pow'):null; return k?Math.round(v*k):v; }
+function power0(u){ if(u.side==='ally'&&u.kind==='machine'){ const f=(u.atkBack&&u.seats[1])||u.seats[0];
     const v=Math.round(u.str*pilotK(u))+(f?(u.atkStat==='sup'&&f===u.seats[1]?supOf(u):statOf(f,u.atkStat))+(u.atkStat==='pilot'&&f===u.seats[0]?ifx(u,'frontPilot'):0):RULES.machine.noPilotPower)+modFx(u,'pow');
     const v2=Math.round(v*clsK(u,'pow'));
     return u.seats[0]&&u.seats[0].rideSkill==='brute'?Math.round(v2*SK.brute):v2; }
   const s=statOf(u,'str')+ifx(u,'footStr'); const s2=u.kind==='person'&&u.footSkill==='strong'?Math.round(s*SK.strong):s; const s3=aloneOn(u)?Math.round(s2*SK.alone):s2; return akariOn(u)?Math.round(s3*SK.akari):s3; }  
-function defense(u){ let d=statOf(u,'def')+(G&&!G.day&&ifx(u,'nightDef')?ifx(u,'nightDef'):0)+seatFx(u,'frontDef',true); if(  u.side==='ally'&&u.kind==='machine'&&u.seats[1]&&u.seats[1].rideSkill==='guard') d=Math.round(d*backK(u,SK.guard)); if(aloneOn(u)) d=Math.round(d*SK.alone);  if(akariOn(u)) d=Math.round(d*SK.akari);  return Math.round(d*clsK(u,'def')); }  
+function defense(u){ const v=defense0(u), k=u.side==='enemy'?cheerFx('edef'):null; return k?Math.floor(v*k):v; }
+function defense0(u){ let d=statOf(u,'def')+(G&&!G.day&&ifx(u,'nightDef')?ifx(u,'nightDef'):0)+seatFx(u,'frontDef',true); if(  u.side==='ally'&&u.kind==='machine'&&u.seats[1]&&u.seats[1].rideSkill==='guard') d=Math.round(d*backK(u,SK.guard)); if(aloneOn(u)) d=Math.round(d*SK.alone);  if(akariOn(u)) d=Math.round(d*SK.akari);  return Math.round(d*clsK(u,'def')); }  
 function lvFx(u,k){ const L=RULES.allyLevel; return u&&u.side!=='enemy'&&u.kind==='person'&&u.lv!=null?Math.trunc(L.personGrow[k]*(u.lv-L.base)):0; }
-function hitBonus(u){ let b=ifx(u,'hit')+lvFx(u,'hit'); if(u.side==='ally'&&u.kind==='machine'){ for(const s of u.seats) b+=ifx(s,'rideHit'); b+=modFx(u,'hit')+frontCommon(u,'hit'); }
+function hitBonus(u){ return hitBonus0(u)+(u.side==='ally'?cheerFx('hit')||0:-(cheerFx('ehit')||0)); }
+function hitBonus0(u){ let b=ifx(u,'hit')+lvFx(u,'hit'); if(u.side==='ally'&&u.kind==='machine'){ for(const s of u.seats) b+=ifx(s,'rideHit'); b+=modFx(u,'hit')+frontCommon(u,'hit'); }
   if(G&&!G.day) b+=u.side==='ally'&&u.kind==='machine'?seatFx(u,'nightHit'):ifx(u,'nightHit');
   return b+nearMachineFx(u,'lamp',2,m=>!G.day||!!ifx(m,'lampDay')); } 
 function aimK(u){ const sm=u.side==='ally'&&u.kind==='machine'&&u.seats;
@@ -2506,7 +2516,7 @@ function hyoshiK(u){ return u&&u.side==='ally'&&u.kind==='machine'&&u.seats&&u.s
 function evadeOf(u){ if(netted(u)) return 0;
   let e=(u.evade+ifx(u,'evade')+modFx(u,'evade')+lvFx(u,'evade')+frontCommon(u,'evade')+(patrolOn(u)?SK.patrolEva:0))*pilotK(u);   if(u.side==='ally'&&u.kind==='machine'&&u.seats.some(s=>s&&s.rideSkill==='wave')&&nearWater(u)) e*=SK.wave; e*=mireK(u);  e*=maiK(u)*hyoshiK(u)*clsK(u,'evade'); if(aloneOn(u)) e*=SK.alone;  
   const td=G&&u.x!=null&&/[w~]/.test(terrain(u.x,u.y))?seatFx(u,'tide'):0;
-  return Math.round(e)+td+flagOf(u)+(finOn(u,'ナミノリ')&&G&&u.x!=null&&/[w~]/.test(terrain(u.x,u.y))?20:0); }  
+  return Math.round(e)+(u.side==='ally'?cheerFx('eva')||0:0)+td+flagOf(u)+(finOn(u,'ナミノリ')&&G&&u.x!=null&&/[w~]/.test(terrain(u.x,u.y))?20:0); }  
 function netted(u){ return !!(u&&u.netted&&u.stun>0); }
 function canCounter(u){ if(u.side==='enemy') return !netted(u)&&!u.noAtk;  if(u.kind==='machine') return (canAct(u)||!!u.selfCounter)&&!u.hold;  return u.footSkill==='counter'; }
 function wepsOf(u){ const ws=u.weps||(ifx(u,'ring')?[{n:'輪っか投げ',e:'打',r:[1,Math.max(2,(u.range||[1,1])[1])],p:0,h:0}]:[{n:u.atk,e:u.elem,r:u.range,p:0,h:0}]);
@@ -2528,7 +2538,7 @@ function darkBack(dmg){ return Math.ceil(dmg*RULES.dark.recover); }
 function hitRate(a,t,w){ if(sureOn(a)) return 100; w=w||wepsOf(a)[0];  const R=RULES.hit, ab=a.side==='ally'&&lit(a.x,a.y); return clamp(Math.round((R.base+(w.h||0)+hitBonus(a)+(ab?LB.hit:0)-evadeOf(t)-(blizOn()?CH().bliz.hit:0))*aimK(a)*clsK(a,'hit')*(gusted(a)?SK.gust:1)*(a.kind==='machine'&&t&&t.kind==='person'?R.machVsPerson:1)),R.min,R.max); }
 function gusted(u){ return !!(G&&u&&u.gust!=null&&G.turn<=u.gust); }
 function dmgOf(a,t,w,dist,ctr){ w=w||wepsOf(a)[0];  if((w.e||a.elem)==='網') return 0;
-  const ab=a.side==='ally'&&lit(a.x,a.y), e=w.e||a.elem, dv=a.kind==='person'&&a.footSkill==='appraise'&&t.kind==='machine'?Math.round(defense(t)*SK.appraise):defense(t);
+  const ab=a.side==='ally'&&lit(a.x,a.y), e=w.e||a.elem, dv=a.kind==='person'&&a.footSkill==='appraise'&&t.kind==='machine'?Math.round(defense(t)*SK.appraise):a.side==='enemy'&&t.side==='ally'&&t.kind==='machine'?Math.round(defense(t)*(1-foeArm())):defense(t);
   let d=Math.max(RULES.dmg.min,wepBase(a,w)+elemPow(a,w)+(ab?LB.dmg:0)+(ctr?ctrPow(a):0)-dv); if(e==='水'&&t.kind==='machine') d=Math.ceil(d*RULES.dmg.waterVsMachine);
   if(e==='光'&&t.sub==='shadow') d=Math.ceil(d*RULES.dmg.lightVsShadow);
   { const vm=a.kind==='person'&&t.kind==='machine'?ifx(a,'vsMach'):0; if(vm) d=Math.ceil(d*vm); }
@@ -2538,22 +2548,23 @@ function dmgOf(a,t,w,dist,ctr){ w=w||wepsOf(a)[0];  if((w.e||a.elem)==='網') re
   const wd=nearMachineFx(t,'wind',1); if(wd) d=Math.max(RULES.dmg.min,d-wd);
   if(a.side==='enemy'&&a.sub==='shadow'&&kekkaiOf(t)) d=Math.max(RULES.dmg.min,Math.ceil(d*SK.kekkai));
   if(bubbleFor(t)) d=Math.max(RULES.dmg.min,Math.round(d*SK.bubble));
+  { const g=a.side==='enemy'&&t.side==='ally'?cheerFx('guard'):null; if(g) d=Math.max(RULES.dmg.min,Math.round(d*g)); }
   return d; }
 function bubbleFor(t){ if(!G||!G.units||PREP.on||!t||t.side!=='ally'||t.inMachine||!G.units.includes(t)) return null;
   const s=G.units.find(s=>s!==t&&s.side==='ally'&&s.name==='シャボン'&&!s.out&&s.seats&&s.seats[0]&&man(s.x,s.y,t.x,t.y)===1)||null; return s&&bubbleLeft(s,t)?s:null; }
 function critOf(u){ let c=(u.crit||0)+ifx(u,'crit'); if(u.side==='ally'&&u.kind==='machine'&&u.seats&&u.seats[0]) c+=(u.seats[0].crit||0)+ifx(u.seats[0],'crit'); return c; }
 function critK(u){ const E=RULES.crit.enemy; return u.side==='enemy'?(u.named||u.boss?E.named:E.mob):kansokuK(u); } 
-function critRate(a,t,w){ w=w||wepsOf(a)[0]; return clamp(Math.round((critOf(a)+(w.c||0))*critK(a)*clsK(a,'crit')),0,RULES.crit.max); }
-function pcritRate(p,t){ return clamp(Math.round(((p.pcrit||0)+ifx(p,'crit'))*critK(p)*footPerK(p,t)),0,RULES.crit.max); }
+function critRate(a,t,w){ w=w||wepsOf(a)[0]; return clamp(Math.round((critOf(a)+(w.c||0))*critK(a)*clsK(a,'crit'))+(a.side==='ally'?cheerFx('crit')||0:0),0,RULES.crit.max); }
+function pcritRate(p,t){ return clamp(Math.round(((p.pcrit||0)+ifx(p,'crit'))*critK(p)*footPerK(p,t))+(p.side==='ally'?cheerFx('crit')||0:0),0,RULES.crit.max); }
 function footPerK(p,t){ return p&&p.side==='ally'&&p.kind==='person'&&!p.inMachine&&t&&t.side==='enemy'&&t.kind!=='machine'?RULES.persuade.footCrit:1; }
 function talkReach(p){ return 1+ifx(p,'talk')+(p.footSkill==='loud'?1:0)+(p.footSkill==='farsong'&&!p.inMachine?SK.farsong:0)+(advOf(p)==='呼び手'&&!p.inMachine?RULES.cls.ex.talk:0); }  
 function critUp(v){ return Math.ceil(v*RULES.crit.mult); }
-function perOf(p){ return perCalc(p,heartOf(p)); }
-function perCalc(p,h){ let v=(p.speak?speakPer(p):p.per+ifx(p,'per'))+h; v*=snackOf(p); if(calmOf(p)) v*=backK(p.inMachine,SK.calm);  if(p.footSkill==='call') v*=SK.call; if(humOf(p)) v*=SK.hum; if(aloneOn(p)) v*=SK.alone; if(akariOn(p)) v*=SK.akari;   return Math.round(v); }
+function perOf(p){ let v=(p.speak?speakPer(p):p.per+ifx(p,'per')); v*=(p.side!=='enemy'&&cheerFx('pow'))||1;  v*=snackOf(p); if(calmOf(p)) v*=backK(p.inMachine,SK.calm);  if(p.footSkill==='call') v*=SK.call; if(humOf(p)) v*=SK.hum; if(aloneOn(p)) v*=SK.alone; if(akariOn(p)) v*=SK.akari;   return Math.round(v); }
 function speakPer(u){ const pk=pilotK(u), s=Math.round(u.str*pk)+modFx(u,'pow'), e=Math.round((u.evade+ifx(u,'evade')+modFx(u,'evade'))*pk);
   return Math.floor((u.maxHp+s+statOf(u,'def')+e+movOf(u)+(u.maxEp||0))/RULES.machine.speakDiv)+seatPer(u); }
 function seatPer(u){ const sum=(u.seats||[]).reduce((a,p)=>a+(p?perOf(p):0),0); return Math.round(sum*RULES.machine.speakSeat); }
-function wallOf(t){ const w=G&&t.songWall&&t.songWall>=G.turn?Math.floor(t.wall*RULES.cheer.songWall):t.wall; return (scentOf(t)?Math.floor(w*SK.scent):w)+kazoeOf(t); }
+function wallOf(t){ const v=wallOf0(t), k=t.side==='enemy'?cheerFx('edef'):null; return k?Math.floor(v*k):v; }
+function wallOf0(t){ const w=G&&t.songWall&&t.songWall>=G.turn?Math.floor(t.wall*RULES.cheer.songWall):t.wall; return (scentOf(t)?Math.floor(w*SK.scent):w)+kazoeOf(t); }
 function kazoeOf(t){ return G&&G.units&&t&&t.side==='enemy'&&!t.kazoe&&t.x!=null&&G.units.some(f=>f!==t&&f.kazoe&&!f.out&&f.side==='enemy'&&Math.max(Math.abs(f.x-t.x),Math.abs(f.y-t.y))===1)?SK.kazoe:0; }
 function wallVs(p,t){ const w=wallOf(t); return p&&p.footSkill==='jijitsu'&&!p.inMachine?Math.floor(w*SK.jijitsu):w; }
 function scentOf(t){ return !!(G&&G.units&&!PREP.on&&t&&t.side==='enemy'&&t.kind==='person'&&G.units.some(h=>h.side==='ally'&&h.footSkill==='scent'&&!h.out&&!h.inMachine&&Math.max(Math.abs(h.x-t.x),Math.abs(h.y-t.y))===1)); }
@@ -2568,9 +2579,8 @@ function songCmd(u,s,cmds){ const C=RULES.cheer, R=songRange(u,s), T=C.songTurns
   cmds.push({label:ride?`${s.name}のうた`:'うた',sub:!ok?'前の席に人がいない':st.length?`${ride?'乗ったまま、':''}${R}マス以内の敵 ${st.length}のこころの壁を半分（${T}ターン）`:`${R}マス以内に敵がいない`,off:!st.length,key:st.length>0,
     act:()=>startAct({name:'うた',noTarget:true,list:[null],card:()=>`${s.name}が${ride?`${u.name}の後ろの席から`:''}<span class="big">うたう</span><br>${R}マス以内の敵：${sv.map(t=>`${t.name} ${wallOf(t)}→${Math.floor(t.wall*C.songWall)}`).join('、')}${hid?`${sv.length?'、':''}見えない敵${hid}`:''}<br>こころの壁が <span class="big">半分</span>（このターンと次のターン）<br><small>もう半分になっている敵は、続く長さだけ延びます。${u.name}の行動はここで終わります</small>`,
       run:()=>{ for(const t of st) t.songWall=Math.max(t.songWall||0,G.turn+T-1); addLog(`${s.name}が${ride?`${u.name}に乗ったまま`:''}うたった。${nm(sv)}のこころの壁が半分に（${T}ターン）。`); skillExp(u,s); finish(u); }})}); }
-function heartOf(p){ return G&&p.heartT&&p.heartT===G.turn?heartAmt():0; }
-function cheerK(){ return G&&(G.home||[]).some(n=>{ const a=CAMP.allies.find(x=>x.name===n); return a&&a.adv==="合唱長"; })?RULES.cls.ex.cheer:1; }
-function heartAmt(){ return RULES.cheer.heart*cheerK(); }
+function cheerFx(k){ const c=G&&G.cheerOn; if(!c||c.t!==G.turn||PREP.on||!c.fx) return null; return c.fx[k]??null; }
+function cheerK(){ return cheerHome().some(a=>a.adv==='合唱長')?RULES.cls.ex.cheer:1; }
 function memoOf(p,t){ return (p&&t&&p.footSkill==='memo'&&p.kind==='person'&&!p.inMachine&&t.memo&&t.memo[p.name]?SK.memo:0)+(t&&(t.named||t.boss)?ifx(p,'namedPer'):0); }
 function persuadeRate(p,t){ const R=RULES.persuade; if(R.sure) return 100; return clamp(R.base+R.perPoint*(perOf(p)+memoOf(p,t)-wallVs(p,t))+(lit(p.x,p.y)?LB.persuadeRate:0),R.min,R.max); }
 function persuadeAmount(p,t){ const v=Math.max(RULES.persuade.minAmount,perOf(p)+memoOf(p,t)+(lit(p.x,p.y)?LB.persuadeAmount:0)-wallVs(p,t)); const v2=t&&t.kind==='machine'&&soothK(p)>1?Math.round(v*soothK(p)):v; return t&&t.kind==='machine'&&advOf(p)==='呼び手'?Math.round(v2*RULES.cls.ex.vsM):v2; } 
@@ -2595,9 +2605,12 @@ function nearestFree(x,y,side){
   return null;
 }
 function diffOf(){ return RULES.difficulty[SET.diff]||RULES.difficulty.normal; }
-function diffLv(){ const D=diffOf(), p=partOf((G&&G.ch)||(CAMP&&CAMP.ch)||1); return D.byPart&&D.byPart[p]!=null?D.byPart[p]:D.levelDiff; }
+function diffLv(ch){ const D=diffOf(), p=partOf(ch||(G&&G.ch)||(CAMP&&CAMP.ch)||1); return D.byPart&&D.byPart[p]!=null?D.byPart[p]:D.levelDiff; }
+function foeK(k,ch){ const F=diffOf().foe, p=Math.max(1,Math.min(5,partOf(ch||(G&&G.ch)||(CAMP&&CAMP.ch)||1))), x=(F&&F[k]&&F[k][p-1])||1; if(!ch&&G&&G.gd) return G.gd===8?1:Math.min(1,x); return x; }
+function foeArm(ch){ const F=diffOf().foe; if((!ch&&G&&G.gd)||!F||!F.arm) return 0; return F.arm[Math.max(1,Math.min(5,partOf(ch||(G&&G.ch)||(CAMP&&CAMP.ch)||1)))-1]||0; }
 function chLv(){ const c=(G&&G.ch)||(CAMP&&CAMP.ch)||1; return Math.max(1,(c>=RULES.enemyLevel.perCh?c:(CH().enemyLv??RULES.enemyLevel.base))-((G&&G.gd&&CH().lvOff)||0)); }  
 function hpUp(g,L,acc){ return Math.trunc(g*L*(L>0?1+L*(acc==null?RULES.enemyLevel.hpAcc:acc):1)); }
+function noKillN(r){ return ['jun','rin','elif2','elif','yas','iwao','laila','tomo','mori','hari'].includes(r.named); }
 function enemyStats(type,v){
   const b=ET[type](), ov=(EV[type]||[])[v|0];
   if(ov&&v){ Object.assign(b,ov,{v:v|0}); if(typeof ov.weps==='string') b.weps=EW[ov.weps](); b.atk=b.weps[0].n; }
@@ -2608,6 +2621,7 @@ function enemyStats(type,v){
     maxMp:Math.max(1,b.maxMp+hpUp(g.mp,up+d,RULES.enemyLevel.mpAcc)), wall:Math.max(0,b.wall+f(g.wall))});
   const mk2=r.kind==='machine'?(diffOf().mach||1):1;
   if(mk2!==1) for(const k of ['maxHp','str','def','maxMp','wall']) r[k]=Math.max(k==='maxHp'||k==='maxMp'?1:0,Math.round(r[k]*mk2));
+  for(const [k,n] of [['maxHp','hp'],['maxMp','mp'],['str','str']]){ let x=foeK(n)*(k==='maxHp'&&(r.boss||r.obj)?foeK('boss'):1); if(k==='maxMp'&&noKillN(r)) x=Math.min(1,x); if(x!==1) r[k]=Math.max(k==='str'?0:1,Math.round(r[k]*x)); }
   return r;
 }
 function allyStats(a){
@@ -2647,7 +2661,7 @@ const FIN_TEXT={ 'イワオ':'代わりに攻撃を受けられる範囲が、�
 const BONUS=[null,
   {n:'移動',t:c=>`移動+${c}`},{n:'持ち物の枠',t:c=>`品をもう${c}つ持てる`},{n:'反撃の威力',t:c=>`反撃の威力+${c*2}`},
   {n:'毎ターンの耐久回復',t:c=>`2ターン目から、ターンの始めに耐久を最大の${c*10}%直す`},{n:'EP',t:c=>`EP の最大${c>=2?'2':'1.5'}倍`},
-  {n:'この機械への応援',t:c=>`炊き出しで、この機械と乗っている人が${c+1}倍戻る`},{n:'後ろの席のわざが前の席にも',t:c=>`後ろの席のわざの上乗せ分が${c*25}%強まる`}];
+  {n:'この機械への応援',t:c=>`応援で、この機械と乗っている人の耐久とEPが${c+1}倍戻る`},{n:'後ろの席のわざが前の席にも',t:c=>`後ろの席のわざの上乗せ分が${c*25}%強まる`}];
 function finOn(u,n){ return !!(u&&u.side==='ally'&&u.kind==='machine'&&u.fin&&(!n||u.name===n)); }
 function bonusN(u,i){ return u&&u.kind==='machine'&&u.side!=='enemy'&&Array.isArray(u.bonus)?u.bonus.slice(0,bonusSlots(u)).filter(b=>b===i).length:0; }
 function modMin(u){ return u&&u.mod?Math.min(...RULES.mod.keys.map(k=>u.mod[k]||0)):0; }
@@ -2703,7 +2717,7 @@ function expFor(u,t,base){
 }
 function gainExp(u,t,base,what){
   if(!u||u.side!=='ally'||u.lv==null||MEM) return 0;
-  const v=Math.round(expFor(u,t,base)*(1+ifx(u,'exp'))); u.exp+=v;
+  const v=Math.round(expFor(u,t,base)*(1+ifx(u,'exp'))*(what!=='クリア'&&cheerFx('exp')||1)); u.exp+=v; 
   let s=`${u.name}は${what||''}経験値${v}。`;
   while(u.exp>=RULES.exp.toNext){ u.exp-=RULES.exp.toNext; s+=levelUp(u); }
   addLog(s); return v;
@@ -2730,7 +2744,7 @@ function levelUp(u){
     if(dv>0){ u[k]=nv; if(k==='maxHp') u.hp+=dv; up.push(`${LV_NAME[k]}+${dv}`); } }
   return `Lv${u.lv}に上がった${up.length?`（${up.join('、')}）`:''}。`;
 }
-function homeAvgLv(){ const ls=(G.home||[]).map(n=>CAMP.allies.find(x=>x.name===n)).filter(a=>a&&a.lv!=null).map(a=>a.lv); return ls.length?Math.round(ls.reduce((s,x)=>s+x,0)/ls.length):null; }
+function homeAvgLv(){ const ls=cheerHome().filter(a=>a.lv!=null).map(a=>a.lv); return ls.length?Math.round(ls.reduce((s,x)=>s+x,0)/ls.length):null; }
 function cheerPer(){ const X=RULES.exp, av=homeAvgLv(); if(av==null) return RULES.cheer.exp; const d=chLv()-av; let r=1;
   if(d>0) r=X.above[Math.min(d,Math.max(...Object.keys(X.above).map(Number)))]; else if(d<0) r=X.below[Math.min(-d,Math.max(...Object.keys(X.below).map(Number)))];
   return Math.round(RULES.cheer.exp*Math.max(1,r)); }
@@ -3087,7 +3101,8 @@ let REC=null;
 let SKILL=null;
 const SOLO_K=2;
 function soloOn(a){ return !!(a&&a.side==='ally'&&a.kind==='machine'&&!(a.seats||[]).some(Boolean)); }
-function rw(n){ if(!G.solo||!n) return n; return Math.round(n*SOLO_K); }
+function rw(n){ if(!n) return n; return Math.round(n*(G.solo?SOLO_K:1)*(cheerFx('gain')||1)); }
+function rwS(n){ return Math.round(n*(cheerFx('gain')||1)); }
 function soloWrap(a,fn){ const o=G.solo; G.solo=soloOn(a); try{ return fn(); } finally{ G.solo=o; } }
 function doAttack(a,t,counter,w){ return soloWrap(a,()=>doAttack0(a,t,counter,w)); }
 function doAttack0(a,t,counter,w){
@@ -3162,7 +3177,7 @@ function down(t){
     if(t.named==='kane'||t.named==='turara') kaneDrop(true,t); 
     else if(t.named==='elif'){ G.gems+=rw(R.faintElifGems); G.away=Object.assign(G.away||{},{'エリフ':true}); addLog(`霧が晴れて、先頭の人は気を失った。宝石${rw(R.faintElifGems)}がこぼれた。この人は灯台で目を覚まして、物語では仲間になる（名前はエリフ。出撃は外伝2で迎えに行ってから）。`); }
     else if(t.kind==='machine'){ G.parts+=rw(R.faintMachineParts); addLog(`霧が晴れて、${t.name}は止まった。部品${rw(R.faintMachineParts)}を手に入れた。`); }
-    else { G.shards+=R.faintPersonShards; addLog(`霧が晴れて、影は人の姿に戻り、気を失った。灯のかけら${R.faintPersonShards}が残った。`); }
+    else { G.shards+=rwS(R.faintPersonShards); addLog(`霧が晴れて、影は人の姿に戻り、気を失った。灯のかけら${rwS(R.faintPersonShards)}が残った。`); }
     g7Again();
   } else if(t.kind==='machine'){
     t.out='seibi'; const riders=t.seats.filter(Boolean); t.seats=[null,null]; hpSync(t);
@@ -3296,7 +3311,7 @@ function calm(t){
   t.out='calm';
   const R=RULES.reward;
   if(t.kind==='machine'){ G.gems+=rw(R.calmMachineGems); addLog(`${t.name}の熱が下がり、灯が戻った。お礼に宝石${rw(R.calmMachineGems)}を差し出してきた。`); }
-  else { G.shards+=R.calmPersonShards; G.gems+=rw(R.calmPersonGems); addLog(`影は人の姿に戻った。灯のかけら${R.calmPersonShards}と、手に握っていた宝石${rw(R.calmPersonGems)}をくれた。`); }
+  else { G.shards+=rwS(R.calmPersonShards); G.gems+=rw(R.calmPersonGems); addLog(`影は人の姿に戻った。灯のかけら${rwS(R.calmPersonShards)}と、手に握っていた宝石${rw(R.calmPersonGems)}をくれた。`); }
   g7Again();
 }
 function kaneDrop(hp0,t){ const R=RULES.reward, first=!(CAMP.npDone&&CAMP.npDone[G.ch]), tu=t&&t.named==='turara';
@@ -3378,7 +3393,7 @@ function dismountMov(u){ return u.quickOff?footMov(u):Math.floor(footMov(u)*RULE
 function rideMovOf(u){ return (u.seats||[]).reduce((s,r)=>s+ifx(r,'rideMov')+(r&&r.rideSkill==='quiet'?SK.quiet:0)+(r&&r.rideSkill==='stall'&&G&&G.day?SK.stall:0),0); }  
 function herdOf(u){ if(!G||!G.units||PREP.on||u.side!=='ally'||u.kind!=='machine'||!G.units.includes(u)) return 0;
   return G.units.some(m=>m.side==='ally'&&m.kind==='machine'&&!m.out&&m.seats&&m.seats.some(s=>s&&s.rideSkill==='herd')&&(m===u||man(m.x,m.y,u.x,u.y)<=SK.herdR))?SK.herd:0; }
-function movOf(u){ if(postOn(u)) return u.postMov; const m=movOf0(u);  return blizOn()?Math.max(1,m-CH().bliz.mov):m; }
+function movOf(u){ if(postOn(u)) return u.postMov; const m0=movOf0(u), m=u.side==='ally'?m0+(cheerFx('mov')||0):m0>0?Math.max(1,m0-(cheerFx('emov')||0)):m0;   return blizOn()?Math.max(1,m-CH().bliz.mov):m; }
 function movOf0(u){ return u.halfMove?dismountMov(u):u.kind==='machine'?Math.round((u.mov+ifx(u,'mov')+modFx(u,'mov'))*pilotK(u)*clsK(u,'mov'))+rideMovOf(u)+herdOf(u)+bonusN(u,1)+(u.wade&&G&&u.x!=null&&/[w~]/.test(terrain(u.x,u.y))?1+(finOn(u,'ナミノリ')?2:0):0):footMov(u); } 
 function dismount(m,r,x,y){
   if(m.seats[0]===r){ m.seats[0]=m.seats[1]; m.seats[1]=null; if(m.seats[0]) addLog(`${m.seats[0].name}が前の席に移った。`); }
@@ -4001,36 +4016,97 @@ function lightAct(){
     card:()=>`灯台のユラが、光を<span class="big">もう1つ回す</span><br>光：${BEAM_NAME[G.beamIdx]} → <span class="big">${BEAM_NAME[n]}</span><br>灯台の油：${G.oil} → ${G.oil-1}<br><small>照らされたマスでは、味方の命中・ダメージ・説得が上がります。1ターンに${RULES.light.perTurn}回まで</small>`,
     run:()=>{ const b0=G.beamIdx; rotateBeam(); if(window.FX) FX.beam(b0,G.beamIdx); se('light'); G.oil--; G.spun++; addLog(`ユラが光をもう1つ回した。${BEAM_NAME[G.beamIdx]}を照らしている。（油 のこり${G.oil}）`); }});
 }
-function cheerList(){
-  if(!CH().cheer) return []; const n=G.home.length, C=RULES.cheer;
-  return [{name:'がんばれ',ok:n>=1,why:'留守番の人がいない',sub:`生身の味方1人の説得力+${heartAmt()}（このターン）`},
-          {name:'祈りの灯',ok:n>=C.prayN&&lightOn(),why:!lightOn()?'中継灯を直すまで、光が届かない':`留守番が${C.prayN}人から（いま${n}人）`,sub:'灯台の光を1回多く回す（油は使わない）'},
-          ...(CAMP.allies.some(a=>a.cls==='料理番')?[{name:'炊き出し',ok:!!mealCook(),why:'留守番に料理番の人がいない',sub:`マップの上の人（乗っている人も）の耐久を${Math.round(mealRate()*100)}%戻す`}]:[])];
-}
-function mealCook(){ return (G.home||[]).map(n=>CAMP.allies.find(a=>a.name===n)).find(a=>a&&a.cls==='料理番')||null; }
-function mealRate(){ const C=RULES.cheer, hs=(G.home||[]).map(n=>CAMP.allies.find(a=>a.name===n)).filter(Boolean);
+const CHEER_R=[['atk','攻める'],['def','守る'],['heal','元気にする'],['go','進める']];
+const CHEERS=[
+ {n:'夜祭り',r:'atk',w:['歌い手','料理番'],fx:{pow:1.2},heal:'ep'},
+ {n:'早変わりの工夫',r:'atk',w:['機械いじり','記録係'],fx:{pow:1.15,hit:20,crit:15}},
+ {n:'祈りの灯',r:'atk',w:['見習い灯守り'],fx:{edef:0.5},beam:true},
+ {n:'霧の地図',r:'atk',w:['記録係'],fx:{pow:1.15,see:1}},
+ {n:'無線の見立て',r:'atk',w:['機械いじり'],fx:{hit:20,crit:20}},
+ {n:'がんばれ',r:'atk',w:[],fx:{pow:1.15}},
+ {n:'港の大網',r:'def',w:['漁師','配達人'],fx:{gain:2},stop:2},
+ {n:'地図と鳥',r:'def',w:['記録係','牧人'],fx:{see:1,emov:2,ehit:25}},
+ {n:'網投げの合図',r:'def',w:['漁師'],stop:1},
+ {n:'笛の合図',r:'def',w:['牧人'],fx:{emov:2,ehit:15}},
+ {n:'気をつけて',r:'def',w:[],fx:{guard:0.8}},
+ {n:'無線の整備指示',r:'heal',w:['機械いじり','薬草摘み'],heal:'full'},
+ {n:'炊き出し',r:'heal',w:['料理番'],heal:'meal'},
+ {n:'薬草の包み',r:'heal',w:['薬草摘み'],heal:'three'},
+ {n:'差し入れ',r:'heal',w:[],heal:'one'},
+ {n:'灯の道',r:'go',w:['見習い灯守り','旅人'],fx:{mov:2,guard:0.8},beam:true},
+ {n:'届く歌声',r:'go',w:['歌い手'],again:1},
+ {n:'届け物',r:'go',w:['配達人'],fx:{gain:2,mov:1}},
+ {n:'道しるべ',r:'go',w:['旅人'],fx:{mov:2,eva:10}},
+ {n:'見ているよ',r:'go',w:[],fx:{exp:1.5}},
+];
+function cheerHome(){ const ns=!PREP.on&&G&&G.home?G.home:Object.keys((CAMP&&CAMP.home)||{}).filter(n=>CAMP.home[n]&&!CAMP.rest[n]);
+  return ns.map(n=>CAMP.allies.find(a=>a.name===n)).filter(a=>a&&a.kind==='person'); }
+function cheerBy(c,hs){ if(!hs.length) return null; if(!c.w.length) return hs; const r=c.w.map(k=>hs.find(a=>a.cls===k)); return r.every(Boolean)?r:null; }
+function cheerFour(hs){ hs=hs||cheerHome(); return CHEER_R.map(([r])=>{ const cs=CHEERS.filter(c=>c.r===r&&cheerBy(c,hs)); return cs.find(c=>c.n===((CAMP.cheers||{})[r]))||cs[0]; }).filter(Boolean); }
+function cheerFxOf(c){ const K=cheerK(), o={}; for(const k in c.fx||{}){ const v=c.fx[k]; o[k]=k==='see'?1:k==='mov'||k==='emov'?v+(K-1):k==='pow'||k==='exp'||k==='gain'?1+(v-1)*K:k==='guard'||k==='edef'?Math.max(0.25,1-(1-v)*K):v*K; }
+  for(const k in o) o[k]=Math.round(o[k]*100)/100; return o; }
+function mealRate(){ const C=RULES.cheer, hs=cheerHome();
   const pot=Math.max(1,...hs.map(a=>{ const it=a.item&&RULES.items[a.item]; return it&&it.fx&&it.fx.pot||1; }));
-  return C.meal*(hs.some(a=>a.cls==='料理番'&&a.adv==='料理長')?C.chef:1)*pot*cheerK(); }
-function cheerBlock(){ if(G.over||G.phase!=='player') return 'いまは出せない'; if(G.cheered) return 'このターンはもう出した（1ターンに1回）'; return ''; }
-function cheerAct(name){
-  const who=`留守番の${G.home.join('、')}`, C=RULES.cheer, done=()=>{ G.cheered=true; G.cheerN++; };
-  if(name==='がんばれ'){ const pl=allies().filter(p=>p.kind==='person'&&!p.done);
-    if(!pl.length){ flash('まだ動いていない生身の味方がいません。'); return; }
-    startAct({name:'応援：がんばれ',list:pl,label:t=>`${t.name}　説得力 ${perOf(t)}→${perCalc(t,heartAmt())}`,
-      card:t=>`${who}から <span class="big">がんばれ</span><br>ユラが光に乗せて <span class="p">${t.name}</span> へ届ける<br>このターン、説得力 ${perOf(t)} → <span class="big">${perCalc(t,heartAmt())}</span><br><small>応援は1ターンに1回。応援の経験値は、クリアしたとき留守番の全員に入ります</small>`,
-      run:t=>{ t.heartT=G.turn; done(); addLog(`${who}から「がんばれ」。ユラが光に乗せて届けた。${t.name}の説得力+${heartAmt()}（このターン）。`); }});
-  } else if(name==='祈りの灯'){ const nb=nextBeamIdx();
-    startAct({name:'応援：祈りの灯',noTarget:true,list:[null],
-      card:()=>`${who}の <span class="big">祈りの灯</span><br>灯台の光を1回多く回す<br>光：${BEAM_NAME[G.beamIdx]} → <span class="big">${BEAM_NAME[nb]}</span><br><small>油は使いません。「灯 回す」とは別です。応援は1ターンに1回</small>`,
-      run:()=>{ const b0=G.beamIdx; rotateBeam(); if(window.FX) FX.beam(b0,G.beamIdx); done(); addLog(`${who}の祈りの灯。ユラが光をもう1つ回した。${BEAM_NAME[G.beamIdx]}を照らしている。`); }});
-  } else if(name==='炊き出し'){ const ck=mealCook(), r=mealRate(), ps=G.units.filter(p=>p.side==='ally'&&p.kind==='person'&&!p.out&&p.hp<p.maxHp);
-    if(!ck){ flash('留守番に料理番の人がいません。'); return; }
-    startAct({name:'応援：炊き出し',noTarget:true,list:[null],
-      card:()=>`留守番の${ck.name}の <span class="big">炊き出し</span><br>マップの上の人（乗っている人も）の耐久を <span class="big">${Math.round(r*100)}%</span> 戻す<br>${ps.length?ps.map(p=>`${p.name} ${p.hp}→${Math.min(p.maxHp,p.hp+regenOf(p.maxHp,r))}`).join('　'):'いまは耐久の減っている人がいません'}<br><small>ユラが光に乗せて、温かい匂いを届けます。応援は1ターンに1回</small>`,
-      run:()=>{ done(); for(const p of ps){ const k=p.inMachine?1+bonusN(p.inMachine,6):1; p.hp=Math.min(p.maxHp,p.hp+regenOf(p.maxHp,r*k)); }
-        for(const m of G.units) if(m.side==='ally'&&m.kind==='machine'&&!m.out&&bonusN(m,6)&&m.hp<m.maxHp){ const b0=m.hp; m.hp=Math.min(m.maxHp,m.hp+regenOf(m.maxHp,r*(1+bonusN(m,6)))); addLog(`${m.name}にも炊き出しの湯気が届いた。耐久が${m.hp-b0}戻った。`); }  addLog(`留守番の${ck.name}の炊き出し。ユラが光に乗せて届けた。${ps.length?`${ps.map(p=>p.name).join('、')}の耐久が戻った。`:'みんな元気だった。'}`); }});
-  }
-}
+  return Math.min(1,C.meal*(hs.some(a=>a.cls==='料理番'&&a.adv==='料理長')?C.chef:1)*pot*cheerK()); }
+function pct(v){ return `${Math.round(v*100)}%`; }
+function cheerFxTx(f,side){ const t=[]; f=f||{};
+  if(side!=='enemy'){ if(f.pow) t.push(`威力と説得力${f.pow}倍`); if(f.hit) t.push(`命中+${f.hit}`); if(f.crit) t.push(`クリティカル+${f.crit}`); if(f.guard) t.push(`受けるダメージ${f.guard}倍`); if(f.mov) t.push(`移動+${f.mov}`); if(f.eva) t.push(`回避+${f.eva}`); if(f.exp) t.push(`もらえる経験値${f.exp}倍`); if(f.gain) t.push(`手に入る部品・宝石・灯のかけら${f.gain}倍`); }
+  if(side!=='ally'){ const p=side?'':'霧の側の'; if(f.edef) t.push(`${p}守りとこころの壁${f.edef}倍`); if(f.emov) t.push(`${p}移動−${f.emov}`); if(f.ehit) t.push(`${p}命中−${f.ehit}`); }
+  if(!side&&f.see) t.push('霧の側のいる所が全部見える'); return t; }
+function cheerTx(c){ const K=cheerK(), t=[], C=RULES.cheer;
+  if(c.stop) t.push(c.stop===2||K>1?`霧の側の1体と、その${c.stop===2&&K>1?'まわり2マス':'隣'}を止める（ボスには効かない）`:'霧の側の1体を止める（ボスには効かない）');
+  if(c.again) t.push(`動き終えた味方${K>1?`${K}つ`:'1つ'}が、もう一度動ける`);
+  if(c.heal==='meal'||c.heal==='ep') t.push(`みんなの${c.heal==='ep'?'':'耐久と'}EPを${pct(mealRate())}戻す`); if(c.heal==='full') t.push(`味方1つの耐久とEPを全部戻す（乗っている人も）`);
+  if(c.heal==='three') t.push(`傷ついた味方${C.three}つの耐久とEPを${pct(Math.min(1,C.one*K))}戻す`); if(c.heal==='one') t.push(`味方1つの耐久とEPを${pct(Math.min(1,C.one*K))}戻す（乗っている人も）`);
+  t.push(...cheerFxTx(cheerFxOf(c))); if(c.beam) t.push('灯台の光も回せる（油は使わない）'); return t.join('・'); }
+function cheerSt(){ if(!CH().cheer) return ''; const on=G.cheerOn&&G.cheerOn.t===G.turn?G.cheerOn.n:''; return `　応援 ${!G.home.length?'なし':on||(G.cheered?'出した':'出せる')}`; }
+function cheerLine(en){ const c=G.cheerOn; if(!c||c.t!==G.turn) return ''; const t=cheerFxTx(c.fx,en?'enemy':'ally'); return t.length?`<div><small>応援「${c.n}」：${t.join('・')}</small></div>`:''; }
+function cheerBlock(){ if(G.over||G.phase!=='player') return 'いまは出せない'; if(!G.home.length) return '留守番の人がいない'; if(G.cheered) return 'このターンはもう出した（1ターンに1回）'; return ''; }
+function cheerOpen(){ const b=cheerBlock(); if(b){ flash(b); return; } if(G.mode!=='idle') cancelCurrent(); const hs=cheerHome();
+  openModal(`<b>応援</b>　1ターンに1回<br><small>効き目は、このあとの霧の側の番が終わるまで。戻す応援は、すぐに戻ります。</small><div class="chl"></div>`,[['やめる',closeModal,'wide']]);
+  const box=$('mtext').querySelector('.chl'); cheerFour(hs).forEach(c=>{ const by=cheerBy(c,hs), why=cheerNo(c);
+    const e=mkBtn(box,{label:c.n,cls:'wide chb',off:!!why,sub:`${cheerTx(c)}<br><i>${CHEER_R.find(r=>r[0]===c.r)[1]}・${c.w.length?by.map(a=>a.name).join('と'):'留守番のみんな'}から${why?`　／　${why}`:''}</i>`,fn:()=>{ closeModal(); cheerGo(c); }}); e.dataset.n=c.n; }); const f=box.querySelector('button:not(.off)'); if(f) f.focus({preventScroll:true}); $('mbox').scrollTop=0; }
+function cheerUs(){ return G.units.filter(u=>u.side==='ally'&&!u.out&&!u.guest); }
+function cheerLack(u){ return u.hp<u.maxHp||(u.maxEp&&u.ep<u.maxEp); }
+function cheerRate(u){ return Math.min(u.hp/u.maxHp,u.maxEp?(u.hp/u.maxHp+u.ep/u.maxEp)/2:1); }
+function cheerHurt(){ return allies().filter(u=>!u.guest&&(cheerLack(u)||(u.seats||[]).some(s=>s&&cheerLack(s)))); }
+function cheerStops(){ return enemies().filter(e=>seeU(e)&&!e.boss&&!e.obj&&!(e.stun>0)); }
+function cheerNo(c){ if(c.stop&&!cheerStops().length) return c.fx?'':'止められる相手が見えていない'; if(c.again&&!allies().some(u=>u.done&&!u.guest)) return 'まだ、動き終えた味方がいない';
+  if(c.heal&&!c.fx&&!cheerHurt().length) return 'みんな元気'; return ''; }
+function cheerHeal(u,r,ep){ const m=u.kind==='machine'?u:u.inMachine||null, k=r*(m?1+bonusN(m,6):1), h0=u.hp, e0=u.ep||0;
+  if(!ep&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+regenOf(u.maxHp,k)); if(u.maxEp&&u.ep<u.maxEp) u.ep=Math.min(u.maxEp,u.ep+regenOf(u.maxEp,k));
+  const a=u.hp-h0, e=(u.ep||0)-e0; return a||e?`${u.name}${a?` 耐久+${a}`:''}${e?` EP+${e}`:''}`:''; }
+function cheerGo(c,beam){ const hs=cheerHome(), by=cheerBy(c,hs), K=cheerK(), C=RULES.cheer; if(!by||cheerBlock()) return;
+  const who=`留守番の${(c.w.length?by:hs).map(a=>a.name).join('、')}`, r1=Math.min(1,C.one*K);
+  if(c.beam&&beam==null&&lightOn()&&BEAM.length>1){ const nb=BEAM_NAME[nextBeamIdx()];
+    openModal(`<b>${c.n}</b><br>${cheerTx(c)}<br><br>灯台の光は、いま「${BEAM_NAME[G.beamIdx]}」です。もう1つ先の「${nb}」へ回しますか。`,[['回す',()=>{ closeModal(); cheerGo(c,true); },'go'],['いまのまま',()=>{ closeModal(); cheerGo(c,false); }],['やめる',closeModal,'wide']]); return; }
+  const end=(s,sd)=>{ G.cheered=true; G.cheerN++; G.cheerOn={n:c.n,t:G.turn,fx:cheerFxOf(c)}; const fx=cheerFxTx(G.cheerOn.fx);
+    addLog(`${who}の「${c.n}」。ユラが光に乗せて届けた。${s||''}${fx.length?`${fx.join('・')}（このターン）。`:''}`);
+    if(beam){ const b0=G.beamIdx; rotateBeam(); if(window.FX) FX.beam(b0,G.beamIdx); addLog(`ユラが光をもう1つ回した。${BEAM_NAME[G.beamIdx]}を照らしている。`); }
+    se(sd||'light'); computeVis(); };
+  if(c.stop){ const ls=cheerStops(), R=c.stop===2?(K>1?2:1):(K>1?1:0), near=t=>R?cheerStops().filter(e=>e!==t&&man(e.x,e.y,t.x,t.y)<=R):[];
+    if(ls.length){ startAct({name:`応援：${c.n}`,list:ls,label:t=>`${t.name}　止める`,
+      card:t=>`${who}の <span class="big">${c.n}</span><br><span class="e">${[t,...near(t)].map(e=>e.name).join('、')}</span> を止める<br>次の霧の側の番に、動けない<br><small>${cheerFxTx(cheerFxOf(c)).join('・')}</small>`,
+      run:t=>{ const ts=[t,...near(t)]; for(const e of ts) e.stun=Math.max(e.stun||0,C.stun); end(`${ts.map(e=>e.name).join('、')}を止めた。`,'found'); }}); return; } }
+  if(c.again){ const ls=allies().filter(u=>u.done&&!u.guest); if(!ls.length){ flash('まだ、動き終えた味方がいません。'); return; }
+    const more=t=>K>1?ls.filter(u=>u!==t).sort((a,b)=>man(a.x,a.y,t.x,t.y)-man(b.x,b.y,t.x,t.y)).slice(0,K-1):[];
+    startAct({name:`応援：${c.n}`,list:ls,label:t=>`${t.name}　もう一度動く`,
+      card:t=>`${who}の <span class="big">${c.n}</span><br><span class="p">${[t,...more(t)].map(u=>u.name).join('、')}</span> が、もう一度動ける`,
+      run:t=>{ const ts=[t,...more(t)]; for(const u of ts){ u.done=false; u.moved=false; u.halfMove=false; u.mvUsed=0; } end(`${ts.map(u=>u.name).join('、')}は、もう一度動ける。`); }}); return; }
+  if(c.heal==='one'||c.heal==='full'){ const ls=cheerHurt().sort((a,b)=>cheerRate(a)-cheerRate(b)), r=c.heal==='full'?1:r1, us=t=>[t,...(t.seats||[]).filter(s=>s&&!s.out)];
+    if(!ls.length){ flash('耐久や EP の減っている味方がいません。'); return; }
+    startAct({name:`応援：${c.n}`,list:ls,label:t=>`${t.name}　耐久 ${t.hp}/${t.maxHp}${t.maxEp?`　EP ${t.ep}/${t.maxEp}`:''}`,
+      card:t=>`${who}の <span class="big">${c.n}</span><br>${us(t).map(u=>`<span class="p">${u.name}</span>　耐久 ${u.hp}/${u.maxHp}${u.maxEp?`　EP ${u.ep}/${u.maxEp}`:''}`).join('<br>')}<br>耐久とEPを <span class="big">${r===1?'全部':pct(r)}</span> 戻す`,
+      run:t=>{ end(`${us(t).map(u=>cheerHeal(u,r)).filter(Boolean).join('、')}。`,'heal'); }}); return; }
+  let s=''; if(c.heal==='meal'||c.heal==='ep') s=cheerUs().map(u=>cheerHeal(u,mealRate(),c.heal==='ep')).filter(Boolean).join('、');
+  if(c.heal==='three') s=cheerUs().filter(cheerLack).sort((a,b)=>cheerRate(a)-cheerRate(b)).slice(0,C.three).map(u=>cheerHeal(u,r1)).filter(Boolean).join('、');
+  end(s?`${s}。`:'',c.heal?'heal':'light'); flash(`応援「${c.n}」`); render(); }
+function cheerSetup(focusR){ const hs=cheerHome(), four=cheerFour(hs), S=CAMP.cheers||{};
+  openModal(`<b>応援</b><br><small>留守番の人が、章の中で1ターンに1回出せます。4つの種類から、いつも1つずつ選べます。留守番の人のクラスと、その組み合わせで、出せるものが増えます。</small>`+
+    (hs.length?`<div class="chset">${CHEER_R.map(([r,l],i)=>{ const cs=CHEERS.filter(c=>c.r===r&&cheerBy(c,hs)); return `<label><span>${l}</span><select data-r="${r}"><option value="">おまかせ（${cs[0].n}）</option>${cs.map(c=>`<option value="${c.n}"${S[r]===c.n?' selected':''}>${c.n}${c.w.length?`（${c.w.join('と')}）`:''}</option>`).join('')}</select></label><p><b class="p">${four[i].n}</b>　${cheerTx(four[i])}</p>`; }).join('')}</div>`:'<br>いまは留守番の人がいません。人のカードの「留守番にする」で、応援が使えるようになります。<br>')+
+    `<details class="how"><summary>応援の一覧（${CHEERS.length}種）</summary>${CHEER_R.map(([r,l])=>`<p><b>${l}</b></p>${CHEERS.filter(c=>c.r===r).map(c=>`<p>${cheerBy(c,hs)?'○':'・'} <b class="p">${c.n}</b>（${c.w.length?c.w.join('と'):'だれでも'}）<br>${cheerTx(c)}</p>`).join('')}`).join('')}</details>`,[['閉じる',()=>{ closeModal(); renderPrep(); },'wide']],null,()=>{ closeModal(); renderPrep(); });
+  for(const e of $('mtext').querySelectorAll('.chset select')) e.addEventListener('change',()=>{ const v=e.value, r=e.dataset.r; CAMP.cheers=Object.assign({},CAMP.cheers); if(v) CAMP.cheers[r]=v; else delete CAMP.cheers[r]; const pf=MODAL.prevFocus; cheerSetup(r); MODAL.prevFocus=pf; });
+  if(focusR){ const e=$('mtext').querySelector(`select[data-r="${focusR}"]`); if(e) e.focus({preventScroll:true}); } }
 function lightBlock(){
   if(G.over) return 'この章は終わりました。';
   if(G.phase!=='player') return '霧の側が動いています。';
@@ -4347,7 +4423,7 @@ function unitHTML(u,full){
   }
   if(u.guest) s+=u.name==='ゾエ'?'<div><b>まだ仲間ではない</b>。霧の中で迷っている。味方が隣へ行くと、ゾエが仲間になる</div>':'<div><b>まだ仲間ではない</b>。味方が隣へ行くと、アマラとウタカタが仲間になる</div>'; 
   if(u.stay) s+='<div><small>舞台で歌っている。舞台から動かない。倒れると負け</small></div>';
-  if(!en&&heartOf(u)) s+=`<div><small>このターン、説得力+${heartAmt()}（がんばれ）</small></div>`;
+  if(!u.guest&&!u.npc) s+=cheerLine(en);
   if(!en) s+=itemRow(u,full);
   if(full&&!en&&u.lv!=null) s+=growHTML(u);
   else if(full&&!en&&isM) s+=`<div style="margin-top:4px">育ち：レベルはなく、改造で育つ（${CAMP.shop?'準備画面の「工房」で':'工房は6章から'}）<br><small>改造：${modText(u)}</small></div>`;
@@ -4365,90 +4441,90 @@ function statusHTML(){
   if(G.goal==='hari'){
     const h=hariU(), n=enemies().filter(u=>u.named!=='hari').length, N=CH().shelterName;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.hariFirst&&!G.hariStop?`ハリネズミの熱を0に（熱 <b>${h?h.mp:0}</b>/${h?h.maxMp:0}・耐久 ${h?h.hp:0}/${h?h.maxHp:0}・耐久0で止まる）`:`霧の側を晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）`}・${N}を守る（守り <b>${G.shelter}</b>/${G.shelterMax}）<div class="gauge"><i style="width:${100*G.shelter/G.shelterMax}%;background:#fd6"></i></div>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='jun'){
     const j=junU(), sj=j&&seeU(j), n=enemies().filter(u=>u.named!=='jun').length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.junFirst?`気配のない影の闇の心を0にして呼び戻す（${sj?`闇の心 <b>${j.mp}</b>/${j.maxMp}・耐久 ${j.hp}/${j.maxHp}`:'いまは姿が見えない'}・耐久0で負け）`:`霧の側を晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）`}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='zoe'){
     const z=zoeU();
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${z&&z.guest?'林で迷っている人の隣へ行く → その人と北の出口へ':z?`ゾエと北の出口へ（出口で「霧の外へ」・ゾエの耐久 <b>${z.hp}</b>/${z.maxHp}・倒れたら負け）`:'北の出口へ（出口で「霧の外へ」）'}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='laila'){
     const l=lailaU(), m=G.units.find(u=>u.named==='tomo'&&u.side==='enemy'&&!u.out), pct=G.dawn?100:100*(G.turn-1)/G.maxTurn;
     return `${G.dawn?'夜明け':`ターン <b>${G.turn}</b> / ${G.maxTurn}`}　目的：${G.lailaFirst?(G.lailaOk?'夜回りの影を呼び戻した → 夜明けまで持ちこたえる':`夜回りの影の闇の心を0にして呼び戻す（${l&&seeU(l)?`闇の心 <b>${l.mp}</b>/${l.maxMp}・耐久 ${l.hp}/${l.maxHp}`:'いまは見えない'}・耐久0で負け）→ 夜明けまで`):'夜明けまで持ちこたえる'}${m&&seeU(m)?`　トモシビ 熱 ${m.mp}/${m.maxMp}・耐久 ${m.hp}/${m.maxHp}`:''}<div class="gauge"><i style="width:${pct}%;background:linear-gradient(90deg,#446,#fb6)"></i></div>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${lampRec()&&G.prevBeam!=null&&G.prevBeam!==G.beamIdx?`（灯の記録で${BEAM_NAME[G.prevBeam]}も）`:''}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${lampRec()&&G.prevBeam!=null&&G.prevBeam!==G.beamIdx?`（灯の記録で${BEAM_NAME[G.prevBeam]}も）`:''}${cheerSt()}`; }
   if(G.goal==='bell'){
     const k=G.units.find(u=>u.named==='kane'&&u.side==='enemy'&&!u.out), n=enemies().length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：霧の側を全部晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）${k&&seeU(k)?`　鐘番 熱 ${k.mp}/${k.maxMp}・耐久 ${k.hp}/${k.maxHp}`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}　鐘 ${G.bellRung?'鳴らした':'まだ鳴らせる'}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}　鐘 ${G.bellRung?'鳴らした':'まだ鳴らせる'}${cheerSt()}`; }
   if(G.goal==='rin'){
     const r=rinU(), n=enemies().filter(u=>u.named!=='rin').length, L=G.units.find(u=>u.name==='リン'&&u.kind==='person'&&u.side==='ally'&&!u.out);
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.rinFirst?(G.rinOk?'舞う影を呼び戻した → ':`舞う影の闇の心を0に（${r&&seeU(r)?`闇の心 <b>${r.mp}</b>/${r.maxMp}・耐久 ${r.hp}/${r.maxHp}`:'いまは見えない'}・耐久0で負け）→ `):''}霧の側を晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）${L?`　リンの耐久 ${L.hp}/${L.maxHp}（倒れたら負け）`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='yas'){
     const r=yasU(), n=enemies().filter(u=>u.named!=='yas').length, L=G.units.find(u=>u.name==='ヤスミン'&&u.kind==='person'&&u.side==='ally'&&!u.out);
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.yasFirst?(G.yasOk?'数える影を呼び戻した → ':`数える影の闇の心を0に（${r&&seeU(r)?`闇の心 <b>${r.mp}</b>/${r.maxMp}・耐久 ${r.hp}/${r.maxHp}`:'いまは見えない'}・耐久0で負け）→ `):''}霧の側を晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）${L?`　ヤスミンの耐久 ${L.hp}/${L.maxHp}（倒れたら負け）`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='mori'){
     const m=G.units.find(u=>u.named==='mori'&&!u.out), n=enemies().filter(u=>u.named!=='mori').length, S=CH().soot;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.moriOk?'モリヒトを呼び戻した → ':`モリヒトの熱を0に（熱 <b>${m?m.mp:0}</b>/${m?m.maxMp:0}・耐久 ${m?m.hp:0}/${m?m.maxHp:0}・耐久0で負け）→ `}霧の側を晴らす（のこり <b>${n}</b>${!G.dawn&&spawnLeft()?'・まだ来る':''}）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}　光の届く遠さ ${litFar()}${S&&!G.sootWashed&&litFar()<RULES.light.far?'（煤）':''}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}　光の届く遠さ ${litFar()}${S&&!G.sootWashed&&litFar()<RULES.light.far?'（煤）':''}${cheerSt()}`; }
   if(G.goal==='relay'){
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${G.relayLit?`中継灯を守る（霧の側の番 あと <b>${relayLeftTurns()}</b>回・守り <b>${G.shelter}</b>/${G.shelterMax}）<div class="gauge"><i style="width:${100*G.shelter/G.shelterMax}%;background:#fd6"></i></div>`:`中継灯を直す（あと <b>${G.relayLeft}</b>）${CH().relay.hold?'→ 守る':''}<br>`}`+
-      `${diffOf().name}　${lightOn()?`油 ${G.oil}　光：${beamTxt()}`:'ユラの光：まだ届かない'}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　${lightOn()?`油 ${G.oil}　光：${beamTxt()}`:'ユラの光：まだ届かない'}${cheerSt()}`; }
   if(G.goal==='beacon'){
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：防波堤の先の灯をともす${!G.dawn&&G.waveNext?'　<b style="color:#9ae0ff">次のターンのはじめに大波</b>':''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='song'){ const s=G.stageU;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.maxTurn}`}　目的：${s?s.name:'歌う人'}を守る（耐久 <b>${s?s.hp:0}</b>/${s?s.maxHp:0}${s&&s.guest?'・まだ仲間でない':''}）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='iwao'){
     const w=iwaoU(), pct=G.dawn?100:100*(G.turn-1)/G.maxTurn;
     return `${G.dawn?'夜明け':`ターン <b>${G.turn}</b> / ${G.maxTurn}`}　目的：${G.iwaoFirst?(G.iwaoOk?'イワオを呼び戻した → 夜明けまで持ちこたえる':`イワオの熱を0にして呼び戻す（${w&&seeU(w)?`熱 <b>${w.mp}</b>/${w.maxMp}・耐久 ${w.hp}/${w.maxHp}`:'いまは見えない'}・耐久0で負け）→ 夜明けまで`):'夜明けまで持ちこたえる'}<div class="gauge"><i style="width:${pct}%;background:linear-gradient(90deg,#446,#fb6)"></i></div>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='okuru'){
     const n=enemies().length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.maxTurn}（夜明けまで）`}　目的：夜明けまで持ちこたえて、塔への道を進む　霧の側 ${n}${!G.dawn&&spawnLeft()?'・まだ来る':''}<br>`+
       `ユラの呼び声 ${G.dawn?'':G.yuraT===G.turn?'呼んだ':'呼べる'}（光の当たるところで動き終えた味方をひとり、もう一度動かす・1ターンに1回）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='yoake'){ const y=yoakeU(), B=CH().yobu, n=enemies().length-(y?1:0), nx=B?B.every-((G.turn-1)%B.every):0;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：ヨアケを止める（${y?(seeU(y)?`熱 <b>${y.mp}</b>/${y.maxMp}・耐久 ${y.hp}/${y.maxHp}・どちらか0で止まる`:'いまは見えない'):'止まった'}）　ほかの霧の側 ${n}${y&&!G.dawn&&B?`<br>ヨアケの鐘：あと${nx===B.every?B.every:nx}ターンで鳴る（影を${B.n}体呼ぶ）`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='toban'){ const t=tobanLeft(), n=enemies().length-t;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：塔の番機を全部止める（のこり <b>${t}</b> / ${tobanAll()}・熱0でも耐久0でも止まる）　ほかの霧の側 ${n}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='zai'){ const Z=CH().zai;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：声の部品の材料を集める（拾った <b>${zaiN()}</b> / ${Z.need}つ・材料は${Z.spots.length}つ）　霧の側 ${enemies().length}<br>`+
       `<small>人か動ける機械が、材料のマスか隣で「拾う」。${G.chFirst?`はじめてのクリアで、持っている部品から${Z.cost}を使って声の部品を作る`:'声の部品は、もう作ってある'}</small><br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='arashi'){
     const n=enemies().length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.maxTurn}（夜明けまで）`}　目的：夜明けまで持ちこたえる　霧の側 ${n}${!G.dawn&&spawnLeft()?'・まだ来る':''}<br>`+
       `<small>霧の嵐：見えないところにいる霧の側は、ターンのはじめに闇の心がふだんより多く戻る（さらに最大の${Math.round(CH().arashi.regen*100)}%）</small><br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='mura'){
     const n=enemies().length, a=muraAll(), M=G.mura||{calm:[],hurt:[]};
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：霧の側を全部晴らす　霧の側 ${n}<br>`+
       `村の人 闇の心0で戻した <b>${M.calm.length}</b> / ${a}${M.hurt.length?`（耐久0 ${M.hurt.length}・お礼なし）`:'（全員戻すとお礼）'}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='kori'){
     const n=enemies().length, c=Object.keys(G.crack||{}).length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：霧の側を全部晴らす　霧の側 ${n}${c&&!G.dawn?`　<b style="color:#9ae0ff">ひびの入った氷 ${c}（次のターンのはじめに割れる）</b>`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='tsutsumi'){
     const y=G.units.find(u=>u.named==='yuki'&&u.side==='enemy'&&!u.out), n=enemies().length-(y?1:0);
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${y?`雪のかたまりを崩して、結界の機械を掘り出す（耐久 <b>${y.hp}</b>/${y.maxHp}）→ 霧の側を全部晴らす`:'霧の側を全部晴らす'}　霧の側 ${n}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='kiri'&&CH().share){
     const k=G.units.find(u=>u.named==='kiri'&&u.side==='enemy'&&!u.out), b=G.units.find(u=>u.named==='turara'&&u.side==='enemy'&&!u.out), n=enemies().length, S=CH().share,
       hold=Object.keys(G.akari||{}).filter(nm=>G.units.some(u=>u.name===nm&&u.side==='ally'&&!u.out));
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：${CH().kiriGoal}を晴らす（${k&&seeU(k)?`闇の心 <b>${k.mp}</b>/${k.maxMp}・耐久 ${k.hp}/${k.maxHp}・どちらか0で晴れる`:'いまは見えない'}）　霧の側 ${n}${b&&seeU(b)?`　ツララ 熱 ${b.mp}/${b.maxMp}・耐久 ${b.hp}/${b.maxHp}`:''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>分けてもらった灯 <b>${G.shared.filter(Boolean).length}</b> / ${S.length}${hold.length?`（${hold.join('・')}）`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>分けてもらった灯 <b>${G.shared.filter(Boolean).length}</b> / ${S.length}${hold.length?`（${hold.join('・')}）`:''}`; }
   if(G.goal==='kiri'){
     const k=G.units.find(u=>u.named==='kiri'&&u.side==='enemy'&&!u.out), n=enemies().length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：北の門の霧の壁を晴らす（${k&&seeU(k)?`闇の心 <b>${k.mp}</b>/${k.maxMp}・耐久 ${k.hp}/${k.maxHp}・どちらか0で晴れる`:'いまは見えない'}）　霧の側 ${n}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='matsuri'){ const n=enemies().length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：祭りに寄ってきた霧の側を全部晴らす（いまいる霧の側 <b>${n}</b>${spawnLeft()?'・まだ来る':'・もう来ない'}）<br>`+
       `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}`; }
@@ -4457,22 +4533,22 @@ function statusHTML(){
       `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}`; }
   if(G.goal==='links'){ const L=CH().links;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：古い中継灯に火を入れる（<b>${linkN()}</b> / ${L.length}）${yuragiOn()?'　<b>ユラの光がゆらいでいる</b>（光が細い）':''}<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>`+L.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.linkLeft[i]===0?'<b>火が入った</b>':`あと${G.linkLeft[i]}`}</span>`).join('　'); }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>`+L.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.linkLeft[i]===0?'<b>火が入った</b>':`あと${G.linkLeft[i]}`}</span>`).join('　'); }
   if(G.goal==='tell'){ const T=CH().tell;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：村の家にヨアケのことを伝える（<b>${G.told.filter(Boolean).length}</b> / ${T.length}）　この章は機械に乗れない<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>`+T.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.told[i]?'<b>伝えた</b>':'まだ'}</span>`).join('　'); }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>`+T.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.told[i]?'<b>伝えた</b>':'まだ'}</span>`).join('　'); }
   if(G.goal==='kisho'){ const S=CH().shelves, N=CH().shelterName;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.limit}（日暮れまで）`}　目的：設計図と台帳を見つける（<b>${shelfDocs()}</b> / 2）・${N}の守り <b>${G.shelter}</b>/${G.shelterMax}<div class="gauge"><i style="width:${100*G.shelter/G.shelterMax}%;background:#fd6"></i></div>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>`+S.spots.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.shelf[i]>=S.need?(p.doc?`<b>${p.doc}</b>`:'調べた'):G.shelf[i]?'調べている':'まだ'}</span>`).join('　'); }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>`+S.spots.map((p,i)=>`<span style="white-space:nowrap">${p.name} ${G.shelf[i]>=S.need?(p.doc?`<b>${p.doc}</b>`:'調べた'):G.shelf[i]?'調べている':'まだ'}</span>`).join('　'); }
   if(G.goal==='guard'){ const N=CH().shelterName;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.maxTurn}${G.day?'':'（夜明けまで）'}`}　目的：${N}を守る（${N}の守り <b>${G.shelter}</b>/${G.shelterMax}）${blizTxt()}<div class="gauge"><i style="width:${100*G.shelter/G.shelterMax}%;background:#fd6"></i></div>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}`; }
   if(G.goal==='treasure'){ const n=G.tre.filter(Boolean).length, r=G.g7||g7Grade();
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.maxTurn}`}　目的：光る品を拾う・霧の側を晴らす（拾った <b>${n}</b> / ${G.tre.length}・晴らした <b>${g7Kills()}</b>）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>${G.dawn?'':'いまの'}評価 <b>${r.g}</b>（${r.pts}点${r.up?'・全員無事でひとつ上':''}）`; }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>${G.dawn?'':'いまの'}評価 <b>${r.g}</b>（${r.pts}点${r.up?'・全員無事でひとつ上':''}）`; }
   if(G.goal==='herb'){ const V=CH().visit;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：草むらで薬草を摘む（摘んだ <b>${herbN()}</b> / ${CH().herb.need}か所）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>`+V.map((v,i)=>`<span style="white-space:nowrap">${v.name} ${G.visited[i]?'訪ねた':'まだ'}</span>`).join('　'); }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>`+V.map((v,i)=>`<span style="white-space:nowrap">${v.name} ${G.visited[i]?'訪ねた':'まだ'}</span>`).join('　'); }
   if(G.goal==='deliver'){
     const n=G.deliv.filter(Boolean).length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b> / ${G.limit}（日暮れまで）`}　目的：荷物を届ける（届けた <b>${n}</b> / ${G.deliv.length}軒・最後は二人の家）<br>`+
@@ -4484,7 +4560,7 @@ function statusHTML(){
   if(G.boats&&isSheep()){
     const out=G.boats.filter(b=>b.gone).length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：羊を小屋へ（戻った <b>${out}</b> / ${G.boats.length}頭${sheepLost().length?`・のまれた ${sheepLost().length}頭`:''}）<br>`+
-      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${CH().cheer?`　応援 ${G.home.length?(G.cheered?'出した':'出せる'):'なし'}`:''}<br>`+G.boats.map(b=>`<span style="white-space:nowrap">${b.name} ${b.gone?'戻った':b.sunk?'のまれた':`<b>${b.hp}</b>/${b.maxHp}`}</span>`).join('　'); }
+      `${diffOf().name}　油 ${G.oil}　光：${beamTxt()}${cheerSt()}<br>`+G.boats.map(b=>`<span style="white-space:nowrap">${b.name} ${b.gone?'戻った':b.sunk?'のまれた':`<b>${b.hp}</b>/${b.maxHp}`}</span>`).join('　'); }
   if(G.boats){
     const out=G.boats.filter(b=>b.gone).length;
     return `${G.dawn?'クリア':`ターン <b>${G.turn}</b>`}　目的：船を港の外へ（出た <b>${out}</b> / ${G.boats.length}）<br>`+
@@ -4540,9 +4616,7 @@ function updatePanel(){
     mkBtn(c,{label:'拡大',sub:zoomSub(),fn:toggleZoom});
     mkBtn(c,{label:'これまでの出来事',sub:'会話の記録も',fn:showLog});
     mkBtn(c,{label:'くわしく',sub:'仲間と持ち物',fn:showParty});
-    if(CH().cheer){ const cb=cheerBlock(), cl=cheerList();
-      if(cb||!G.home.length) mkBtn(c,{label:'応援',off:true,sub:cb||'留守番の人がいない'});
-      else for(const x of cl) mkBtn(c,{label:`応援：${x.name}`,off:!x.ok,sub:x.ok?x.sub:x.why,fn:()=>cheerAct(x.name)}); }
+    if(CH().cheer){ const cb=cheerBlock(); mkBtn(c,{label:'応援',cls:cb?'':'key',off:!!cb,sub:cb||'4つの中から1つ選ぶ（1ターンに1回）',fn:cheerOpen}); }
     if(CH().yuraAgain){ const yb=yuraBlock(); mkBtn(c,{label:'ユラの呼び声',off:!!yb,sub:yb||'光の当たるところで動き終えた味方を、もう一度動かす',fn:yuraAct}); }
   } else if(G.mode==='move'){
     hint(c,`<b class="p">${G.sel.name}</b>：青いしましまのマスで移動。いまのマスを押すと、その場で行動。`);
@@ -4593,7 +4667,7 @@ const MODAL={onBack:null,kind:null,prevFocus:null};
 function modalOpen(){ return $('modal').classList.contains('show'); }
 function openModal(html,btns,kind,onBack){
   MODAL.prevFocus=document.activeElement; MODAL.onBack=onBack||null; MODAL.kind=kind||null;
-  $('mtext').innerHTML=html; const b=$('mbtns'); b.innerHTML='';
+  $('mtext').innerHTML=html; const b=$('mbtns'); b.innerHTML=''; $('mbox').classList.toggle('stk',html.includes('class="xlist"')&&btns.length<4);
   for(const [l,f,cls] of btns) mkBtn(b,{label:l,cls:cls||'',fn:f});
   $('modal').classList.add('show');
   const f=b.querySelector('button'); if(f) f.focus({preventScroll:true}); $('mbox').scrollTop=0;
@@ -4621,11 +4695,12 @@ function showDetail(){
 }
 let INSTALL=null; window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); INSTALL=e; });
 function howList(){ const L=RULES.litBonus, web=/^https?:$/.test(location.protocol)&&!window.Capacitor; return [
-  ['ゲームの流れ',['「準備」→「マップ」→「クリア」を、章ごとにくり返します。','準備の画面で、出撃する人と機械・乗る席・持たせる品を決めて、「この顔ぶれで出撃」を押します。迷ったら「まとめておすすめにする」を押すと、組み合わせを考えてくれます。','クリアの条件は、章ごとに違います。マップの左上の「ターン・目的」を押すと、いつでも見られます。']],
+  ['ゲームの流れ',['「準備」→「マップ」→「クリア」を、章ごとにくり返します。','準備の画面で、出撃する人と機械・乗る席・持たせる品を決めて、「この顔ぶれで出撃」を押します。迷ったら「まとめておすすめにする」を押すと、組み合わせを考えてくれます。','クリアの条件は、章ごとに違います。マップの左上の「ターン・目的」を押すと、いつでも見られます。','苦しいときは、設定の「難しさ」を「簡単」にできます。途中で変えても、何も失いません。']],
   ['動かし方',['味方を押すと、動ける所が青いしましまで出ます。行きたいマスを押すと動きます。','そのあと、下のボタンで「攻撃」「説得」などを選びます。','動かずに行動するときは、その味方をもう一度押します。何もしないなら、さらにもう一度押すと待機です。','まちがえたら「もどる」。全員が終わったら「ターン終了」を押します。']],
   ['攻撃と説得',['霧の側の人や機械には、攻撃して耐久を0にする方法と、説得して闇の心（機械は熱）を0にする方法があります。','説得は、必ず届きます。説得で戻すと、宝石や灯のかけらがもらえます。','攻撃は、外れることがあります。決める前に、命中とダメージの予測が出ます。']],
   ['機械に乗る',['機械は、前の席に人が乗ると動けます（ひとりで動ける機械もいます）。前の人が操縦し、後ろの人が支えます。','乗っている人は、機械に守られます。','機械の攻撃は EP を使います。EP は、味方の番のはじめに少しずつ戻ります。']],
   ['灯台の光と霧',[`灯台のユラの光は、ターンごとに向きが変わります。光の当たるマスでは、味方の命中が+${L.hit}、ダメージが+${L.dmg}になり、説得も強くなります。`,'右上の「灯 回す」を押すと、灯台の油を1つ使って、光をもう1つ先へ回せます。','白くかすんだ所は霧です。味方の近くと、光の当たる所だけ見えます。']],
+  ['応援',['4章から、留守番の人が、1ターンに1回だけ応援を届けてくれます。留守番の人がいないと出せません。','味方を選んでいないとき、下のボタンの「応援」を押すと、「攻める」「守る」「元気にする」「進める」から1つずつ、4つが並びます。どれも、人にも機械にも効きます。','留守番の人のクラスと、その組み合わせで、出せる応援が増えます。どれを並べるかは、準備の画面の「人」のページの「応援を選ぶ」で決められます。']],
   ['敵の届く範囲',['霧の側の1体を押すと、その1体が攻撃してこられる所にオレンジの×が出ます。','下の「敵の範囲」を押すと、見えている全員の分が出ます。']],
   ['倒れたとき',['耐久が0になった味方は、その章ではもう動けません。次の章も休みになります。','物語から、いなくなることはありません。']],
   ['育てる',[`人は、経験値が${RULES.exp.toNext}たまるとレベルが上がります。Lv${RULES.cls.changeLv}からは、クラスチェンジもできます。`,'機械にはレベルがなく、部品を使って工房で改造します（工房は6章から）。','人も機械も、品を1つ持てます。']],
@@ -4642,7 +4717,7 @@ function showSettings(){
    <div class="setrow"><div class="seg"><button data-how="1">あそびかたを見る</button></div></div>${onMap?`
    <div class="setrow">保存<br><small>マップの途中を、いまの形のまま残します（味方の番で、何も選んでいないとき）</small><div class="seg"><button data-save="1">マップの途中を保存する</button></div></div>`:''}
    <div class="setrow">ほかの端末へ引き継ぐ<br><small>パソコンとスマホのあいだで保存を引き継ぎます。保存の${SAVE_SLOTS}の場所と難しさを、ひとつの「引継ぎコード」にまとめます</small><div class="seg seg3"><button data-xfer="qr">QRで送る<small>スマホのカメラで読む</small></button><button data-xfer="out">引継ぎコードを作る</button><button data-xfer="in">引継ぎコードを読み込む</button></div></div>
-   <div class="setrow">難しさ<br><small>変わるのは、敵のレベルと、敵の機械の強さだけです。もらえる物は、どれを選んでも同じです。途中で変えても、何も失いません</small><div class="seg seg3">${segD}</div></div>
+   <div class="setrow">難しさ<br><small>変わるのは、霧の側の強さだけです。もらえる物は、どれを選んでも同じです。途中で変えても、何も失いません</small><div class="seg seg3">${segD}</div><small>${Object.values(RULES.difficulty).map(d=>`<b>${d.name}</b>：${d.d}`).join('<br>')}<br>普通と難しいでは、章が進むほど、霧の側が機械の装甲のすき間をねらってきます。</small></div>
    <div class="setrow">文字の大きさ<div class="seg">${segF}</div></div>
    <div class="setrow">「決定」を省く<br><small>慣れた人向け。オンにすると、予測を出さずにすぐ実行します。ターン終了で、まだ動いていない人がいるときだけは確かめます</small><div class="seg seg2">${yn('skip','オン','オフ')}</div></div>
    <div class="setrow">マップの大きさ<br><small>マップの下の「拡大」ボタンでも、1倍→1.25倍→1.5倍→1.75倍→2倍→2.5倍→1倍と変わります。大きいときは、ドラッグで動かせます</small><div class="seg seg3">${ZOOMS.map(z=>`<button data-z="${z}" aria-pressed="${zoomNow()===z}">${spdName(z)}</button>`).join('')}</div></div>
@@ -4681,7 +4756,7 @@ function showSettings(){
   });
 }
 
-const PREP={on:false,view:'main',who:null,from:'start',open:{},sort:{p:'join',m:'join'},filt:{p:'all',m:'all'},sub:null};
+const PREP={on:false,view:'main',who:null,from:'start',open:{},sort:{p:'join',m:'join'},filt:{p:'all',m:'all'},sub:null,rec:{shape:'auto',who:'now'},low:true,ss:'fit',sfree:true,is:'rare',ifree:true,iv:'who'}; 
 function prepOpen(){ return PREP.on; }
 function campAlly(n){ return CAMP.allies.find(a=>a.name===n); }
 function canWear(a,n){ const w=(RULES.items[n]||{}).who; return w==='共通'||(w==='人')===(a.kind==='person'); }
@@ -4871,7 +4946,7 @@ function seatAria(m,i,p,ns,now){ const aft=machNums0(m,seatsWith(ns,i,p.name)), 
 function rideMachs(){ return noMachCh()?[]:CAMP.allies.filter(m=>m.kind==='machine'&&m.seats&&goesOut(m)); }
 function crewTable(pg){
   if(noMachCh()) return;
-  const ms=CAMP.allies.filter(m=>m.kind==='machine'&&m.seats); if(!ms.length) return;
+  const ms=prepOrder(CAMP.allies.filter(m=>m.kind==='machine'&&m.seats),'m'); if(!ms.length) return;
   const h=document.createElement('h3'); h.className='pgrp'; h.textContent='乗り組み'; pg.appendChild(h);
   const t=document.createElement('div'); t.className='crew'; pg.appendChild(t);
   const hd=document.createElement('div'); hd.className='crow hd'; hd.setAttribute('aria-hidden','true'); hd.innerHTML='<span>機械</span><span>前の席（操縦）</span><span>後ろの席（支え）</span><span>改造</span>'; t.appendChild(hd);
@@ -4907,11 +4982,11 @@ function machSolo(m){ return !!(allyDef(m.name)||m).solo; }
 function seatBonus(m,i,p){ const k=p.rideSkill, w=RIDE_SEAT[k]; if(!k||k==='breath') return 0; if(w&&w!==(i?'b':'f')) return 0;
   if(k==='loudspk') return m.pipe||ifx(m,'pipe')?12:0; return 8; }
 function recFoe(t){ t=t||'shadow'; const c=CAMP.ch||1, K=CHAPTERS[c]||{}, E=RULES.enemyLevel, lv=c>=E.perCh?c:(K.enemyLv??E.base), mb=K.mob||RULES.mob, g=E.growth[t]||E.growth.shadow, b=ET[t]();
-  let d=0; try{ d=diffLv(); }catch(e){ d=0; } const up=Math.max(0,lv-E.base)+d, mk=b.kind==='machine'?(diffOf().mach||1):1;
-  return {str:Math.max(0,Math.round((Math.round(b.str*mb.str)+Math.trunc(g.str*up))*mk)),def:Math.max(0,Math.round((Math.round(b.def*mb.def)+Math.trunc(g.def*up))*mk)),eva:b.evade}; }
+  let d=0; try{ d=diffLv(c); }catch(e){ d=0; } const up=Math.max(0,lv-E.base)+d, mk=b.kind==='machine'?(diffOf().mach||1):1;
+  return {str:Math.max(0,Math.round(Math.round((Math.round(b.str*mb.str)+Math.trunc(g.str*up))*mk)*foeK('str',c))),def:Math.max(0,Math.round((Math.round(b.def*mb.def)+Math.trunc(g.def*up))*mk)),eva:b.evade}; }
 function recMr(){ const sp=(CHAPTERS[CAMP.ch||1]||{}).spawn||{}; let m=0, n=0; for(const k in sp) for(const s of sp[k]){ const f=ET[s[0]]; if(!f) continue; n++; if(f().kind==='machine') m++; } return n?m/n:0; }
-function recCtx(k,kind){ const K=CHAPTERS[CAMP.ch||1]||{}; return Object.assign({k},recKs(kind)[k],{foe:recFoe(),fm:recFoe('beast'),mr:recMr(),pick:!!(K.treasures||K.zai)}); }
-function recDur(hp,def,eva,X,man){ const R=RULES.hit, H=k=>clamp((R.base-eva)*k,R.min,R.max)/100, D=f=>Math.max(RULES.dmg.min,f.str-def);
+function recCtx(k,kind){ const K=CHAPTERS[CAMP.ch||1]||{}; return Object.assign({k},recKs(kind)[k],{foe:recFoe(),fm:recFoe('beast'),mr:recMr(),arm:foeArm(CAMP.ch||1),pick:!!(K.treasures||K.zai)}); }
+function recDur(hp,def,eva,X,man){ const R=RULES.hit, H=k=>clamp((R.base-eva)*k,R.min,R.max)/100, D=f=>Math.max(RULES.dmg.min,f.str-(man?def:def*(1-X.arm)));
   return hp/((1-X.mr)*D(X.foe)*H(1)+X.mr*D(X.fm)*H(man?R.machVsPerson:1)); }
 function recAtk(pw,hb,ak,X,mach){ const R=RULES.hit, H=(f,k)=>clamp(Math.round((R.base+hb-f.eva)*ak*k),R.min,R.max)/100, D=f=>Math.max(1,pw-f.def);
   return (1-X.mr)*D(X.foe)*H(X.foe,mach?R.machVsPerson:1)+X.mr*D(X.fm)*H(X.fm,1); }
@@ -4931,13 +5006,28 @@ function recFootBest(p,X,pool){ let b=recFoot(p,X); if(slotGet(p,0)) return b; c
   try{ for(const n of pool){ if(itemFit(n,p)<=0) continue; slotSet(p,0,n); b=Math.max(b,recFoot(p,X)); slotSet(p,0,null); } } finally { CAMP.seat=so; } return b; }
 function recTot(X,r){ let t=0; for(const n of r.walk){ const p=campAlly(n); if(p) t+=recFoot(p,X); } for(const m of rideMachs()) if(r.S[m.name]) t+=withSeats(m,r.S[m.name],()=>recMach(m,X)); return t; }
 function recPeople(){ const sg=stageSinger(); return CAMP.allies.filter(p=>p.kind==='person'&&goesOut(p)&&p.name!==sg); }
+const REC_SHAPE=[['auto','おまかせ','この章の強さに合わせて、もちにくい人から機械に乗せます。'],['ride','全員を機械に','席があるだけ乗せます。倒れる人は少なく、動く数も少なくなります。'],['half','機械と生身で半々','乗る人と歩く人を半分ずつにします。動ける数が多くなります。']];
+const REC_WHO=[['now','いまの顔ぶれのまま'],['best','レベルと改造を見て選び直す']];
+const REC_SAFE=6;
+function recWant(sh,p,m){ return sh==='ride'?Math.min(p,m*2):sh==='half'?Math.min(m*2,Math.round(p/2)):null; }
+function recWho(X,sh){ const M=sortieMax(), sg=stageSinger(), so=CAMP.seat, ho=CAMP.home; CAMP.seat={}; CAMP.home={};
+  try{ const P=CAMP.allies.filter(p=>p.kind==='person'&&goesOut(p)&&p.name!==sg), A=CAMP.allies.filter(m=>m.kind==='machine'&&goesOut(m)), mv=(m,a,b)=>m.seats?withSeats(m,[a&&a.name,b&&b.name],()=>recMach(m,X)):0;
+    const Ms=A.map((m,i)=>[m,i,Math.max(...P.map(p=>mv(m,p,null)),machSolo(m)?mv(m,null,null):0)]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).slice(0,M.m).map(x=>x[0]);
+    const nP=Math.min(P.length,M.p), want=recWant(sh==='auto'?'half':sh,nP,Ms.length)||0, nF=Math.min(want,Ms.length), av=f=>Ms.length?Ms.reduce((s,m)=>s+f(m),0)/Ms.length:0, left=new Set(P), go=[];
+    const take=(n,f)=>{ const v=[...left].map((p,i)=>[p,f(p),i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]).slice(0,Math.max(0,n)); for(const [p] of v){ left.delete(p); go.push(p); } };
+    take(nF,p=>av(m=>mv(m,p,null))); const ref=go[0]; if(ref) take(want-nF,p=>av(m=>mv(m,ref,p)-mv(m,ref,null))); take(nP-go.length,p=>recFoot(p,X));
+    const h={}; for(const a of CAMP.allies) if(a.name!==sg&&!(a.kind==='person'?go:Ms).includes(a)&&!(a.kind==='machine'&&noMachCh()&&!ho[a.name])) h[a.name]=true;
+    return h; }
+  finally { CAMP.seat=so; CAMP.home=ho; } }
 function recSeatsK(X,pool){
   const P=recPeople(), Ms=rideMachs(), S={}; for(const m of Ms) S[m.name]=[null,null];
   if(!Ms.length) return {S,walk:P.map(p=>p.name)};
   const fv={}, mv={}; for(const p of P) fv[p.name]=pool?recFootBest(p,X,pool):recFoot(p,X);
-  const mt=m=>withSeats(m,S[m.name],()=>recMach(m,X)); for(const m of Ms) mv[m.name]=mt(m);
+  const memo=new Map(), mt=m=>{ const s=S[m.name], k=m.name+'|'+(s[0]||'')+'|'+(s[1]||''); let v=memo.get(k); if(v===undefined){ v=withSeats(m,s,()=>recMach(m,X))-(X.shape==='auto'&&!s[0]&&!machSolo(m)?300:0); memo.set(k,v); } return v; }; 
+  for(const m of Ms) mv[m.name]=mt(m);
   const pos=n=>{ for(const k in S){ const i=S[k].indexOf(n); if(i>=0) return [k,i]; } return null; };
   const ok=k=>!(S[k][1]&&!S[k][0]);
+  const want=recWant(X.shape,P.length,Ms.length), out=n=>want==null?0:-1000*Math.abs(n-want); let nr=0;
   const tgts=[null]; for(const m of Ms) tgts.push([m.name,0],[m.name,1]);
   for(let it=0;it<400;it++){ let best=null;
     for(const p of P){ const a=pos(p.name);
@@ -4946,11 +5036,11 @@ function recSeatsK(X,pool){
         if(a) S[a[0]][a[1]]=q; if(t) S[t[0]][t[1]]=p.name;
         const ks=[...new Set([a&&a[0],t&&t[0]].filter(Boolean))];
         if(ks.every(ok)){ let d=0; for(const k of ks){ d+=mt(campAlly(k))-mv[k]; }
-          if(!a) d-=fv[p.name]; if(!t) d+=fv[p.name]; if(q&&!a) d+=fv[q]; if(q&&!t) d-=fv[q];
+          if(!a) d-=fv[p.name]; if(!t) d+=fv[p.name]; if(q&&!a) d+=fv[q]; if(q&&!t) d-=fv[q]; d+=out(nr+(!a&&!q?1:!t?-1:0))-out(nr);
           if(d>0.01&&(!best||d>best.d+1e-9)) best={p:p.name,a,t,q,d}; }
         if(t) S[t[0]][t[1]]=q; if(a) S[a[0]][a[1]]=p.name; } }
     if(!best) break;
-    const {p,a,t,q}=best; if(a) S[a[0]][a[1]]=q; if(t) S[t[0]][t[1]]=p;
+    const {p,a,t,q}=best; nr+=!a&&!q?1:!t?-1:0; if(a) S[a[0]][a[1]]=q; if(t) S[t[0]][t[1]]=p;
     for(const k of new Set([a&&a[0],t&&t[0]].filter(Boolean))) mv[k]=mt(campAlly(k)); }
   return {S,walk:P.filter(p=>!pos(p.name)).map(p=>p.name)}; }
 function recItemsSave(){ return CAMP.allies.map(a=>[a,a.item,a.items2?a.items2.slice():undefined]); }
@@ -5000,7 +5090,11 @@ function recItemsK(X,S){
   return out; }
 function recSeatsNow(){ const r={}; for(const m of rideMachs()) r[m.name]=campSeat(m.name).slice(0,2).map(x=>x||null); return r; }
 function recSameS(a,b){ return Object.keys(a).every(k=>(a[k][0]||null)===((b[k]||[])[0]||null)&&(a[k][1]||null)===((b[k]||[])[1]||null)); }
-function recRun(kind,k){ const X=recCtx(k,kind);
+function recRun(kind,k,sh,who){ const X=recCtx(k,kind), ho=CAMP.home; X.shape=sh||PREP.rec.shape; if(X.shape==='auto'&&kind!=='item') X.dz=Math.max(X.dz,REC_SAFE);
+  if(kind!=='all'||(who||PREP.rec.who)!=='best') return recRun0(kind,X);
+  const sv=recItemsSave(); let h; try{ for(const sl of recSlots()) slotSet(sl.a,sl.s,null); h=recWho(X,X.shape); } finally { recItemsLoad(sv); }
+  CAMP.home=h; try{ const r=recRun0(kind,X); r.home=h; return r; } finally { CAMP.home=ho; } }
+function recRun0(kind,X){
   if(kind==='seat') return {X,seats:recSeatsK(X)};
   if(kind==='item') return {X,items:recItemsK(X,recSeatsNow())};
   const sv=recItemsSave(), clr=()=>{ for(const sl of recSlots()) slotSet(sl.a,sl.s,null); }, put=it=>{ for(const [sl,n] of it) if(n) slotSet(sl.a,sl.s,n); };
@@ -5012,19 +5106,24 @@ function recRun(kind,k){ const X=recCtx(k,kind);
       if(!best||t>best.t+0.01) best={t,r,it}; }
   } finally { recItemsLoad(sv); }
   return {X,seats:best.r,items:best.it}; }
-function recSig(r){ return JSON.stringify([r.seats?Object.keys(r.seats.S).sort().map(k=>[k,r.seats.S[k][0]||null,r.seats.S[k][1]||null]):0,r.items?[...r.items].map(([sl,n])=>n||null):0]); }
+function recSig(r){ return JSON.stringify([r.home?CAMP.allies.filter(a=>r.home[a.name]&&!CAMP.rest[a.name]).map(a=>a.name):CAMP.allies.filter(a=>CAMP.home[a.name]&&!CAMP.rest[a.name]).map(a=>a.name),r.seats?Object.keys(r.seats.S).sort().map(k=>[k,r.seats.S[k][0]||null,r.seats.S[k][1]||null]):0,r.items?[...r.items].map(([sl,n])=>n||null):0]); }
 function recSigNow(kind){ const r={}; if(kind!=='item') r.seats={S:recSeatsNow()}; if(kind!=='seat'){ r.items=new Map(); for(const sl of recSlots()) r.items.set(sl,slotGet(sl.a,sl.s)||null); } return recSig(r); }
 function recCan(kind){ const ms=!noMachCh()&&rideMachs().length>0, it=CAMP.items.length>0; return kind==='seat'?ms:kind==='item'?it:ms||it; }
 function recOpen(kind,k,prev){ const KS=recKs(kind); k=k||0; const now=recSigNow(kind), skip=[];
   for(let t=0;t<KS.length;t++){ const kk=(k+t)%KS.length, r=recRun(kind,kk), sg=recSig(r);
     if(sg===now||sg===prev){ skip.push(KS[kk].n); continue; } recShow(kind,kk,r,sg,skip); return; }
-  closeModal(); flashPrep(prev?'ほかの考え方でも、同じ結果になりました。':'どの考え方でも、いまの形がおすすめです。'); }
-function recShow(kind,k,r,sg,skip){ const KS=recKs(kind); const X=r.X, rows=[];
-  if(r.seats&&Object.keys(r.seats.S).length){ const now=recSeatsNow(); rows.push('<div class="xrow"><b>乗り組み</b></div>');
+  const r=recRun(kind,k); recShow(kind,k,r,recSig(r),[],'どの考え方でも、同じ形になりました。'); }
+function recSel(r,l,xs,v,cls){ return `<label${cls?` class="${cls}"`:''}><span>${l}</span><select data-r="${r}">${xs.map(([a,n])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`; }
+function recCall(r){ const b={mori:moriBack,jun:junBack,hari:hariBack,laila:lailaBack,rin:rinBack,iwao:iwaoBack,yas:yasBack}[(CHAPTERS[CAMP.ch]||{}).goal]; if(!b||b()||!r.seats||r.seats.walk.length>1) return '';
+  return `<b>この章には、話して呼び戻す相手がいます。</b>歩いて話せる人は${r.seats.walk.length?'1人':'いません'}。近くまで乗って行き、そこで降りて話せます。`; }
+function recShow(kind,k,r,sg,skip,msg){ const KS=recKs(kind); const X=r.X, rows=[], shp=kind!=='item'&&!noMachCh(), lab=a=>a.lv!=null?`${a.name}（Lv${a.lv}）`:`${a.name}（改造${modTotal(a)}段）`, dw=a=>!!CAMP.rest[a.name], same=sg===recSigNow(kind);
+  if(r.home){ const inn=CAMP.allies.filter(a=>!dw(a)&&CAMP.home[a.name]&&!r.home[a.name]), out=CAMP.allies.filter(a=>!dw(a)&&!CAMP.home[a.name]&&r.home[a.name]);
+    rows.push(`<div class="xrow"><b>出撃する仲間</b>${inn.length||out.length?'<span class="xnew">変わる</span>':''}<br><small>${inn.length?`出撃に入れる：${inn.map(lab).join('・')}<br>`:''}${out.length?`留守番にする：${out.map(lab).join('・')}`:''}${inn.length||out.length?'':'いまの顔ぶれのまま'}</small></div>`); }
+  if(r.seats&&Object.keys(r.seats.S).length){ const now=recSeatsNow(), nr=Object.values(r.seats.S).flat().filter(Boolean).length; rows.push(`<div class="xrow"><b>乗り組み</b>　機械に${nr}人・歩き${r.seats.walk.length}人</div>`);
     for(const m in r.seats.S){ const s=r.seats.S[m], a=now[m]||[null,null], same=(a[0]||null)===s[0]&&(a[1]||null)===s[1];
-      rows.push(`<div class="xrow"><b>${m}</b>${same?'':'<span class="xnew">変わる</span>'}<br><small>前の席：${s[0]||(machSolo(campAlly(m))?'空き（ひとりで動く）':'空き（動けない）')}　後ろの席：${s[1]||'空き'}</small></div>`); } }
+      rows.push(`<div class="xrow"><b>${m}</b> <small style="display:inline">改造${modTotal(campAlly(m))}段</small>${same?'':'<span class="xnew">変わる</span>'}<br><small>前の席：${s[0]||(machSolo(campAlly(m))?'空き（ひとりで動く）':'空き（動けない）')}　後ろの席：${s[1]||'空き'}</small></div>`); } }
   if(r.seats){ const w=r.seats.walk.map(n=>{ const p=campAlly(n), it=r.items?[...r.items].find(([sl])=>sl.a===p&&!sl.s):null, d=recWith(p,it?it[1]:undefined,()=>footDur(p,X));
-      return `${n}（説得力${recWith(p,it?it[1]:undefined,()=>perOf(p))}${SET.diff==='easy'?`・倒れるまで約${Math.max(1,Math.floor(d))}回`:''}）`; });
+      return `${n}（Lv${p.lv}・説得力${recWith(p,it?it[1]:undefined,()=>perOf(p))}${SET.diff==='easy'?`・倒れるまで約${Math.max(1,Math.floor(d))}回`:''}）`; });
     rows.push(`<div class="xrow"><b>歩いて出撃</b><br><small>${w.join('<br>')||'なし'}</small></div>`); }
   if(r.items){ const left={}; for(const n of CAMP.items) left[n]=(left[n]||0)+1; const ir=[];
     for(const [sl,n] of r.items){ if(n) left[n]--; const cur=slotGet(sl.a,sl.s); if(!n&&!cur) continue;
@@ -5033,11 +5132,14 @@ function recShow(kind,k,r,sg,skip){ const KS=recKs(kind); const X=r.X, rows=[];
     rows.push('<div class="xrow"><b>品</b></div>',...(ir.length?ir:['<div class="xrow"><small>持たせられる品がありません。</small></div>']));
     if(rest.length) rows.push(`<div class="xrow"><b>持ち物に残る品</b><br><small>${rest.join('・')}</small></div>`); }
   const what={all:'乗り組みと品を、いっしょに',seat:'いま持っている品のまま、乗り組みを',item:'いまの乗り組みのまま、品を'}[kind];
-  openModal(`<b>おすすめ（考え方：${KS[k].n}）</b><br><small>${KS[k].d}${what}考えました。いまのレベル・改造・持っている品と、この章の影の強さ（力${X.foe.str}・守り${X.foe.def}）から計算しています。${X.pick?'この章は拾う物があるので、移動を重く見ています。':''}${skip.length?`（${skip.join('・')}は、同じ結果だったので飛ばしました）`:''}</small><div class="xlist">${rows.join('')}</div>このおすすめにしますか。`,
+  openModal(`<b>おすすめ（考え方：${KS[k].n}）</b><div class="psort">${shp?recSel('shape','乗り方',REC_SHAPE,PREP.rec.shape):''}${recSel('k','考え方',KS.map((q,i)=>[i,q.n]),k,shp?'':'w2')}${kind==='all'?recSel('who','出撃する仲間',REC_WHO,PREP.rec.who,'w2'):''}</div><small>${msg||(same?'<b>いまの形と同じです。</b>':'')}${shp?REC_SHAPE.find(q=>q[0]===PREP.rec.shape)[2]:''}${KS[k].d}${what}考えました。いまのレベル・改造・持っている品と、この章の影の強さ（力${X.foe.str}・守り${X.foe.def}）から計算しています。${X.pick?'この章は拾う物があるので、移動を重く見ています。':''}${recCall(r)}${skip.length?`（${skip.join('・')}は、同じ結果だったので飛ばしました）`:''}</small><div class="xlist">${rows.join('')}</div>このおすすめにしますか。`,
     [['これにする',()=>{ closeModal(); recApply(r); flashPrep(`おすすめ（${KS[k].n}）にしました。もう一度押すと、ほかの考え方も見られます。`); },'go'],
-     [`ほかの考え方で<small>${KS[(k+1)%KS.length].n}から</small>`,()=>recOpen(kind,(k+1)%KS.length,sg)],['やめる',closeModal]]); }
+     [`ほかの考え方で<small>${KS[(k+1)%KS.length].n}から</small>`,()=>recOpen(kind,(k+1)%KS.length,sg)],['やめる',closeModal]]);
+  for(const e of $('mtext').querySelectorAll('select[data-r]')) e.addEventListener('change',()=>{ const q=e.dataset.r, pf=MODAL.prevFocus; let kk=k; if(q==='k') kk=+e.value; else { PREP.rec[q]=e.value; prefSave(); }
+    const r2=recRun(kind,kk); recShow(kind,kk,r2,recSig(r2),[]); MODAL.prevFocus=pf; const f=$('mtext').querySelector(`select[data-r="${q}"]`); if(f) f.focus({preventScroll:true}); }); }
 function recWith(p,n,fn){ if(n===undefined) return fn(); const o=p.item; p.item=n; try{ return fn(); } finally{ p.item=o; } }
-function recApply(r){ if(r.seats&&Object.keys(r.seats.S).length){ CAMP.seat={}; for(const m in r.seats.S) if(r.seats.S[m][0]||r.seats.S[m][1]) CAMP.seat[m]=r.seats.S[m].slice(); seatClean(); }
+function recApply(r){ if(r.home) CAMP.home=Object.assign({},r.home);
+  if(r.seats&&Object.keys(r.seats.S).length){ CAMP.seat={}; for(const m in r.seats.S) if(r.seats.S[m][0]||r.seats.S[m][1]) CAMP.seat[m]=r.seats.S[m].slice(); seatClean(); }
   if(r.items) for(const [sl,n] of r.items) slotSet(sl.a,sl.s,n||null);
   renderPrep(); }
 function recAsk(kind){ if(!recCan(kind)){ flashPrep(kind==='item'?'まだ品を持っていません。夜明けまで守ると、評価で品をもらえます。':noMachCh()?'この章は機械が出撃しないので、みんな歩いて出撃します。':'出撃する機械がいません。'); return; } recOpen(kind,0,null); }
@@ -5045,7 +5147,7 @@ function lastBtn(g){ const L=CAMP.last, no=!L||!L.n.some(n=>campAlly(n)), same=!
   mkBtn(g,{label:'前の顔ぶれにする',cls:'wide',off:no||same,sub:no?'一度出撃すると、使えるようになります':same?`いまと同じ（${L.ch}章で出撃した顔ぶれ）`:`${L.ch}章で出撃した人${k('person')}・機械${k('machine')}と、乗り組み`,fn:lastCall}); }
 function recBtns(g,which){
   const ms=!noMachCh()&&rideMachs().length>0, it=CAMP.items.length>0;
-  mkBtn(g,{label:'まとめておすすめにする',cls:'wide',off:!ms&&!it,sub:'乗り組みと品をいっしょに考える。もう一度押すと、ほかの考え方',fn:()=>recAsk('all')});
+  mkBtn(g,{label:'まとめておすすめにする',cls:'wide',off:!ms&&!it,sub:'乗り組みと品をいっしょに考える。全員を機械に・半々なども選べる',fn:()=>recAsk('all')});
   if(which!=='i') mkBtn(g,{label:'乗り組みだけ',cls:which?'wide':'',off:!ms,sub:ms?'いまの品のまま、だれが歩いて、だれがどの席に':noMachCh()?'この章は機械が出撃しない':'出撃する機械がいない',fn:()=>recAsk('seat')});
   if(which!=='m') mkBtn(g,{label:'品だけ',cls:which?'wide':'',off:!it,sub:it?'いまの乗り組みのまま':'まだ品がない',fn:()=>recAsk('item')});
 }
@@ -5080,7 +5182,7 @@ function prepRow(a){
   const st=rest?'休み':sing?'舞台':home?'留守番':stay?'待機':'出撃', at=mc?null:seatOfPerson(a.name), s=(CAMP.seat||{})[a.name]||[null,null];
   const wr=rest||home||stay||sing?'':mc?(s[0]||s[1]?`席：${s.filter(Boolean).join('・')}`:machSolo(a)?'席は空き（ひとりで動く）':'席は空き（動けない）'):at?`${at.m}の${at.i?'後ろ':'前'}の席`:'歩いて出撃';
   const d=document.createElement('div'); d.className='prow'+(rest||home?' home':'')+(open?' open':''); d.dataset.n=a.name;
-  mkBtn(d,{label:`<img class="pf2" alt="" src="${faceURL(a,'normal',0,0,1)}"><span class="pn"><span class="pl1"><b class="${mc?'m':'p'}">${mc?'⚙':'☺'} ${a.name}</b>${a.lv!=null?` Lv${a.lv}`:a.mod&&modTotal(a)?` 改造${modTotal(a)}段`:''}<span class="pst${st==='出撃'?' go':''}">${st}</span></span><span class="pl2">${[a.cls?clsName(a):'',wr].filter(Boolean).join('・')}</span><span class="pl2">品：${[a.item,...Array.from({length:bonusN(a,2)},(_,i)=>slotGet(a,i+1))].filter(Boolean).join('・')||'なし'}</span></span><span class="pch" aria-hidden="true">${open?'▲':'▼'}</span>`,cls:'prb',
+  mkBtn(d,{label:`<img class="pf2" alt="" src="${faceURL(a,'normal',0,0,1)}"><span class="pn"><span class="pl1"><b class="${mc?'m':'p'}">${mc?'⚙':'☺'} ${a.name}</b>${a.lv!=null?` Lv${a.lv}`:a.mod&&modTotal(a)?` 改造${modTotal(a)}段`:''}<span class="pst${st==='出撃'?' go':''}">${st}</span></span><span class="pl2">${[sortTx(a),a.cls?clsName(a):'',wr].filter(Boolean).join('・')}</span><span class="pl2">品：${[a.item,...Array.from({length:bonusN(a,2)},(_,i)=>slotGet(a,i+1))].filter(Boolean).join('・')||'なし'}</span></span><span class="pch" aria-hidden="true">${open?'▲':'▼'}</span>`,cls:'prb',
     fn:()=>{ if(open) delete PREP.open[a.name]; else PREP.open[a.name]=1; renderPrep(); }});
   d.lastChild.setAttribute('aria-expanded',open?'true':'false');
   const c=sortieCount(), M=sortieMax(), full=mc?c.m>=M.m:c.p>=M.p;
@@ -5089,18 +5191,47 @@ function prepRow(a){
   else mkBtn(d,{label:'留守番に',cls:'prq',fn:()=>{ CAMP.home[a.name]=true; renderPrep(); }});
   if(open) d.appendChild(prepCard(a,true));
   return d; }
-const PREP_SORT={p:[['join','仲間になった順'],['lv','レベルの高い順'],['per','説得力の高い順'],['hp','耐久の高い順'],['name','名前の順']],m:[['join','仲間になった順'],['mod','改造の多い順'],['hp','耐久の高い順'],['name','名前の順']]};
-const PREP_FILT={p:[['all','みんな'],['go','出撃する人'],['home','留守番と休み'],['walk','歩いて出撃する人'],['ride','機械に乗る人'],['noit','品を持っていない']],m:[['all','みんな'],['go','出撃する機械'],['home','留守番と休み'],['seat','席が空いている'],['noit','品を持っていない']]};
-function prepList(k,t){ const so=PREP.sort[t], fi=PREP.filt[t], nameK=a=>a.name;
-  const F={all:()=>true,go:a=>goesOut(a),home:a=>!goesOut(a),walk:a=>goesOut(a)&&a.name!==stageSinger()&&!seatOfPerson(a.name),ride:a=>goesOut(a)&&!!seatOfPerson(a.name),noit:a=>!a.item,seat:a=>{ const s=(CAMP.seat||{})[a.name]||[]; return goesOut(a)&&(!s[0]||!s[1]); }}[fi]||(()=>true);
-  const V={lv:a=>(a.lv||0)*1000+(a.exp||0),per:a=>perOf(a),hp:a=>a.maxHp||0,mod:a=>modTotal(a)}[so];
-  const xs=CAMP.allies.filter(x=>x.kind===k&&F(x)).map((a,i)=>[a,i]);
-  if(so==='name') xs.sort((x,y)=>nameK(x[0]).localeCompare(nameK(y[0]),'ja')||x[1]-y[1]); else if(V) xs.sort((x,y)=>V(y[0])-V(x[0])||x[1]-y[1]);
-  return xs.map(x=>x[0]); }
-function prepSortBar(t){ const d=document.createElement('div'); d.className='psort';
-  for(const [k,l,O] of [['sort','並べ方',PREP_SORT],['filt','見せる仲間',PREP_FILT]]){ const b=document.createElement('label'); b.innerHTML=`<span>${l}</span><select data-k="${k}">${O[t].map(([v,n])=>`<option value="${v}"${PREP[k][t]===v?' selected':''}>${n}</option>`).join('')}</select>`;
-    b.querySelector('select').addEventListener('change',e=>{ PREP[k][t]=e.target.value; renderPrep(); const s=document.querySelector(`#pbox .psort select[data-k="${k}"]`); if(s) try{ s.focus({preventScroll:true}); }catch(_){} }); d.appendChild(b); }
+const PREP_SORT={p:[['join','仲間になった順'],['lv','レベルの高い順'],['atk','攻撃力の高い順'],['per','説得力の高い順'],['hp','耐久の高い順'],['def','守りの高い順'],['pilot','操縦の高い順'],['sup','支援の高い順'],['mov','移動の多い順'],['eva','回避の高い順'],['name','名前の順']],
+  m:[['join','仲間になった順'],['mod','改造の多い順'],['atk','攻撃力の高い順'],['hp','耐久の高い順'],['def','装甲の高い順'],['mov','移動の多い順'],['eva','回避の高い順'],['name','名前の順']]};
+const SEAT_SORT=[['fit','この席に合う順']].concat(PREP_SORT.p.filter(s=>s[0]!=='name'&&s[0]!=='mov'&&s[0]!=='eva'));
+const ITEM_SORT=[['rare','レア度の高い順'],['cnt','数の多い順'],['new','新しく手に入れた順'],['to','人の品・機械の品ごと'],['name','名前の順']];
+const SORT_TX={atk:'攻撃力',per:'説得力',hp:'耐久',def:'守り',pilot:'操縦',sup:'支援',mov:'移動',eva:'回避'};
+function sortVal(a,so){ const m=a.kind==='machine', f=()=>{ if(so==='lv') return (a.lv||0)*1000+(a.exp||0); if(so==='mod') return modTotal(a);
+    if(so==='atk') return Math.max(0,...((allyDef(a.name)||{}).weps||wepsOf(a)).filter(w=>w.e!=='網').map(w=>wepPow(a,w)));
+    if(so==='per') return perOf(a); if(so==='hp') return a.maxHp||0; if(so==='mov') return m?movOf(a):a.mov+ifx(a,'mov');
+    if(so==='eva') return m?machNums(a).eva:(a.evade??RULES.unitDefault.evade)+ifx(a,'evade')+lvFx(a,'evade'); return statOf(a,so); };
+  return m?withSeats(a,campSeat(a.name),f):f(); }
+function sortTx(a){ const m=a.kind==='machine', so=PREP.sort[m?'m':'p'], l=SORT_TX[so]; return l?`<b class="psv">${m&&so==='def'?'装甲':l} ${sortVal(a,so)}</b>`:''; }
+function prepOrder(xs,t){ const so=PREP.sort[t], V=new Map(xs.map(a=>[a,so==='join'||so==='name'?0:sortVal(a,so)])), L=a=>so==='join'||so==='name'?0:t==='m'?modTotal(a):(a.lv||0), st=a=>!PREP.low?0:CAMP.rest[a.name]?2:CAMP.home[a.name]?1:0;
+  return xs.map((a,i)=>[a,i]).sort(([x,i],[y,j])=>st(x)-st(y)||(so==='name'?x.name.localeCompare(y.name,'ja'):V.get(y)-V.get(x))||L(y)-L(x)||i-j).map(x=>x[0]); }
+function itemOrder(ns,none){ const so=PREP.is, I=n=>RULES.items[n], T='アイウ共隣エオカ', C={}, K={}; CAMP.items.forEach((n,i)=>{ C[n]=(C[n]||0)+1; K[n]=i; });
+  const v=new Map(ns.map((n,i)=>[n,[none&&noneNow(I(n))?1:0,PREP.ifree&&freeCount(n)<=0?1:0,so==='cnt'?-C[n]:so==='new'?-K[n]:so==='to'?T.indexOf(I(n).to):0,i]]));
+  return ns.slice().sort((x,y)=>{ const a=v.get(x), b=v.get(y); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||(so==='name'?x.localeCompare(y,'ja'):0)||I(y).rare-I(x).rare||a[3]-b[3]; }); }
+const PREF_KEY='tomoshibi_sort_v1';
+function prefSave(){ try{ localStorage.setItem(PREF_KEY,JSON.stringify({sort:PREP.sort,low:PREP.low,ss:PREP.ss,sfree:PREP.sfree,is:PREP.is,ifree:PREP.ifree,iv:PREP.iv,rec:PREP.rec})); }catch(_){} }
+{ let q=null; try{ q=JSON.parse(localStorage.getItem(PREF_KEY)||'null'); }catch(_){} const has=(L,v)=>L.some(x=>x[0]===v);
+  if(q&&typeof q==='object'){ for(const t of ['p','m']) if(has(PREP_SORT[t],(q.sort||{})[t])) PREP.sort[t]=q.sort[t]; for(const k of ['low','sfree','ifree']) if(typeof q[k]==='boolean') PREP[k]=q[k];
+    if(has(SEAT_SORT,q.ss)) PREP.ss=q.ss; if(has(ITEM_SORT,q.is)) PREP.is=q.is; if(q.iv==='item') PREP.iv='item'; if(has(REC_SHAPE,(q.rec||{}).shape)) PREP.rec.shape=q.rec.shape; if(has(REC_WHO,(q.rec||{}).who)) PREP.rec.who=q.rec.who; } }
+function sortBar(defs){ const d=document.createElement('div'); d.className='psort';
+  for(const [t,k,l,...v] of defs){ const b=document.createElement('label'), chk=t==='chk'; b.className=chk?'pchk':v[3]?'w2':'';
+    b.innerHTML=chk?`<input type="checkbox" data-k="${k}"${v[0]?' checked':''}>${l}`:`<span>${l}</span><select data-k="${k}">${v[0].map(([q,n])=>`<option value="${q}"${v[1]===q?' selected':''}>${n}</option>`).join('')}</select>`;
+    b.querySelector('[data-k]').addEventListener('change',e=>{ if(chk) v[1](e.target.checked); else v[2](e.target.value); prefSave(); renderPrep(); const s=document.querySelector(`#pbox .psort [data-k="${k}"]`); if(s) try{ s.focus({preventScroll:true}); }catch(_){} }); d.appendChild(b); }
   return d; }
+function itemBar(){ return [['sel','is','品の並べ方',ITEM_SORT,PREP.is,v=>{ PREP.is=v; }],['chk','ifree','空いている品を先に',PREP.ifree,v=>{ PREP.ifree=v; }]]; }
+function homeItems(){ const r=[]; for(const a of CAMP.allies) if(CAMP.home[a.name]||CAMP.rest[a.name]) for(let s=0;s<=(a.items2||[]).length;s++){ const n=slotGet(a,s); if(n) r.push({a,s,n}); } return r; }
+function homeItemsOff(){ const hs=homeItems(); if(!hs.length) return; const pot=h=>!!(((RULES.items[h.n]||{}).fx||{}).pot)&&!CAMP.rest[h.a.name], ps=hs.filter(pot), qs=hs.filter(h=>!pot(h)), names=ps.map(h=>h.n).join('・');
+  const go=xs=>{ closeModal(); for(const h of xs) slotSet(h.a,h.s,null); renderPrep(); flashPrep(`留守番の品を${xs.length}つ外して、持ち物にもどしました。`); };
+  openModal(`<b>留守番の品をすべて外しますか</b><br>留守番と休みの仲間から、品を${hs.length}つ外して、持ち物にもどします。<br><small>${hs.map(h=>`${h.a.name}：${h.n}`).join('<br>')}</small>${ps.length?`<br>${names}は、留守番の人が持つと、応援の「炊き出し」と「夜祭り」に効く品です。`:''}`,
+    [...(ps.length&&qs.length?[[`${names}だけ残して外す`,()=>go(qs),'go wide'],['すべて外す',()=>go(hs)]]:[['すべて外す',()=>go(hs),'go']]),['やめる',closeModal]]); }
+function homeOffBtn(g){ const hs=homeItems(), w=new Set(hs.map(h=>h.a)).size; return mkBtn(g,{label:'留守番の品をすべて外す',cls:'wide',off:!hs.length,sub:hs.length?`留守番と休みの仲間${w}つから、品${hs.length}つを持ち物へ`:'留守番の仲間は、品を持っていない',fn:homeItemsOff}); }
+function itemOpen(n){ const hs=holdersOf(n), t=CAMP.items.filter(x=>x===n).length;
+  openModal(`${itemCardHTML(n,`持っている数 ${t}`)}<br>${hs.length?`付けている仲間：${hs.map(h=>h.a.name).join('・')}`:'だれも付けていません。'}<br><small>持たせるときは、「仲間ごとに見る」で仲間を押します。</small>`,
+    [...hs.map(h=>[`${h.a.name}から外す`,()=>{ slotSet(h.a,h.s,null); closeModal(); renderPrep(); flashPrep(`${h.a.name}から${n}を外して、持ち物にもどしました。`); }]),['閉じる',closeModal,'wide']]); }
+const PREP_FILT={p:[['all','みんな'],['go','出撃する人'],['home','留守番と休み'],['walk','歩いて出撃する人'],['ride','機械に乗る人'],['noit','品を持っていない']],m:[['all','みんな'],['go','出撃する機械'],['home','留守番と休み'],['seat','席が空いている'],['noit','品を持っていない']]};
+function prepList(k,t){ const fi=PREP.filt[t];
+  const F={all:()=>true,go:a=>goesOut(a),home:a=>!goesOut(a),walk:a=>goesOut(a)&&a.name!==stageSinger()&&!seatOfPerson(a.name),ride:a=>goesOut(a)&&!!seatOfPerson(a.name),noit:a=>!a.item,seat:a=>{ const s=(CAMP.seat||{})[a.name]||[]; return goesOut(a)&&(!s[0]||!s[1]); }}[fi]||(()=>true);
+  return prepOrder(CAMP.allies.filter(x=>x.kind===k&&F(x)),t); }
+function prepSortBar(t,only){ return sortBar([['sel','sort','並べ方',PREP_SORT[t],PREP.sort[t],v=>{ PREP.sort[t]=v; },only],...(only?[]:[['sel','filt','見せる仲間',PREP_FILT[t],PREP.filt[t],v=>{ PREP.filt[t]=v; }]]),['chk','low','留守番と休みは下に',PREP.low,v=>{ PREP.low=v; }]]); }
 function prepCard(a,row){
   const rest=CAMP.rest[a.name], home=CAMP.home[a.name], C=RULES.cls;
   const st=rest?'休み':home?'留守番':a.kind==='machine'&&noMachCh()?'待機':'出撃';
@@ -5325,6 +5456,7 @@ function campFrom(c){
   for(const k of ['home','rest']) for(const n in (c[k]||{})) if(c[k][n]&&f.allies.some(a=>a.name===n)) f[k][n]=true;
   f.ch=Math.max(1,Math.min(MAX_CH,Math.floor(+c.ch||(f.clears>0?2:1))));
   for(const k in (c.opened||{})) if(c.opened[k]&&/^\d+:\d+,\d+$/.test(k)) f.opened[k]=true;
+  for(const [r] of CHEER_R){ const n=(c.cheers||{})[r]; if(CHEERS.some(x=>x.r===r&&x.n===n)){ f.cheers=f.cheers||{}; f.cheers[r]=n; } }
   if(c.mk&&typeof c.mk==='object'){ for(const k in c.mk) if(c.mk[k]&&mkHas(+k)) f.mk[+k]=true; }
   else for(let i=1;i<f.ch;i++) if(mkHas(i)) f.mk[i]=true;
   for(const n in (c.away||{})) if(c.away[n]&&allyDef(n)&&!f.allies.some(a=>a.name===n)) f.away[n]=true;
@@ -5367,14 +5499,14 @@ function renderPrep(focusTop){
     else now.innerHTML='<div class="ihead">いま付けている品</div><div class="psub">付けていない</div>';
     const names=[...new Set(CAMP.items)].filter(n=>RULES.items[n]&&n!==cur);
     const wear=n=>canWear(a,n)&&!(sl&&RULES.items[n].use), can=names.filter(wear), cant=names.filter(n=>!wear(n));
-    const rank=n=>(noneNow(RULES.items[n])?2:freeCount(n)>0?0:1)*100-RULES.items[n].rare;
-    can.sort((p,q)=>rank(p)-rank(q));
+    const cs=itemOrder(can,true);
     const h=document.createElement('div'); h.className='ihead'; h.textContent=`付けられる品（${can.length}）`; box.appendChild(h);
+    if(can.length>1) box.appendChild(sortBar(itemBar()));
     const g=document.createElement('div'); g.className='igrid'; box.appendChild(g);
     if(!names.length) g.innerHTML='<div class="psub">まだ品を持っていません。夜明けまで守ると、評価で品をもらえます。</div>';
     else if(!can.length) g.innerHTML=`<div class="psub">${kn}に付けられる品は、いま持っていません。</div>`;
-    for(const n of can){ const fr=freeCount(n), hold=holdersOf(n).filter(h=>!(h.a===a&&h.s===sl)).map(h=>h.a.name);
-      const b=mkBtn(g,{label:itemCardHTML(n,fr>0?`持ち物 ${fr}つ`:`${hold.join('、')}から付け替え`,fr>0?'free':'swap'),cls:'icard',
+    for(const n of cs){ const fr=freeCount(n), hold=holdersOf(n).filter(h=>!(h.a===a&&h.s===sl)).map(h=>h.a.name);
+      const b=mkBtn(g,{label:itemCardHTML(n,fr>0?`空き ${fr}つ`:`${hold.join('、')}から付け替え`,fr>0?'free':'swap'),cls:'icard',
         fn:()=>{ if(freeCount(n)<=0){ const h=holdersOf(n).find(h=>!(h.a===a&&h.s===sl)); if(h) slotSet(h.a,h.s,null); } slotSet(a,sl,n); PREP.view='main'; renderPrep(true); }});
       b.setAttribute('aria-label',`${n}、レア度${RULES.items[n].rare}、${RULES.items[n].eff}、${fr>0?`持ち物から、${fr}つ`:`${hold.join('、')}から付け替え`}${noneNow(RULES.items[n])?'、いまの章では効く場面がない':''}`); }
     if(cant.length){ const d=document.createElement('details'); d.className='icant';
@@ -5400,7 +5532,9 @@ function renderPrep(focusTop){
     const i=PREP.seat?1:0, s=seatClean()[a.name]||[null,null], sg=stageSinger();
     box.innerHTML=`<h2>${a.name}の${i?'後ろ':'前'}の席</h2><div class="psub">出撃する人から、はじめから乗せる人を選びます。${i?'後ろの席の人は、前の席の人を支えます。':'前の席の人が操縦します。'}<br>章の中で、降りたり乗りかえたりもできます。</div><div id="pmsg" class="psub" aria-live="polite"></div>`;
     const g=document.createElement('div'); g.className='pbtns'; box.appendChild(g);
-    const ps=CAMP.allies.filter(x=>x.kind==='person'&&goesOut(x)&&x.name!==sg);
+    const X=recCtx(0,'seat'), fv=p=>PREP.ss==='fit'?withSeats(a,seatsWith(s,i,p.name),()=>recMach(a,X)):PREP.ss==='join'?0:sortVal(p,PREP.ss);
+    const ps=CAMP.allies.filter(x=>x.kind==='person'&&goesOut(x)&&x.name!==sg).map((p,j)=>[p,s[i]===p.name?0:PREP.sfree&&seatOfPerson(p.name)?2:1,fv(p),j]).sort((x,y)=>x[1]-y[1]||y[2]-x[2]||x[3]-y[3]).map(x=>x[0]);
+    if(ps.length>2) box.insertBefore(sortBar([['sel','ss','並べ方',SEAT_SORT,PREP.ss,v=>{ PREP.ss=v; },true],['chk','sfree','まだ席のない人を先に',PREP.sfree,v=>{ PREP.sfree=v; }]]),g);
     if(!ps.length) g.innerHTML='<div class="wide psub">出撃する人がいません。</div>';
     const now=machNums0(a,s);
     for(const p of ps){ const mine=s[i]===p.name;
@@ -5408,7 +5542,7 @@ function renderPrep(focusTop){
     if(s[i]) mkBtn(g,{label:'空ける',sub:`${s[i]}は歩いて出撃`,fn:()=>{ setSeat(a.name,i,null); PREP.view='main'; renderPrep(true); }});
     mkBtn(g,{label:'もどる',cls:s[i]?'':'wide',fn:prepBack});
   } else if(PREP.view==='ride'&&a){
-    const ms=rideMachs(), at=seatOfPerson(a.name);
+    const ms=prepOrder(rideMachs(),'m'), at=seatOfPerson(a.name);
     box.innerHTML=`<h2>${a.name}が乗る機械</h2><div class="psub">前の席の人が操縦し、後ろの席の人が支えます。いま：${at?`${at.m}の${at.i?'後ろ':'前'}の席`:'歩いて出撃'}${a.rideNote?`<br>乗ったとき：${a.rideNote}`:''}<br>右の数は、乗るとその機械の数がどう変わるかです。</div><div id="pmsg" class="psub" aria-live="polite"></div>`;
     for(const m of ms){ const s=campSeat(m.name), now=machNums0(m,s);
       const h=document.createElement('h3'); h.className='pgrp'; h.innerHTML=`⚙ ${m.name}　<small>前：${s[0]||'空き'}　後ろ：${s[1]||'空き'}　改造 ${modTotal(m)}段</small>`; box.appendChild(h);
@@ -5423,7 +5557,7 @@ function renderPrep(focusTop){
     const cap=modCap(), dc=modDisc();
     box.innerHTML=`<h2>工房（改造）</h2><div class="psub">部品を使って、機械の系統を1段ずつ上げます。<b>段は戻せません</b>。いまの段の上限は${cap}段です。<br>持っている数：部品 ${CAMP.parts}・灯のかけら ${CAMP.shards}<br><small>${dc?'留守番に機械いじりの人がいるので、6段目までは1割引きです。':'留守番に機械いじりの系統の人がいると、6段目までは1割引きになります。'}</small></div><div id="pmsg" class="psub" aria-live="polite"></div>`;
     const g=document.createElement('div'); g.className='pbtns'; box.appendChild(g);
-    const ms=CAMP.allies.filter(x=>x.kind==='machine');
+    const ms=prepOrder(CAMP.allies.filter(x=>x.kind==='machine'),'m'); if(ms.length>4) box.insertBefore(prepSortBar('m',true),g);
     for(const m of ms) mkBtn(g,{label:`${m.name}　改造 ${modTotal(m)}段`,cls:'wide',sub:modBars(m),fn:()=>{ PREP.view='mod'; PREP.who=m.name; renderPrep(true); }});
     if(CAMP.tana){ const sn=stopNames(); const h=document.createElement('h3'); h.className='pgrp'; h.textContent='工房の棚'; box.insertBefore(h,g.nextSibling);
       const g2=document.createElement('div'); g2.className='pbtns'; box.insertBefore(g2,h.nextSibling);
@@ -5464,7 +5598,7 @@ function renderPrep(focusTop){
         fn:()=>confirmBox(`<b>${n}</b>を宝石${pr}で買いますか。<br><small>${it.eff}<br>宝石 ${CAMP.gems} → ${CAMP.gems-pr}</small>`,()=>kasaBuy(n))}); }
     const h3=document.createElement('h3'); h3.className='pgrp'; h3.textContent='売る（付けていない品）'; box.appendChild(h3);
     const g3=document.createElement('div'); g3.className='pbtns'; box.appendChild(g3);
-    const fr=[...new Set(CAMP.items)].filter(n=>freeCount(n)>0);
+    const fr=itemOrder([...new Set(CAMP.items)].filter(n=>RULES.items[n]&&freeCount(n)>0)); if(fr.length>4) box.insertBefore(sortBar([itemBar()[0].concat(true)]),g3);
     if(!fr.length) g3.innerHTML='<div class="wide psub">付けていない品がありません。</div>';
     for(const n of fr){ const v=kasaSell(n);
       mkBtn(g3,{label:`${n}　→ 宝石${v}`,cls:'wide',off:v<=0,sub:`${RULES.items[n].eff}（付けていない ${freeCount(n)}つ）　売った品は棚から買い戻せます`,fn:()=>confirmBox(`<b>${n}</b>を宝石${v}で売りますか。<br><small>あとで棚から買い戻せます。</small>`,()=>kasaSellDo(n))}); }
@@ -5518,12 +5652,15 @@ function renderPrep(focusTop){
     const cards=(k,t,mx)=>{ const all=CAMP.allies.filter(x=>x.kind===k), tb=k==='person'?'p':'m', xs=prepList(k,tb); sec(`${t}（${all.length}${k==='person'?'人':'体'}・出撃 ${k==='person'?c.p:c.m}／${mx}まで）`);
       if(!all.length){ note(`${t}はまだいません。`); return; }
       note('名前を押すと、能力や品が開きます。'); if(all.length>4) pg.appendChild(prepSortBar(tb));
+      if(PREP.filt[tb]==='home') homeOffBtn(btns());
       if(!xs.length){ note('あてはまる仲間はいません。'); return; }
-      const g=document.createElement('div'); g.className='prows'; g.dataset.kind=k; pg.appendChild(g); for(const x of xs) g.appendChild(prepRow(x)); };
+      const g=document.createElement('div'); g.className='prows'; g.dataset.kind=k; pg.appendChild(g); let sp=!PREP.low||PREP.filt[tb]!=='all'; const dn=x=>!!(CAMP.home[x.name]||CAMP.rest[x.name]);
+      for(const x of xs){ if(!sp&&dn(x)){ sp=true; const e=document.createElement('div'); e.className='prsep'; e.textContent=`留守番と休み（${xs.filter(dn).length}）`; g.appendChild(e); } g.appendChild(prepRow(x)); } };
     if(PREP.tab==='p'){
-      note(`第${partOf(CAMP.ch||1)}部の章は、人${SM.p}・機械${SM.m}まで出撃できます${partOf(CAMP.ch||1)<RULES.sortie.byPart.length?'（部が進むと増えます）':''}。<details class="pmore"><summary>くわしい決まり</summary>品は人も機械も1つ持てます。機械の席は、人のカードの「乗る機械を選ぶ」か、「機械」のページの乗り組みの表で決めます。${K.cheer?`<br>留守番にした人は、章の中で灯台のユラに応援を託します（1ターンに1回。がんばれは1人から、祈りの灯は${RULES.cheer.prayN}人から）。応援の経験値は、クリアしたとき留守番の全員に入ります。`:''}${Object.keys(CAMP.away||{}).length?`<br>${Object.keys(CAMP.away).join('、')}は灯台で休んでいます。物語では仲間ですが、出撃は外伝で迎えに行ってからです。`:''}</details>`);
+      note(`第${partOf(CAMP.ch||1)}部の章は、人${SM.p}・機械${SM.m}まで出撃できます${partOf(CAMP.ch||1)<RULES.sortie.byPart.length?'（部が進むと増えます）':''}。<details class="pmore"><summary>くわしい決まり</summary>品は人も機械も1つ持てます。機械の席は、人のカードの「乗る機械を選ぶ」か、「機械」のページの乗り組みの表で決めます。${K.cheer?`<br>留守番にした人は、章の中で灯台のユラに応援を託します（1ターンに1回）。応援の経験値は、クリアしたとき留守番の全員に入ります。`:''}${Object.keys(CAMP.away||{}).length?`<br>${Object.keys(CAMP.away).join('、')}は灯台で休んでいます。物語では仲間ですが、出撃は外伝で迎えに行ってからです。`:''}</details>`);
       if(CAMP.last) lastBtn(btns());
       sec('おすすめ'); recBtns(btns());
+      if(K.cheer){ sec('応援'); const n=cheerHome().length; mkBtn(btns(),{label:'応援を選ぶ',cls:'wide',sub:n?`留守番の${n}人から：${cheerFour().map(c=>c.n).join('・')}`:'留守番の人がいると、章の中で応援が届く',fn:()=>cheerSetup()}); }
       cards('person','人',SM.p);
     } else if(PREP.tab==='g'){
       note('本編とは別の話です。遊ばなくても先へ進めます。何度でも遊べます。'); const g=btns();
@@ -5538,13 +5675,19 @@ function renderPrep(focusTop){
       if(CAMP.shop){ const g=btns(); mkBtn(g,{label:'工房',cls:'wide',sub:`部品で機械を改造する（部品 ${CAMP.parts}）`,fn:()=>{ PREP.view='shop'; renderPrep(true); }}); }
     } else if(PREP.tab==='i'){
       recBtns(btns(),'i');
-      sec('持たせている品'); note('仲間を押すと、持たせる品を選べます。'); const g=btns();
-      for(const a of CAMP.allies){ const it=itemOf(a);
-        mkBtn(g,{label:`${a.kind==='machine'?'⚙':'☺'} ${a.name}：${a.item||'なし'}`,cls:'wide',sub:it?`${toText(it)} ${it.eff}`:'',fn:()=>{ PREP.view='item'; PREP.who=a.name; renderPrep(true); }}); }
-      const fr=[], seen={}; for(const n of CAMP.items){ if(seen[n]) continue; seen[n]=1; const k=freeCount(n); for(let i=0;i<k;i++) fr.push(n); }
-      const f=document.createElement('div'); f.className='pfree';
-      f.innerHTML=`<b>付けていない品</b><br>${fr.length?fr.map(itemLine).join('<br>'):'<small>ありません</small>'}<br><small>部品 ${CAMP.parts}　宝石 ${CAMP.gems}　灯のかけら ${CAMP.shards}</small>`;
-      pg.appendChild(f);
+      homeOffBtn(btns());
+      const own=[...new Set(CAMP.items)].filter(n=>RULES.items[n]), vw=[['sel','iv','見方',[['who','仲間ごとに見る'],['item','品ごとに見る']],PREP.iv,v=>{ PREP.iv=v; }]];
+      if(PREP.iv==='item'){ sec(`持っている品（${CAMP.items.length}）`); pg.appendChild(sortBar([...vw,...itemBar()])); note(own.length?'品を押すと、だれが付けているかが見られて、外せます。':'まだ品を持っていません。夜明けまで守ると、評価で品をもらえます。');
+        const g=document.createElement('div'); g.className='igrid'; pg.appendChild(g);
+        for(const n of itemOrder(own)){ const fr=freeCount(n), t=CAMP.items.filter(x=>x===n).length, h=holdersOf(n).map(x=>x.a.name);
+          mkBtn(g,{label:itemCardHTML(n,`${t>1?`${t}つ・`:''}${fr>0?`空き ${fr}つ`:''}${fr>0&&h.length?'・':''}${h.length?h.join('、'):''}`,fr>0?'free':'swap'),cls:'icard',fn:()=>itemOpen(n)}).setAttribute('aria-label',`${n}、レア度${RULES.items[n].rare}、${RULES.items[n].eff}、持っている数${t}、空き${fr}${h.length?`、付けているのは${h.join('、')}`:''}`); }
+      } else { sec('持たせている品'); pg.appendChild(sortBar([vw[0].concat(true),['chk','low','留守番と休みは下に',PREP.low,v=>{ PREP.low=v; }]])); note('仲間を押すと、持たせる品を選べます。並び順は、「人」と「機械」のページの「並べ方」と同じです。'); const g=btns();
+        const L=a=>PREP.low&&(CAMP.home[a.name]||CAMP.rest[a.name])?1:0, ord=[...prepOrder(CAMP.allies.filter(a=>a.kind==='person'),'p'),...prepOrder(CAMP.allies.filter(a=>a.kind==='machine'),'m')].map((a,i)=>[a,i]).sort((x,y)=>L(x[0])-L(y[0])||x[1]-y[1]);
+        for(const [a] of ord){ const ns=[a.item,...(a.items2||[])].filter(n=>RULES.items[n]), st=CAMP.rest[a.name]?'休み':CAMP.home[a.name]?'留守番':'';
+          mkBtn(g,{label:`${a.kind==='machine'?'⚙':'☺'} ${a.name}${st?`（${st}）`:''}：${ns.join('・')||'なし'}`,cls:'wide',sub:ns.map(n=>`${toText(RULES.items[n])} ${RULES.items[n].eff}`).join('<br>'),fn:()=>{ PREP.view='item'; PREP.who=a.name; PREP.slot=0; renderPrep(true); }}); }
+        const fr=itemOrder(own.filter(n=>freeCount(n)>0)), f=document.createElement('div'); sec('付けていない品'); if(fr.length>1) pg.appendChild(sortBar([itemBar()[0].concat(true)])); f.className='pfree';
+        f.innerHTML=`${fr.length?fr.map(n=>itemLine(n)+(freeCount(n)>1?` <b>×${freeCount(n)}</b>`:'')).join('<br>'):'<small>ありません</small>'}<br><small>部品 ${CAMP.parts}　宝石 ${CAMP.gems}　灯のかけら ${CAMP.shards}</small>`;
+        pg.appendChild(f); }
       const T=RULES.itemTo;
       note(`<b>効く先</b>：人の品は「${T.ア}」「${T.イ}」「${T.ウ}」のどれか。機械の品は「${T.エ}」「${T.オ}」「${T.カ}」のどれか。共通の品は人にも機械にも付けられ、命中・回避・クリティカルは前の席に乗ると機械に足されます。`);
       if(CAMP.shop||CAMP.kasa){ sec('お店'); const g2=btns();
