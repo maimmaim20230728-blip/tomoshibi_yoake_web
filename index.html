@@ -396,7 +396,7 @@ body.calm #tPress{animation:none}
   <button id="bEnd">ターン終了</button>
 </div>
 <div id="prep" role="dialog" aria-modal="true" aria-label="章の前の準備"><div id="pbox"></div></div>
-<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.110.1</div></div></div></div>
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.110.2</div></div></div></div>
 <div id="chCard" aria-live="assertive"><div class="band"><div id="chNo" class="pin"></div><div id="chName" class="pin"></div><div id="chSub" class="pin"></div></div></div>
 <div id="part" role="dialog" aria-modal="true" aria-labelledby="partName"><div id="partNo" class="pin"></div><div id="partName" class="pin"></div><div id="partSub" class="pin" aria-live="polite"></div><div id="partFoot"></div></div>
 <div id="mk" role="dialog" aria-modal="true" aria-label="幕間"><div id="mkbox">
@@ -413,12 +413,12 @@ body.calm #tPress{animation:none}
   <div id="btSkip">押すと早送り・もう一度で閉じる</div>
   <div id="btRw"></div>
 </div></div>
-<script src="qrcode.js?v=0.110.1"></script>
-<script src="tap.js?v=0.110.1"></script>
-<script src="sound.js?v=0.110.1"></script>
-<script src="art.js?v=0.110.1"></script>
-<script src="battle.js?v=0.110.1"></script>
-<script src="fx.js?v=0.110.1"></script>
+<script src="qrcode.js?v=0.110.2"></script>
+<script src="tap.js?v=0.110.2"></script>
+<script src="sound.js?v=0.110.2"></script>
+<script src="art.js?v=0.110.2"></script>
+<script src="battle.js?v=0.110.2"></script>
+<script src="fx.js?v=0.110.2"></script>
 <script>
 const RULES={
   chapter:{ maxTurn:10, oil:3, shelter:24, startCursor:[9,9] },
@@ -3819,7 +3819,7 @@ function menuCommands(u){
     if(finOn(u,'コモリ')&&u.seats[1]){ const b=u.seats[1]; b.x=u.x; b.y=u.y; const pt=G.komoT===G.turn?[]:adjEnemies(u).filter(e=>!e.obj);
       cmds.push({label:`${b.name}の説得（後ろの席）`,sub:G.komoT===G.turn?'このターンはもう使った':pt.length?`乗ったまま、隣に ${pt.length}・コモリの行動は残る`:'隣に相手がいない',off:!pt.length,
         act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(b,t)}%`}　-${persuadeAmount(b,t)}`,mini:t=>perMini(b,t,`${b.name}・後ろの席から`),card:t=>`<small>${b.name}がコモリの後ろの席から（コモリの行動は残ります）</small><br>`+perCard(b,t),
-          run:t=>{ b.x=u.x; b.y=u.y; G.komoT=G.turn; const n0=REC?REC.length:0; persuade(b,t); if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u; if(!G.over){ G.mode='menu'; G.sel=u; } }})}); }
+          run:t=>{ b.x=u.x; b.y=u.y; G.komoT=G.turn; const n0=REC?REC.length:0; persuade(b,t,false,u); if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u; if(!G.over){ G.mode='menu'; G.sel=u; } }})}); }
     if(u.carry&&!u.hold){ const gt=grabTargets(u);
       cmds.push({label:'つかむ',sub:gt.length?'隣の人を運ぶ・行動を使わない':u.moved?'動く前だけ':stayNear(u)?'舞台の人は運べない':'隣に人がいない',off:!gt.length,
         act:()=>startAct({name:'つかむ',list:gt,label:t=>`${t.name}をつかむ`,card:t=>`<span class="p">${t.name}</span> を ${u.name}が<span class="big">つかむ</span><br>このあと${u.name}は動けます。着いた先で「降ろす」と、となりのマスに降ろします<br><small>持ったまま次のターンへ持ち越せます。持っている間、${t.name}は攻撃を受けません。${u.name}は攻撃も反撃もしません</small>`,
