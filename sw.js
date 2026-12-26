@@ -1,7 +1,7 @@
 'use strict';
-const VER = "0.110.0";
+const VER = "0.110.1";
 const BOX = 'tomoshibi-' + VER;
-const FILES = ["index.html","qrcode.js?v=0.110.0","art.js?v=0.110.0","battle.js?v=0.110.0","fx.js?v=0.110.0","sound.js?v=0.110.0","tap.js?v=0.110.0","manifest.json","icon-180.png","icon-192.png","icon-512.png"];
+const FILES = ["index.html","qrcode.js?v=0.110.1","art.js?v=0.110.1","battle.js?v=0.110.1","fx.js?v=0.110.1","sound.js?v=0.110.1","tap.js?v=0.110.1","manifest.json","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(BOX);
   await Promise.all(FILES.map(async f => {

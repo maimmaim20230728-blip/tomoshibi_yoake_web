@@ -396,7 +396,7 @@ body.calm #tPress{animation:none}
   <button id="bEnd">ターン終了</button>
 </div>
 <div id="prep" role="dialog" aria-modal="true" aria-label="章の前の準備"><div id="pbox"></div></div>
-<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.110.0</div></div></div></div>
+<div id="title" role="dialog" aria-modal="true" aria-labelledby="tName"><canvas id="tcv" aria-hidden="true"></canvas><div id="tbox"><h1 id="tName">灯守りの夜明け</h1><div id="tFoot"><button id="tPress" type="button">画面を押してください</button><div id="tMenu" class="pbtns" hidden></div><div id="tVer">試作 0.110.1</div></div></div></div>
 <div id="chCard" aria-live="assertive"><div class="band"><div id="chNo" class="pin"></div><div id="chName" class="pin"></div><div id="chSub" class="pin"></div></div></div>
 <div id="part" role="dialog" aria-modal="true" aria-labelledby="partName"><div id="partNo" class="pin"></div><div id="partName" class="pin"></div><div id="partSub" class="pin" aria-live="polite"></div><div id="partFoot"></div></div>
 <div id="mk" role="dialog" aria-modal="true" aria-label="幕間"><div id="mkbox">
@@ -413,12 +413,12 @@ body.calm #tPress{animation:none}
   <div id="btSkip">押すと早送り・もう一度で閉じる</div>
   <div id="btRw"></div>
 </div></div>
-<script src="qrcode.js?v=0.110.0"></script>
-<script src="tap.js?v=0.110.0"></script>
-<script src="sound.js?v=0.110.0"></script>
-<script src="art.js?v=0.110.0"></script>
-<script src="battle.js?v=0.110.0"></script>
-<script src="fx.js?v=0.110.0"></script>
+<script src="qrcode.js?v=0.110.1"></script>
+<script src="tap.js?v=0.110.1"></script>
+<script src="sound.js?v=0.110.1"></script>
+<script src="art.js?v=0.110.1"></script>
+<script src="battle.js?v=0.110.1"></script>
+<script src="fx.js?v=0.110.1"></script>
 <script>
 const RULES={
   chapter:{ maxTurn:10, oil:3, shelter:24, startCursor:[9,9] },
@@ -3197,8 +3197,8 @@ function checkEnd(){
   else if(G.goal==='yas'&&G.units.some(u=>u.name==='ヤスミン'&&u.kind==='person'&&u.side==='ally'&&u.out)) lose('ヤスミンが倒れてしまった。帳面の続きが、書けなくなってしまった。');
   else if(!G.units.some(u=>u.side==='ally'&&u.kind==='person'&&!u.out)) lose('みんな療養に入ってしまった。');
 }
-function persuade(p,t,retry){ return soloWrap(p,()=>persuade0(p,t,retry)); }
-function persuade0(p,t,retry){
+function persuade(p,t,retry,by){ return soloWrap(p,()=>persuade0(p,t,retry,by)); }
+function persuade0(p,t,retry,by){
   computeVis();
   const m=t.kind==='machine';
   const ev=REC?{k:'per',p,t,m,pn:p.name,tn:t.name,res:resName(t),mp0:t.mp,elif:t.named==='elif'}:null;
@@ -3212,11 +3212,11 @@ function persuade0(p,t,retry){
     const crit=r<pr*pcritRate(p,t)/100, base=persuadeAmount(p,t), v=crit?critUp(base):base; t.mp=Math.max(0,t.mp-v);
     addLog(`${p.name}の${m?'呼びかけ':'説得'}。${crit?'クリティカル！':''}${t.name}の${resName(t)}が${v}下がった。`);
     if(ev){ ev.ok=true; ev.crit=crit; ev.v=v; ev.mp1=t.mp; ev.calm=t.mp<=0; REC.push(ev); }
-    if(t.mp<=0){ const wasEnemy={boss:t.boss}; calm(t); rewardExp(p,wasEnemy); return; }
-    if(v>0) chipExp(p,t);
+    if(t.mp<=0){ const wasEnemy={boss:t.boss}; calm(t); rewardExp(by||p,wasEnemy); return; }
+    if(v>0) chipExp(by||p,t);
     teaWall(p,t);
   }
-  if(p.footSkill==='second'&&!retry){ addLog(`${p.name}は、続けてもう一度声をかけた。`); persuade(p,t,true); }
+  if(p.footSkill==='second'&&!retry){ addLog(`${p.name}は、続けてもう一度声をかけた。`); persuade(p,t,true,by); }
 }
 function teaWall(p,t){ const tw=ifx(p,'tea'); if(!tw||t.out||t.side!=='enemy'||!(t.wall>0)) return; t.wall=Math.max(0,t.wall-tw); addLog(`${p.name}が${p.item}のお茶を差し出した。${t.name}のこころの壁が${tw}下がった。（こころの壁 ${t.wall}）`); }
 function calm(t){
@@ -3812,7 +3812,7 @@ function menuCommands(u){
       const pt=canAct(u)?adjEnemies(u).filter(e=>!e.obj):[];
       cmds.push({label:`${sh.name}の大声`,sub:!canAct(u)?'乗る人がいない':pt.length?`乗ったまま、隣に ${pt.length}`:'隣に相手がいない',off:!pt.length,key:pt.length>0,
         act:()=>startAct({name:'大声',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(sh,t)}%`}　-${persuadeAmount(sh,t)}`,
-          mini:t=>perMini(sh,t,`${u.name}に乗ったまま`),card:t=>`<small>${sh.name}が${u.name}に乗ったまま</small><br>`+perCard(sh,t),run:t=>{sh.x=u.x;sh.y=u.y;const n0=REC?REC.length:0;persuade(sh,t);if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u;finish(u);}})}); }
+          mini:t=>perMini(sh,t,`${u.name}に乗ったまま`),card:t=>`<small>${sh.name}が${u.name}に乗ったまま</small><br>`+perCard(sh,t),run:t=>{sh.x=u.x;sh.y=u.y;const n0=REC?REC.length:0;persuade(sh,t,false,u);if(REC) for(let i=n0;i<REC.length;i++) REC[i].via=u;finish(u);}})}); }
     if(u.speak){ const pt=talkTargets(u);
       cmds.push({label:'説得・呼びかけ',sub:pt.length?`隣に ${pt.length}・説得力 ${perOf(u)}`:'隣に相手がいない',off:!pt.length,key:pt.length>0,
         act:()=>startAct({name:'説得',list:pt,label:t=>`${t.name}　${RULES.persuade.sure?'必中':`見込み${persuadeRate(u,t)}%`}　-${persuadeAmount(u,t)}`,mini:t=>perMini(u,t),card:t=>perCard(u,t),run:t=>{persuade(u,t);finish(u);}})}); }
